@@ -104,10 +104,11 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .view.on{display:block}
 .intro{margin:0 0 16px;color:var(--mut)}
 #toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:6px;font-weight:600;display:none;z-index:40;max-width:90vw}
-@media(max-width:1700px) and (min-width:900px){.gl{font-size:23px;padding:2px 6px}}
-@media(max-width:1500px) and (min-width:900px){.gl{font-size:21px;padding:2px 5px}.go{min-width:0}}
-@media(max-width:1320px) and (min-width:900px){.gl{font-size:19px;padding:2px 4px}.gl svg{display:none}.top{column-gap:12px}}
-@media(max-width:1180px) and (min-width:900px){.gl{font-size:18px}.datebox{display:none}}
+@media(max-width:1800px) and (min-width:900px){.gl{font-size:23px;padding:2px 5px}}
+@media(max-width:1640px) and (min-width:900px){.gl{font-size:21px;padding:2px 4px}.go{min-width:0}.datebox{display:none}}
+@media(max-width:1440px) and (min-width:900px){.gl{font-size:19px;padding:2px 3px}.gl svg{display:none}.top{column-gap:12px}}
+@media(max-width:1280px) and (min-width:900px){.gl{font-size:17px}}
+@media(max-width:1120px) and (min-width:900px){.gl{font-size:15.5px;padding:2px 2px}}
 @media(max-width:1180px) and (min-width:900px){#role,#inst{display:none!important}#sync{font-size:0}}
 @media(max-width:899px){
  .top{grid-template-columns:minmax(0,1fr) auto;column-gap:10px;padding:8px 12px 2px 16px}
@@ -121,8 +122,8 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
  #logout{min-height:30px;padding:2px 8px;font-size:13px;margin-left:auto}
  .idn b{font-size:20px}.logo{width:40px!important;height:40px!important}
 }
-@media(min-width:1061px){.go .l1{display:none}}
-@media(min-width:900px) and (max-width:1060px){.go .l2{display:none}.go{padding:4px 12px}}
+@media(min-width:1281px){.go .l1{display:none}}
+@media(min-width:900px) and (max-width:1280px){.go .l2{display:none}.go{padding:4px 12px}}
 .logo{flex:none;display:block;object-fit:contain;width:56px;height:56px}
 
 /* bureau */
@@ -380,6 +381,8 @@ dialog::backdrop{background:rgba(5,16,34,.6)}
 .ak-sw{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
 .ak-sw button{width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;border:2px solid var(--line)}
 .ak-sw button[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:2px}
+.pjph{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}.pjph .panel{margin:0}.pjmini .mini{max-width:100%}
+#phVals button span{opacity:.6;margin-left:4px}
 .ak-sw-s{margin:0;gap:6px}.ak-sw-s button{width:30px;height:30px;min-height:30px}
 .ak-tlr,.ak-tlrow{display:grid;grid-template-columns:118px minmax(0,1fr);align-items:center}
 .ak-tlr{font-size:11px;color:var(--mut)}.ak-tlr div{position:relative;height:14px}.ak-tlr i{position:absolute;transform:translateX(-50%);font-style:normal}
@@ -716,6 +719,68 @@ dialog::backdrop{background:rgba(5,16,34,.6)}
 </div>
 </section>
 
+<!-- ============ IDENTITÉ DE JEU ============ -->
+<section class="view" id="v-philosophie">
+<p class="intro">La philosophie, c'est ce que nous voulons être : nos valeurs et nos attitudes, quel que soit le résultat.</p>
+<div class="grid2">
+<div>
+<div class="panel"><div class="ph"><h3>Notre identité</h3><span class="save-st" id="phSt"></span></div><div class="pb">
+<label for="phDev">Notre devise</label><input id="phDev" data-ph="devise" maxlength="120" placeholder="Ex. Jouer ensemble, progresser chaque jour">
+<label for="phTxt" style="margin-top:10px">Ce que nous voulons être</label><textarea id="phTxt" data-ph="texte" style="min-height:150px" placeholder="Le joueur au centre, le plaisir de jouer, un jeu tourné vers l'avant…"></textarea>
+</div></div>
+<div class="panel"><div class="ph"><h3>Attitudes attendues</h3></div><div class="pb">
+<label for="phJ">Des joueurs</label><textarea id="phJ" data-ph="joueurs" placeholder="Ponctualité, écoute, s'encourager…"></textarea>
+<label for="phE" style="margin-top:10px">Des éducateurs</label><textarea id="phE" data-ph="educs" placeholder="Exemplarité, bienveillance, exigence…"></textarea>
+<label for="phP" style="margin-top:10px">Des parents</label><textarea id="phP" data-ph="parents" placeholder="Encourager sans coacher, respecter l'arbitre…"></textarea>
+</div></div>
+</div>
+<div>
+<div class="panel"><div class="ph"><h3>Nos valeurs</h3></div><div class="pb">
+<div class="chips" id="phVals"></div>
+<div class="row" style="margin-top:12px"><div><label for="phNew">Ajouter une valeur</label><input id="phNew" maxlength="30" placeholder="Ex. Respect"></div><button id="phAdd" style="flex:0 1 auto">Ajouter</button></div>
+<p class="mut" style="margin:12px 0 6px">Suggestions :</p><div class="chips" id="phSug"></div>
+</div></div>
+<div class="panel" id="phShareP" hidden><div class="ph"><h3>Partager avec les éducateurs</h3></div><div class="pb"><p style="margin:0 0 10px">Les éducateurs invités pourront lire la philosophie du club dans « Partage & codes ».</p><div id="phShare"></div></div></div>
+</div>
+</div>
+</section>
+
+<section class="view" id="v-projet">
+<p class="intro">Le projet de jeu, c'est notre façon de jouer sur la durée : un style, un système de référence et des principes pour chaque phase de jeu.</p>
+<div class="panel"><div class="pb row">
+<div><label for="pjFor">Projet de jeu pour</label><select id="pjFor"></select></div>
+<div><label for="pjSys">Système de référence</label><input id="pjSys" data-pj="sys" maxlength="40" placeholder="Ex. 1-3-3-1"></div>
+<span class="save-st" id="pjSt" style="flex:0 1 auto"></span>
+</div><div class="pb" style="padding-top:0"><label>Notre style de jeu</label><div class="chips" id="pjStyle"></div><div class="acts" id="pjShare" style="margin-top:12px"></div></div></div>
+<div class="pjph" id="pjPhases"></div>
+</section>
+
+<section class="view" id="v-plan">
+<p class="intro">Le plan de jeu adapte notre projet de jeu à un match précis : ce que fait l'adversaire, et comment on va jouer contre lui.</p>
+<div class="panel mbar"><select id="plSel" aria-label="Choisir le match"></select><a class="btn sm" href="#causerie">Créer un match</a><span class="save-st" id="plSt"></span><div class="msum" id="plSum"></div></div>
+<div class="grid2" id="plZ">
+<div>
+<div class="panel"><div class="ph"><h3>L'adversaire</h3></div><div class="pb">
+<label for="plAs">Son système</label><input id="plAs" data-pl="a.sys" maxlength="40" placeholder="Ex. 1-2-3-2">
+<label for="plAf" style="margin-top:10px">Ses forces</label><textarea id="plAf" data-pl="a.forces"></textarea>
+<label for="plAw" style="margin-top:10px">Ses faiblesses</label><textarea id="plAw" data-pl="a.faib"></textarea>
+<label for="plAk" style="margin-top:10px">Points à surveiller</label><textarea id="plAk" data-pl="a.cles" placeholder="Ex. le n° 9 rapide dans la profondeur, les touches longues…"></textarea>
+</div></div>
+<div class="panel"><div class="ph"><h3>Rappel du projet de jeu</h3><a href="#projet" class="mut">Modifier</a></div><div class="pb" id="plRap"></div></div>
+</div>
+<div class="panel"><div class="ph"><h3>Notre plan</h3></div><div class="pb">
+<label for="plNs">Notre système pour ce match</label><input id="plNs" data-pl="n.sys" maxlength="40">
+<label for="plNa" style="margin-top:10px">Avec le ballon</label><textarea id="plNa" data-pl="n.att"></textarea>
+<label for="plNd" style="margin-top:10px">Sans le ballon</label><textarea id="plNd" data-pl="n.def"></textarea>
+<label for="plNt" style="margin-top:10px">Transitions</label><textarea id="plNt" data-pl="n.tr"></textarea>
+<label for="plNc" style="margin-top:10px">Coups de pied arrêtés</label><textarea id="plNc" data-pl="n.cpa"></textarea>
+<label for="plSch" style="margin-top:10px">Schéma de l'ardoise tactique</label><select id="plSch" data-pl="sch"></select><div id="plMini"></div>
+<div class="acts" style="margin-top:12px"><button id="plToCz">Reprendre dans la causerie</button></div>
+<p class="mut" style="margin:6px 0 0">Remplit les cases vides de la causerie (avec et sans ballon, adversaire) avec ce plan.</p>
+</div></div>
+</div>
+</section>
+
 <!-- ============ PARTAGE ============ -->
 <section class="view" id="v-partage">
 <div class="grid2">
@@ -818,8 +883,8 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const CATS=['U6','U7','U8','U9','U10','U11','U12','U13','U14','U15','U16','U17','U18','Séniors'];
 let GROUPES=[...CATS];   // remplacé par les catégories de la session
 let META={},SESS=null,CODES=[],SESSIONS=[];
-const COLS=['joueurs','seances','exos','rpe','events','tactiques','tests','matchs'];
-const SHAREABLE={seances:'Séance',exos:'Exercice',tactiques:'Schéma tactique',events:'Événement'};
+const COLS=['joueurs','seances','exos','rpe','events','tactiques','tests','matchs','identite','plans'];
+const SHAREABLE={identite:'Identité de jeu',seances:'Séance',exos:'Exercice',tactiques:'Schéma tactique',events:'Événement'};
 const S={};COLS.forEach(c=>S[c]=[]);
 let SH=[];               // documents de la collection « partage »
 let db=null,me=null,OWN=false;
@@ -856,6 +921,11 @@ const isShared=(c,id)=>SH.some(x=>x.id===shId(c,id));
 function shareDoc(c,x){
   if(c==='seances')return{titre:x.titre,sous:`${x.groupe} · ${x.duree||0} min`,d:{titre:x.titre,obj:x.obj||'',groupe:x.groupe,duree:x.duree||0,blocs:x.blocs||[]}};
   if(c==='exos'){const{id,maj,ex,perso,schId,...d}=x;if(d.sch)d.sch=akClean(d.sch);return{titre:x.nom,sous:`${(PH[x.ph]||'').split(' (')[0]} · ${x.pr} · ${x.dur} min`,d}}
+  if(c==='identite'){
+    if(x.id==='philo')return{titre:'Philosophie de jeu',sous:x.devise||'',d:{devise:x.devise||'',texte:x.texte||'',valeurs:x.valeurs||[],joueurs:x.joueurs||'',educs:x.educs||'',parents:x.parents||''}};
+    const k=String(x.id).replace('projet_',''),schs={};IDP.forEach(([p])=>{const t=x.s?.[p]&&S.tactiques.find(y=>y.id===x.s[p]);if(t)schs[p]=akClean(t)});
+    return{titre:'Projet de jeu · '+(k==='club'?'club':k),sous:[x.sys,(x.style||[]).join(', ')].filter(Boolean).join(' · '),d:{cle:k,sys:x.sys||'',style:x.style||[],p:x.p||{},schs}};
+  }
   if(c==='tactiques'){const d=akClean(x);return{titre:d.nom,sous:`${AK_TYPES[d.type]} · ${AK_FMT[d.ter.f].lab}`,d}}
   return{titre:x.titre,sous:`${x.type}${x.groupe?' · '+x.groupe:''} · ${fmtD(x.date)}${x.heure?' '+x.heure.replace(':','h'):''}`,d:{titre:x.titre,type:x.type,groupe:x.groupe||'',date:x.date,heure:x.heure||'',lieu:x.lieu||''}};
 }
@@ -1335,12 +1405,15 @@ function shBody(x){
   if(x.kind==='seances')return`${d.obj?`<p style="margin:0 0 6px">${esc(d.obj)}</p>`:''}<ol style="margin:0;padding-left:20px">${(d.blocs||[]).map(b=>`<li>${esc(b.nom)} <span class="mut">${esc(b.duree)} min${b.notes?' · '+esc(b.notes):''}</span></li>`).join('')}</ol>`;
   if(x.kind==='exos')return`<p style="margin:0 0 6px">${esc(d.cons)}</p><p class="mut" style="margin:0">${esc(d.cat)} · ${esc(d.eff)} · ${esc(d.esp)}${d.evo?' · Évolution : '+esc(d.evo):''}</p>`+(d.sch?miniBoard(d.sch):'');
   if(x.kind==='tactiques')return miniBoard(d);
+  if(x.kind==='identite'){const tx=(l,v)=>v?`<p style="margin:0 0 8px"><b>${l}</b><br>${esc(v).replace(/\n/g,'<br>')}</p>`:'';
+    if(d.p)return IDP.filter(([k])=>d.p[k]||d.schs?.[k]).map(([k,l])=>`<b>${l}</b><ul style="margin:2px 0 6px;padding-left:20px">${String(d.p[k]||'').split('\n').filter(t=>t.trim()).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${d.schs?.[k]?miniBoard(d.schs[k]):''}`).join('')||'<p class="mut" style="margin:0">Aucun principe écrit.</p>';
+    return`${d.valeurs?.length?`<div class="chips" style="margin-bottom:8px">${d.valeurs.map(v=>`<span class="tag">${esc(v)}</span>`).join('')}</div>`:''}${tx('Ce que nous voulons être',d.texte)}${tx('Des joueurs',d.joueurs)}${tx('Des éducateurs',d.educs)}${tx('Des parents',d.parents)}`}
   return`<p class="mut" style="margin:0">${esc(d.lieu||'')}</p>`;
 }
 async function importShared(id){
   const x=SH.find(y=>y.id===id);if(!x)return;const d=JSON.parse(JSON.stringify(x.d||{}));
   if(x.kind==='seances'){d.date=today();d.duree=(d.blocs||[]).reduce((a,b)=>a+(+b.duree||0),0)}
-  if(!SHAREABLE[x.kind])return;
+  if(!SHAREABLE[x.kind]||x.kind==='identite')return;
   if(await save(x.kind,uid(),d))toast('Copié dans ton carnet');
 }
 function renderPartage(){
@@ -1350,7 +1423,7 @@ function renderPartage(){
   $('#pHelp').innerHTML=!db?'<p class="mut" style="margin:0">Le partage demande d’être connecté.</p>':OWN?
     `<p style="margin:0">${L.length?`${L.length} élément${L.length>1?'s':''} visible${L.length>1?'s':''} par les éducateurs invités.`:'Rien n’est partagé pour l’instant. Utilise le bouton « Partager » sur une séance, un exercice de ta bibliothèque, un schéma ou un événement.'}</p>`:
     `<p style="margin:0">${L.length?'Ouvre un élément pour le voir, puis copie-le dans ton carnet pour l’utiliser ou le modifier.':'Le coach n’a encore rien partagé.'}</p>`;
-  $('#pList').innerHTML=L.map(x=>`<details class="sh"><summary><span class="tag">${esc(SHAREABLE[x.kind]||x.kind)}</span><b>${esc(x.titre)}</b><span class="mut">${esc(x.sous||'')}</span></summary><div class="body">${shBody(x)}<div class="acts" style="margin-top:10px">${OWN?`<button class="sm danger" data-del="partage|${esc(x.kind)}~${esc(x.src)}">Ne plus partager</button>`:`<button class="sm pri" data-imp="${esc(x.id)}">Copier dans mon carnet</button>`}</div></div></details>`).join('');
+  $('#pList').innerHTML=L.map(x=>`<details class="sh"><summary><span class="tag">${esc(SHAREABLE[x.kind]||x.kind)}</span><b>${esc(x.titre)}</b><span class="mut">${esc(x.sous||'')}</span></summary><div class="body">${shBody(x)}<div class="acts" style="margin-top:10px">${OWN?`<button class="sm danger" data-del="partage|${esc(x.kind)}~${esc(x.src)}">Ne plus partager</button>`:x.kind==='identite'?'':`<button class="sm pri" data-imp="${esc(x.id)}">Copier dans mon carnet</button>`}</div></div></details>`).join('');
   $('#pHow').innerHTML=OWN?`<p class="note">Joueurs, RPE et tests ne sont jamais partagés : ce sont des données sur des mineurs.</p>
   <ol style="margin:0;padding-left:20px"><li>Choisis ce que tu partages avec le bouton « Partager » dans Séances, Ma bibliothèque, Ardoise ou Calendrier.</li>${EXT?'<li>Envoie aux éducateurs l’adresse du site : chacun crée son compte avec un code d’invitation.</li>':'<li>Invite les éducateurs avec le bouton Partager de claude.ai, en haut de cette page : c’est là que tu décides <b>qui</b> peut ouvrir l’appli.</li>'}<li>Donne à chacun un code d’invitation (ci-contre) : sans code, impossible de créer sa session. Supprimer le code bloque sa session.</li><li>Chaque éducateur invité voit ce que tu as partagé, et a son propre carnet privé que personne d’autre ne voit, toi compris.</li><li>Une modification d’un élément partagé est envoyée automatiquement. « Ne plus partager » le retire tout de suite.</li></ol>`:
   `<ol style="margin:0;padding-left:20px"><li>Ton carnet (séances, joueurs, RPE, tests…) est privé : personne d’autre ne le voit, le coach compris.</li><li>Les éléments ci-contre sont partagés par le coach. Tu peux les copier dans ton carnet.</li><li>Une copie t’appartient : les modifications du coach ne la changent pas.</li></ol>`;
@@ -1607,6 +1680,90 @@ $('#mDlg').addEventListener('close',async()=>{
   if(await save('matchs',id,o)){renderMatch();toast('Match créé : tous les joueurs du groupe sont convoqués')}
 });
 
+/* ---------- IDENTITÉ DE JEU : philosophie, projet de jeu, plan de jeu ---------- */
+const IDV=['Respect','Plaisir','Solidarité','Exigence','Courage','Humilité','Progrès','Ambition','Esprit d’équipe','Engagement'];
+const IDS=['Possession','Jeu combiné','Jeu direct','Jeu sur les côtés','Pressing haut','Bloc médian','Bloc bas','Contre-attaque','Contre-pressing'];
+const IDP=[['att','Attaque (avec ballon)'],['def','Défense (sans ballon)'],['ta','Transition offensive'],['td','Transition défensive'],['cpa','Coups de pied arrêtés']];
+const IDW={},IDT={};let idEditAt=0;
+const idClone=o=>JSON.parse(JSON.stringify(o));
+/* copie de travail d'un document (collection identite ou plans) : rechargée seulement si on n'est pas en train d'écrire */
+function idWork(c,id,def){
+  const src=S[c].find(x=>x.id===id),busy=IDT[c+id]||Date.now()-idEditAt<3000;
+  if(!IDW[c+id]||(!busy&&src))IDW[c+id]=src?idClone(src):def();
+  return IDW[c+id];
+}
+function idQueue(c,id,st){
+  idEditAt=Date.now();$(st).textContent='Modifications…';clearTimeout(IDT[c+id]);
+  IDT[c+id]=setTimeout(async()=>{IDT[c+id]=null;const{id:_,maj,...o}=IDW[c+id];const ok=await save(c,id,o);$(st).textContent=ok?'Enregistré':'Non enregistré'},700);
+}
+const idSet=(o,path,v)=>{const k=path.split('.');let t=o;for(let i=0;i<k.length-1;i++)t=t[k[i]]=t[k[i]]&&typeof t[k[i]]==='object'?t[k[i]]:{};t[k[k.length-1]]=v};
+const idGetv=(o,path)=>path.split('.').reduce((t,k)=>t?.[k],o);
+const idFill=(sel,attr,o)=>$$(sel).forEach(e=>{if(e!==document.activeElement){const v=idGetv(o,e.dataset[attr]);e.value=v??''}});
+const tacOpts=(cur,f)=>'<option value="">Aucun</option>'+opts(S.tactiques.filter(t=>!f||(t.type||'tactique')===f||t.id===cur).slice().sort((a,b)=>String(a.nom).localeCompare(String(b.nom),'fr')).map(t=>[t.id,t.nom]),cur||'');
+const tacMini=id=>{const t=S.tactiques.find(x=>x.id===id);return t?akMini(t):''};
+
+// --- Philosophie
+const phNew=()=>({devise:'',texte:'',valeurs:[],joueurs:'',educs:'',parents:''});
+function renderPhilo(){
+  const o=idWork('identite','philo',phNew);
+  idFill('[data-ph]','ph',o);
+  const V=Array.isArray(o.valeurs)?o.valeurs:[];
+  $('#phVals').innerHTML=V.length?V.map((v,i)=>`<button data-phrm="${i}" aria-label="Retirer ${esc(v)}">${esc(v)} <span aria-hidden="true">✕</span></button>`).join(''):'<p class="mut" style="margin:0">Aucune valeur pour l’instant.</p>';
+  $('#phSug').innerHTML=IDV.filter(v=>!V.includes(v)).map(v=>`<button data-phadd="${esc(v)}">+ ${esc(v)}</button>`).join('');
+  $('#phShareP').hidden=!(OWN&&db);$('#phShare').innerHTML=shareBtn('identite','philo');
+}
+$('#v-philosophie').addEventListener('input',e=>{const k=e.target.dataset.ph;if(!k)return;const o=idWork('identite','philo',phNew);o[k]=e.target.value.slice(0,4000);idQueue('identite','philo','#phSt')});
+const phAddV=v=>{v=String(v).trim().slice(0,30);if(!v)return;const o=idWork('identite','philo',phNew);o.valeurs=Array.isArray(o.valeurs)?o.valeurs:[];if(o.valeurs.some(x=>x.toLowerCase()===v.toLowerCase()))return;o.valeurs.push(v);idQueue('identite','philo','#phSt');renderPhilo()};
+$('#v-philosophie').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.phadd)phAddV(b.dataset.phadd);
+  if(b.dataset.phrm!=null){const o=idWork('identite','philo',phNew);o.valeurs.splice(+b.dataset.phrm,1);idQueue('identite','philo','#phSt');renderPhilo()}
+  if(b.id==='phAdd'){phAddV($('#phNew').value);$('#phNew').value=''}});
+$('#phNew').addEventListener('keydown',e=>{if(e.key==='Enter'){phAddV(e.target.value);e.target.value=''}});
+
+// --- Projet de jeu (club ou une catégorie)
+let pjKey=localStorage.getItem('co-pj')||'club';
+const pjNew=()=>({cle:pjKey,sys:'',style:[],p:{},s:{}});
+$('#pjPhases').innerHTML=IDP.map(([k,l])=>`<article class="panel"><div class="ph"><h3>${l}</h3></div><div class="pb"><label for="pj_${k}">Principes (un par ligne)</label><textarea id="pj_${k}" data-pj="p.${k}" style="min-height:110px"></textarea><label for="pjs_${k}" style="margin-top:10px">Schéma de l'ardoise tactique</label><select id="pjs_${k}" data-pj="s.${k}"></select><div class="pjmini" id="pjm_${k}"></div></div></article>`).join('');
+function renderProjet(){
+  const keys=[['club','Le club (toutes catégories)'],...GROUPES.map(g=>[g,g])];if(!keys.some(k=>k[0]===pjKey))pjKey='club';
+  $('#pjFor').innerHTML=opts(keys,pjKey);
+  const o=idWork('identite','projet_'+pjKey,pjNew);o.p=o.p||{};o.s=o.s||{};
+  idFill('[data-pj]:not(select)','pj',o);
+  IDP.forEach(([k])=>{const s=$('#pjs_'+k);if(s!==document.activeElement)s.innerHTML=tacOpts(o.s[k],'tactique');$('#pjm_'+k).innerHTML=o.s[k]?tacMini(o.s[k]):''});
+  const st=Array.isArray(o.style)?o.style:[];$('#pjStyle').innerHTML=IDS.map(v=>`<button data-pjst="${esc(v)}" aria-pressed="${st.includes(v)}">${esc(v)}</button>`).join('');
+  $('#pjShare').innerHTML=OWN&&db?shareBtn('identite','projet_'+pjKey):'';
+}
+$('#pjFor').onchange=e=>{pjKey=e.target.value;localStorage.setItem('co-pj',pjKey);renderProjet()};
+$('#v-projet').addEventListener('input',e=>{const k=e.target.dataset.pj;if(!k)return;const o=idWork('identite','projet_'+pjKey,pjNew);idSet(o,k,e.target.value.slice(0,4000));idQueue('identite','projet_'+pjKey,'#pjSt');if(e.target.tagName==='SELECT')renderProjet()});
+$('#pjStyle').addEventListener('click',e=>{const v=e.target.closest('[data-pjst]')?.dataset.pjst;if(!v)return;const o=idWork('identite','projet_'+pjKey,pjNew);o.style=Array.isArray(o.style)?o.style:[];o.style=o.style.includes(v)?o.style.filter(x=>x!==v):[...o.style,v];idQueue('identite','projet_'+pjKey,'#pjSt');renderProjet()});
+
+// --- Plan de jeu : un par match
+let plMid=localStorage.getItem('co-pl')||'';
+const plNew=()=>({a:{},n:{},sch:''});
+function plPick(){if(S.matchs.some(m=>m.id===plMid))return plMid;const td=today(),up=S.matchs.filter(m=>m.date>=td).sort((a,b)=>a.date.localeCompare(b.date))[0];return(up||S.matchs.slice().sort((a,b)=>b.date.localeCompare(a.date))[0])?.id||''}
+function renderPlan(){
+  plMid=plPick();const L=S.matchs.slice().sort((a,b)=>b.date.localeCompare(a.date)),m=S.matchs.find(x=>x.id===plMid);
+  if($('#plSel')!==document.activeElement)$('#plSel').innerHTML=L.length?L.map(x=>`<option value="${esc(x.id)}"${x.id===plMid?' selected':''}>${esc(fmtD(x.date))} · ${esc(x.groupe)} · ${esc(x.adv)}</option>`).join(''):'<option value="">Aucun match</option>';
+  $('#plZ').hidden=!m;
+  $('#plSum').innerHTML=m?`<b>${esc(m.groupe)} – ${esc(m.adv)}</b><span class="mut">${esc(pd(m.date).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}))}${m.heure?' · '+esc(m.heure.replace(':','h')):''} · ${esc(m.lieu||'')}</span>`:'<span class="mut">Crée d’abord le match dans Jour de match : le plan de jeu s’y rattache.</span>';
+  if(!m)return;
+  const o=idWork('plans',plMid,plNew);o.a=o.a||{};o.n=o.n||{};
+  idFill('[data-pl]:not(select)','pl',o);
+  if($('#plSch')!==document.activeElement)$('#plSch').innerHTML=tacOpts(o.sch,'tactique');$('#plMini').innerHTML=o.sch?tacMini(o.sch):'';
+  const pj=S.identite.find(x=>x.id==='projet_'+m.groupe)||S.identite.find(x=>x.id==='projet_club');
+  $('#plRap').innerHTML=pj?`<p class="mut" style="margin:0 0 8px">${pj.id==='projet_club'?'Projet du club':'Projet '+esc(m.groupe)}${pj.sys?' · système '+esc(pj.sys):''}${(pj.style||[]).length?' · '+pj.style.map(esc).join(', '):''}</p>${IDP.filter(([k])=>pj.p?.[k]).map(([k,l])=>`<b>${l}</b><ul style="margin:2px 0 8px;padding-left:20px">${String(pj.p[k]).split('\n').filter(s=>s.trim()).map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`).join('')||'<p class="mut" style="margin:0">Aucun principe écrit.</p>'}`:'<p class="mut" style="margin:0">Aucun projet de jeu pour l’instant. <a href="#projet">Le rédiger</a></p>';
+}
+$('#plSel').onchange=e=>{plMid=e.target.value;localStorage.setItem('co-pl',plMid);renderPlan()};
+$('#v-plan').addEventListener('input',e=>{const k=e.target.dataset.pl;if(!k||!plMid)return;const o=idWork('plans',plMid,plNew);idSet(o,k,e.target.value.slice(0,4000));idQueue('plans',plMid,'#plSt');if(k==='sch')$('#plMini').innerHTML=e.target.value?tacMini(e.target.value):''});
+$('#plToCz').onclick=async()=>{
+  const m=S.matchs.find(x=>x.id===plMid);if(!m)return;const o=idWork('plans',plMid,plNew);
+  const adv=[o.a?.sys?'Système : '+o.a.sys:'',o.a?.forces?'Forces : '+o.a.forces:'',o.a?.faib?'Faiblesses : '+o.a.faib:'',o.a?.cles?'À surveiller : '+o.a.cles:''].filter(Boolean).join('\n');
+  const add={sys:o.n?.sys||'',att:o.n?.att||'',def:o.n?.def||'',adv};
+  if(mT)await flushM();MID=m.id;localStorage.setItem('co-mid',MID);loadMD(true);if(!MD)return;
+  let n=0;Object.entries(add).forEach(([k,v])=>{if(v&&!MD.cz[k]){MD.cz[k]=v;n++}});
+  if(n){touch();await flushM()}location.hash='#causerie';toast(n?`Causerie complétée (${n} rubrique${n>1?'s':''})`:'La causerie était déjà remplie : rien n’a été remplacé');
+};
+
 function rerender(c){
   if(!c||c==='seances'){renderSeances();renderCal()}
   if(!c||c==='exos')renderPerso()
@@ -1619,10 +1776,13 @@ function rerender(c){
   if(!c||c==='partage'){renderSeances();renderPerso();renderTac();renderCal();renderPartage()}
   if(!c||c==='codes')renderCodes();
   if(!c||c==='matchs'||c==='joueurs')renderMatch();
+  if(!c||c==='identite'||c==='partage')renderPhilo();
+  if(!c||c==='identite'||c==='tactiques'||c==='partage')renderProjet();
+  if(!c||c==='plans'||c==='matchs'||c==='identite'||c==='tactiques')renderPlan();
   renderHome();
 }
-const TITLES={accueil:'Vue d’ensemble',calendrier:'Calendrier',effectif:'Joueurs',rpe:'RPE & charge',tests:'Tests',seances:'Séances',mabiblio:'Ma bibliothèque',conception:'Ardoise d’entraînement',ardoise:'Ardoise tactique',causerie:'Causerie',rotations:'Gestion des rotations',stats:'Stats',partage:'Partage & codes'};
-const GRPS=[['Portail',['accueil','calendrier']],['Effectif',['effectif','rpe','tests']],['Entraînement',['seances','mabiblio','conception']],['Tactique',['ardoise']],['Jour de match',['causerie','rotations','stats']],['Paramètres',['partage']]];
+const TITLES={accueil:'Vue d’ensemble',calendrier:'Calendrier',effectif:'Joueurs',rpe:'RPE & charge',tests:'Tests',seances:'Séances',mabiblio:'Ma bibliothèque',conception:'Ardoise d’entraînement',ardoise:'Ardoise tactique',philosophie:'Philosophie',projet:'Projet de jeu',plan:'Plan de jeu',causerie:'Causerie',rotations:'Gestion des rotations',stats:'Stats',partage:'Partage & codes'};
+const GRPS=[['Portail',['accueil','calendrier']],['Identité de jeu',['philosophie','projet','plan']],['Effectif',['effectif','rpe','tests']],['Entraînement',['seances','mabiblio','conception']],['Tactique',['ardoise']],['Jour de match',['causerie','rotations','stats']],['Paramètres',['partage']]];
 const VIEWS=Object.keys(TITLES);
 const CAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 $('#groups').innerHTML=GRPS.map(([n,vs])=>`<div class="grp" data-v="${vs.join(' ')}"><a class="gl" href="#${vs[0]}">${n}${vs.length>1?CAR:''}</a>${vs.length>1?`<div class="dd">${vs.map(v=>`<a href="#${v}">${TITLES[v]}</a>`).join('')}</div>`:''}</div>`).join('');
