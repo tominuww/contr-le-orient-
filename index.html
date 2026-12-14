@@ -353,6 +353,65 @@ dialog::backdrop{background:rgba(5,16,34,.6)}
 .save-st{font-size:13px;color:var(--mut)}
 .sh{display:none}
 @media(max-width:600px){.lg{display:none}.sh{display:inline}.st input{width:42px;padding:4px 2px}.st td,.st th,.st2 td,.st2 th{padding:5px 3px}.st td:first-child,.st2 td:first-child{white-space:normal!important;font-size:14px}.st .pos,.st2 .pos{min-width:28px;margin-right:4px}}
+/* ardoise tactique */
+.ak{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+@media(min-width:1100px){.ak{grid-template-columns:minmax(0,1fr) 370px}}
+.ak-bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:var(--pan);border:1px solid var(--line);border-radius:10px 10px 0 0;padding:8px 10px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.ak-bar select{width:auto;min-height:36px;padding:4px 8px;font-size:14px}
+.ak-bar button:disabled{opacity:.4;cursor:default}
+.ak-seqs{display:flex;align-items:center;gap:6px}
+.ak-seqs button{min-width:36px}
+.ak-seqs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.ak-board{background:#0f6a3a;border-inline:1px solid var(--line);touch-action:none;user-select:none;-webkit-user-select:none;line-height:0}
+.ak-board svg{display:block;width:100%;height:auto;max-height:calc(100vh - 200px);margin:auto}
+.ak-board svg.ak-add{cursor:crosshair}
+.ak-board .ak-o{cursor:grab}
+.ak-ctx{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;min-height:54px;background:var(--pan);border:1px solid var(--line);border-radius:0 0 10px 10px;padding:8px 10px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.ak-ctx b{margin-right:4px;font-size:15px}
+.ak-ctx .mut{flex:1 1 220px}
+.ak-tabs{padding:10px 10px 0}
+.ak-tabs button{flex:1 1 auto}
+.ak-pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+.ak-pal button{flex-direction:column;gap:2px;min-height:62px;padding:6px 4px;font-size:13px;font-weight:600;line-height:1.15}
+.ak-pal svg{width:26px;height:26px;flex:none}
+.ak-pal button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.seg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.ak-h{font:700 19px "Barlow Condensed",sans-serif;color:var(--head);margin:0 0 10px}
+.ak-sw{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.ak-sw button{width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;border:2px solid var(--line)}
+.ak-sw button[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:2px}
+.ak-tlr,.ak-tlrow{display:grid;grid-template-columns:118px minmax(0,1fr);align-items:center}
+.ak-tlr{font-size:11px;color:var(--mut)}.ak-tlr div{position:relative;height:14px}.ak-tlr i{position:absolute;transform:translateX(-50%);font-style:normal}
+.ak-tlrow{margin-top:6px;font-size:13px}.ak-tlrow>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:6px}
+.ak-tltr{position:relative;height:28px;background:var(--pan2);border:1px solid var(--line);border-radius:4px}
+.ak-tltr b{position:absolute;top:2px;bottom:2px;border-radius:3px;font-size:11px;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;overflow:hidden;white-space:nowrap;min-width:14px}
+.ak-tltr b i{position:absolute;right:0;top:0;bottom:0;width:12px;cursor:ew-resize;background:rgba(0,0,0,.28)}
+.ak-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.ak-col{display:flex;align-items:center;gap:8px;margin:0;color:var(--ink);font-weight:600}
+.ak-col input{width:46px;min-height:36px;padding:2px;flex:none}
+.ak-list{margin-top:12px;display:grid;gap:8px}
+.ak-dos summary{cursor:pointer;font:700 18px "Barlow Condensed",sans-serif;color:var(--head);padding:4px 0}
+.ak-item{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;align-items:start;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--pan2);margin-top:6px}
+.ak-item.on{border-color:var(--acc)}
+.ak-item .acts{margin-top:6px}
+.ak-th{padding:0;min-height:0;border:0;background:none;display:block}
+.ak-mini{display:block;width:118px;height:auto;border-radius:4px}
+.ak-link{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:color-mix(in srgb,var(--acc) 22%,var(--pan));border:1px solid var(--acc);border-radius:8px;padding:10px 12px;margin-bottom:12px}
+.ak-link span{flex:1 1 260px;font-weight:600}
+.xsch{display:flex;gap:8px;align-items:end}.xsch select{flex:1}
+.rotT td,.rotT th{text-align:center}.rotT td:first-child,.rotT th:first-child{text-align:left}
+.gchip{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:4px;border:1px solid rgba(0,0,0,.3)}
+#print{display:none}
+@media print{
+  body>*:not(#print){display:none!important}
+  #print{display:block;color:#111;background:#fff;font:12pt/1.4 Barlow,Arial,sans-serif}
+  #print h1{font:700 22pt "Barlow Condensed",Arial;margin:0 0 4px}#print h2{font:700 15pt "Barlow Condensed",Arial;margin:14px 0 4px}
+  #print .pb2{break-inside:avoid;border-top:1px solid #bbb;padding-top:8px;margin-top:10px}
+  #print svg{width:100%;max-width:16cm;height:auto;display:block;margin:6px 0}
+  #print table{border-collapse:collapse;width:100%}#print td,#print th{border:1px solid #999;padding:3px 6px;font-size:10pt}
+  #print tr{background:none!important}#print .mut{color:#555}
+  @page{margin:12mm}
+}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -405,6 +464,12 @@ dialog::backdrop{background:rgba(5,16,34,.6)}
 <div style="flex-basis:100%"><label for="sTitre">Thème de la séance</label><input id="sTitre" placeholder="Ex. Conserver pour progresser"></div>
 <div style="flex-basis:100%"><label for="sObj">Objectif / critères de réussite</label><textarea id="sObj" placeholder="Ce que les joueurs doivent réussir à faire"></textarea></div>
 </div>
+<div class="row" style="margin-top:10px">
+<div style="flex-basis:100%"><label for="sPlan">Plan d'ensemble sur l'ardoise (facultatif)</label><div class="xsch"><select id="sPlan"></select><button type="button" class="sm" id="sPlanDraw" style="flex:0 0 auto">Dessiner le plan</button></div></div>
+<div><label for="sGr">Groupes en rotation</label><input id="sGr" type="number" min="0" max="8" inputmode="numeric" placeholder="0 = sans rotation"></div>
+<div><label for="sRd">Minutes par atelier</label><input id="sRd" type="number" min="1" max="60" inputmode="numeric" placeholder="12"></div>
+</div>
+<div id="sRotT"></div>
 <h3 style="margin:18px 0 10px">Déroulé</h3>
 <div id="sBlocs"></div>
 <div class="total"><span class="mut">Durée totale</span><span><span class="num" id="sTot">0</span> min</span></div>
@@ -432,7 +497,7 @@ dialog::backdrop{background:rgba(5,16,34,.6)}
 <div><label for="xEsp">Espace</label><input id="xEsp" placeholder="20 × 15 m"></div>
 <div style="flex-basis:100%"><label for="xCons">Organisation et consignes</label><textarea id="xCons"></textarea></div>
 <div style="flex-basis:100%"><label for="xEvo">Variables / évolutions</label><input id="xEvo"></div>
-<div style="flex-basis:100%"><label for="xSch">Schéma de l'ardoise (facultatif)</label><select id="xSch"></select></div>
+<div style="flex-basis:100%"><label for="xSch">Schéma de l'ardoise (facultatif)</label><div class="xsch"><select id="xSch"></select><button type="button" class="sm" id="xDraw" style="flex:0 0 auto">Dessiner sur l'ardoise</button></div></div>
 </div>
 <div class="row" style="margin-top:12px"><button class="pri" id="xSave">Ajouter à ma bibliothèque</button><button class="ghost" id="xCancel">Annuler</button></div>
 </div></div>
@@ -497,17 +562,57 @@ dialog::backdrop{background:rgba(5,16,34,.6)}
 
 <!-- ============ ARDOISE ============ -->
 <section class="view" id="v-ardoise">
-<p class="intro">Glisse les joueurs, trace courses (trait plein) et passes (pointillés).</p>
-<div class="tools" id="aTools">
-<button data-t="move" class="on">Déplacer</button><button data-t="run">Course →</button><button data-t="pass">Passe ⇢</button><button data-t="erase">Gomme</button>
-<button data-add="a">+ Bleu</button><button data-add="b">+ Orange</button><button data-add="ball">+ Ballon</button><button data-add="cone">+ Plot</button>
-<select id="aPreset" style="width:auto" aria-label="Placer une équipe"><option value="">Placer une équipe…</option><option value="5">Foot à 5 (U8)</option><option value="8">Foot à 8 (U13) 1-3-3-1</option><option value="11">Foot à 11 · 1-4-3-3</option></select>
-<button id="aHalf">Demi-terrain</button><button id="aClear" class="danger">Tout effacer</button>
+<div class="ak-link" id="akLink" hidden></div>
+<div class="ak">
+<div class="ak-main">
+<div class="ak-bar">
+<div class="acts"><button class="sm" id="akUndo" aria-label="Annuler" title="Annuler (Ctrl+Z)">↶</button><button class="sm" id="akRedo" aria-label="Rétablir" title="Rétablir (Ctrl+Y)">↷</button></div>
+<div class="ak-seqs"><span class="mut">Séquence</span><div class="acts" id="akSeqs"></div></div>
+<div class="acts"><button class="sm pri" id="akPlay">▶ Lancer</button><button class="sm" id="akReset" hidden>Revenir au départ</button><select id="akFrom" aria-label="Séquence de départ de l'animation"></select><select id="akSpeed" aria-label="Vitesse de l'animation"><option value=".5">Lent</option><option value="1" selected>Normal</option><option value="2">Rapide</option></select></div>
+<div class="acts"><button class="sm" id="akPng">Image</button><button class="sm" id="akVid">Vidéo</button></div>
+<span class="save-st" id="akState"></span>
 </div>
-<div class="board"><svg id="aSvg" viewBox="0 0 1050 680"></svg></div>
-<div class="grid2" style="margin-top:16px">
-<div class="panel"><div class="pb row"><div><label for="aNom">Nom du schéma</label><input id="aNom" placeholder="Ex. Sortie de balle 1-3-3-1"></div><button class="pri" id="aSave" style="flex:0 1 auto">Enregistrer</button></div></div>
-<div class="panel"><div class="ph"><h3>Schémas enregistrés</h3></div><div id="aList"></div></div>
+<div class="ak-board"><svg id="akSvg" viewBox="0 0 1000 650" role="application" aria-label="Terrain de l'ardoise tactique"></svg></div>
+<div class="ak-ctx" id="akCtx" aria-live="polite"></div>
+</div>
+<div class="panel ak-side">
+<div class="seg ak-tabs" role="tablist" aria-label="Réglages de l'ardoise"><button role="tab" data-aktab="terrain">Terrain</button><button role="tab" data-aktab="add">Ajouter</button><button role="tab" data-aktab="sel">Sélection<span id="akSelN"></span></button><button role="tab" data-aktab="anim">Animation</button><button role="tab" data-aktab="cols">Couleurs</button><button role="tab" data-aktab="list">Mes schémas</button></div>
+<div class="pb" data-akp="terrain">
+<label>Format</label><div class="seg" id="akFmt"><button data-f="4">Foot à 4</button><button data-f="5">Foot à 5</button><button data-f="8">Foot à 8</button><button data-f="11">Foot à 11</button><button data-f="libre">Surface libre</button></div>
+<div id="akFreeW" class="row" style="margin-top:10px"><div><label for="akL">Longueur (m)</label><input id="akL" type="number" min="5" max="120" inputmode="numeric"></div><div><label for="akW">Largeur (m)</label><input id="akW" type="number" min="5" max="90" inputmode="numeric"></div></div>
+<div id="akVueW"><label style="margin-top:12px">Partie du terrain</label><div class="seg" id="akVue"><button data-v="full">Entier</button><button data-v="half">Demi</button><button data-v="quart">Quart (devant le but)</button></div></div>
+<label style="margin-top:12px">Sens d'affichage</label><div class="seg" id="akOr"><button data-o="h">Horizontal</button><button data-o="v">Vertical</button></div>
+<div id="akCompW" style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">
+<div class="row"><div><label for="akFormA">Placer mon équipe</label><select id="akFormA"></select></div><div><label for="akFormB">Placer l'adversaire</label><select id="akFormB"></select></div></div>
+<div id="akMatchW" style="margin-top:10px"><label for="akMatch">Placer les titulaires d'un match</label><select id="akMatch"></select></div>
+</div>
+<div class="acts" style="margin-top:14px"><button class="sm danger" id="akClear">Vider le terrain</button></div>
+</div>
+<div class="pb" data-akp="add" hidden>
+<label>Joueurs</label><div class="ak-pal"><button type="button" data-akadd="j:A" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#c0221b" stroke="#fff" stroke-width="2"/></svg><span>Mon équipe</span></button><button type="button" data-akadd="j:B" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#f1f3f6" stroke="#fff" stroke-width="2"/></svg><span>Adversaire</span></button><button type="button" data-akadd="j:C" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#2f7bea" stroke="#fff" stroke-width="2"/></svg><span>Équipe 3</span></button><button type="button" data-akadd="j:D" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#f2b705" stroke="#fff" stroke-width="2"/></svg><span>Équipe 4</span></button><button type="button" data-akadd="j:J" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#ff6a13" stroke="#fff" stroke-width="2"/></svg><span>Joker</span></button><button type="button" data-akadd="j:GA" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#0b3a73" stroke="#fff" stroke-width="2"/></svg><span>Gardien</span></button><button type="button" data-akadd="j:GB" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#f0c24b" stroke="#fff" stroke-width="2"/></svg><span>Gardien adv.</span></button></div>
+<label style="margin-top:10px">Ballon et matériel</label><div class="ak-pal"><button type="button" data-akadd="ball" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="#fff" stroke="#111" stroke-width="2"/><path d="M12 8.5l3 2.2-1.1 3.5h-3.8L9 10.7z" fill="#111"/></svg><span>Ballon</span></button><button type="button" data-akadd="plot" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 16H5z" fill="#ff8a00"/></svg><span>Plot</span></button><button type="button" data-akadd="coupelle" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="13" rx="9" ry="5" fill="#ffd000"/></svg><span>Coupelle</span></button><button type="button" data-akadd="piquet" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v18" stroke="#ff3b3b" stroke-width="3"/></svg><span>Piquet</span></button><button type="button" data-akadd="mannequin" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="3.5" fill="#f2b705"/><rect x="7.5" y="10" width="9" height="12" rx="3" fill="#f2b705"/></svg><span>Mannequin</span></button><button type="button" data-akadd="minibut" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v9H4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 8v9M12 8v9M16 8v9" stroke="currentColor" opacity=".5"/></svg><span>Mini-but</span></button><button type="button" data-akadd="but" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20v12H2z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M7 6v12M12 6v12M17 6v12" stroke="currentColor" opacity=".5"/></svg><span>But</span></button><button type="button" data-akadd="echelle" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v8H3zM7 8v8M11 8v8M15 8v8" fill="none" stroke="#ffd000" stroke-width="2"/></svg><span>Échelle</span></button><button type="button" data-akadd="cerceau" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="#ff3b8b" stroke-width="2.5"/></svg><span>Cerceau</span></button><button type="button" data-akadd="haie" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16" stroke="#ff8a00" stroke-width="4"/><path d="M6 10v8M18 10v8" stroke="#ff8a00" stroke-width="2"/></svg><span>Haie</span></button></div>
+<label style="margin-top:10px">Dessin</label><div class="ak-pal"><button type="button" data-akadd="zone" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" fill="rgba(255,255,255,.15)" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/></svg><span>Zone</span></button><button type="button" data-akadd="txt" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M12 6v13" stroke="currentColor" stroke-width="2.5"/></svg><span>Texte</span></button><button type="button" data-akadd="fl:course" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h14" stroke="currentColor" stroke-width="2.5"/><path d="M15 7l6 5-6 5z" fill="currentColor"/></svg><span>Flèche course</span></button><button type="button" data-akadd="fl:passe" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h14" stroke="#ffe14d" stroke-width="2.5" stroke-dasharray="4 3"/><path d="M15 7l6 5-6 5z" fill="#ffe14d"/></svg><span>Flèche passe</span></button><button type="button" data-akadd="fl:conduite" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12q2-4 4 0t4 0 4 0" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15 7l6 5-6 5z" fill="currentColor"/></svg><span>Flèche conduite</span></button></div>
+<p class="mut" style="margin:10px 0 0">Choisis un élément puis touche le terrain : tu peux en poser plusieurs à la suite. Pour une zone, fais glisser.</p>
+</div>
+<div class="pb" data-akp="sel" hidden><div id="akSelBox"></div></div>
+<div class="pb" data-akp="anim" hidden>
+<p class="mut" id="akSeqInfo" style="margin:0 0 10px"></p>
+<div id="akTl" class="ak-tl"></div>
+<p class="mut" style="margin:10px 0">Glisse un bloc pour décaler son départ, tire son bord droit pour changer sa durée. Une séquence commence quand la précédente est finie.</p>
+<label class="chk"><input type="checkbox" id="akShowL" checked> Afficher les déplacements des joueurs</label>
+<label class="chk"><input type="checkbox" id="akShowB" checked> Afficher les passes et les tirs</label>
+<div class="acts" style="margin-top:10px"><button class="sm danger ghost" id="akSeqDel">Supprimer cette séquence</button></div>
+</div>
+<div class="pb" data-akp="cols" hidden><p class="mut" style="margin:0 0 10px">Couleur des chasubles de ce schéma.</p><div id="akColBox" class="ak-cols"></div><button class="sm" id="akColReset" style="margin-top:10px">Couleurs par défaut</button></div>
+<div class="pb" data-akp="list" hidden>
+<label for="akName">Nom du schéma</label><input id="akName" maxlength="80" placeholder="Ex. Sortie de balle à 3">
+<div class="row" style="margin-top:8px"><div><label for="akType">Type</label><select id="akType"><option value="tactique">Tactique</option><option value="exercice">Exercice</option><option value="seance">Plan de séance</option></select></div><div><label for="akDos">Dossier</label><input id="akDos" list="akDosL" maxlength="60" placeholder="Ex. Relances"><datalist id="akDosL"></datalist></div></div>
+<div class="acts" style="margin-top:10px"><button class="pri" id="akSave">Enregistrer</button><button id="akSaveCopy">Enregistrer une copie</button><button class="ghost" id="akNew">Nouveau schéma</button></div>
+<div class="row" style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px"><div><label for="akFilt">Afficher</label><select id="akFilt"><option value="">Tous les schémas</option><option value="tactique">Tactiques</option><option value="exercice">Exercices</option><option value="seance">Plans de séance</option></select></div><button class="sm" id="akImp" style="flex:0 1 auto">Importer un fichier</button><input type="file" id="akFile" accept=".json,application/json" hidden></div>
+<p class="mut" style="margin:6px 0 0">Importe aussi les fichiers exportés de ton ancienne ardoise.</p>
+<div id="akList" class="ak-list"></div>
+</div>
+</div>
 </div>
 </section>
 
@@ -700,6 +805,7 @@ dialog::backdrop{background:rgba(5,16,34,.6)}
 </div>
 </div>
 
+<script src="ardoise.js"></script>
 <script src="config.js"></script>
 <script src="supabase.js"></script>
 <script src="supabase-adapter.js"></script>
@@ -748,8 +854,8 @@ const shId=(c,id)=>c+'_'+id;
 const isShared=(c,id)=>SH.some(x=>x.id===shId(c,id));
 function shareDoc(c,x){
   if(c==='seances')return{titre:x.titre,sous:`${x.groupe} · ${x.duree||0} min`,d:{titre:x.titre,obj:x.obj||'',groupe:x.groupe,duree:x.duree||0,blocs:x.blocs||[]}};
-  if(c==='exos'){const{id,maj,ex,perso,...d}=x;return{titre:x.nom,sous:`${(PH[x.ph]||'').split(' (')[0]} · ${x.pr} · ${x.dur} min`,d}}
-  if(c==='tactiques')return{titre:x.nom,sous:x.half?'Demi-terrain':'Terrain entier',d:{nom:x.nom,items:x.items||[],arrows:x.arrows||[],half:!!x.half}};
+  if(c==='exos'){const{id,maj,ex,perso,schId,...d}=x;if(d.sch)d.sch=akClean(d.sch);return{titre:x.nom,sous:`${(PH[x.ph]||'').split(' (')[0]} · ${x.pr} · ${x.dur} min`,d}}
+  if(c==='tactiques'){const d=akClean(x);return{titre:d.nom,sous:`${AK_TYPES[d.type]} · ${AK_FMT[d.ter.f].lab}`,d}}
   return{titre:x.titre,sous:`${x.type}${x.groupe?' · '+x.groupe:''} · ${fmtD(x.date)}${x.heure?' '+x.heure.replace(':','h'):''}`,d:{titre:x.titre,type:x.type,groupe:x.groupe||'',date:x.date,heure:x.heure||'',lieu:x.lieu||''}};
 }
 async function setShare(c,id,on){
@@ -765,7 +871,7 @@ const shareBtn=(c,id)=>OWN&&db?`<button class="sm ${isShared(c,id)?'on-share':''
 document.addEventListener('click',e=>{const b=e.target.closest('[data-share]');if(!b)return;const[c,id]=b.dataset.share.split('|');setShare(c,id,!isShared(c,id))});
 
 async function save(c,id,obj){
-  obj={...obj,maj:Date.now()};
+  obj=JSON.parse(JSON.stringify({...obj,maj:Date.now()}));   // retire les champs « undefined »
   if(db){try{await col(c).doc(id).set(obj)}catch(e){toast(e.code==='quota_exceeded'?'Base pleine : supprime d’anciennes données.':'Échec de l’enregistrement ('+(e.code||'erreur')+')');return false}
     if(OWN&&SHAREABLE[c]&&isShared(c,id)){try{await db.collection('partage').doc(shId(c,id)).set({kind:c,src:id,...shareDoc(c,{...obj,id}),at:Date.now()})}catch(e){toast('Copie partagée non mise à jour')}}
     return true}
@@ -803,7 +909,21 @@ const newDraft=()=>({id:uid(),date:today(),groupe:GROUPES[0]||'',titre:'',obj:''
 try{draft=JSON.parse(localStorage.getItem('carnet-draft'))}catch(e){}
 if(!draft||!Array.isArray(draft.blocs))draft=newDraft();
 const keepDraft=()=>{try{localStorage.setItem('carnet-draft',JSON.stringify(draft))}catch(e){}};
-function loadDraftForm(){$('#sDate').value=draft.date;$('#sGroupe').value=draft.groupe;$('#sTitre').value=draft.titre;$('#sObj').value=draft.obj;renderBlocs()}
+function loadDraftForm(){$('#sDate').value=draft.date;$('#sGroupe').value=draft.groupe;$('#sTitre').value=draft.titre;$('#sObj').value=draft.obj;
+  $('#sPlan').value=S.tactiques.some(t=>t.id===draft.plan)?draft.plan:'';$('#sGr').value=draft.gr||'';$('#sRd').value=draft.rd||'';renderBlocs();renderRotT()}
+/* organisation en ateliers : chaque groupe passe sur chaque atelier (zones du plan d'ensemble) */
+function rotPlan(s){
+  const t=S.tactiques.find(x=>x.id===s.plan),d=t?akNorm(t):null,Z=d?d.objs.filter(o=>o.k==='zone'):[];
+  const g=Math.max(0,Math.min(8,+s.gr||0));if(!g)return null;
+  const n=Math.max(g,Z.length||g),at=Array.from({length:n},(_,i)=>Z[i]?.lab||('Atelier '+(i+1)));
+  const cols=d?['A','B','C','D','J'].map(k=>d.cols[k]):['#c0221b','#f1f3f6','#2f7bea','#f2b705','#ff6a13'];
+  return{g,n,at,rd:+s.rd||0,cols:cols.concat(['#17a85a','#9b6cf0','#7b8494'])};
+}
+function rotTable(s,print){
+  const R=rotPlan(s);if(!R)return'';
+  return`<table class="rotT"><thead><tr><th>${print?'Rotation':'Rotation'}</th>${Array.from({length:R.g},(_,i)=>`<th><span class="gchip" style="background:${R.cols[i]}"></span>Groupe ${i+1}</th>`).join('')}</tr></thead><tbody>${Array.from({length:R.n},(_,k)=>`<tr><td>${k+1}${R.rd?` <span class="mut">${k*R.rd}–${(k+1)*R.rd} min</span>`:''}</td>${Array.from({length:R.g},(_,i)=>`<td>${esc(R.at[(i+k)%R.n])}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+function renderRotT(){const h=rotTable(draft);$('#sRotT').innerHTML=h?`<div class="scroll" style="margin-top:10px">${h}</div><p class="mut" style="margin:6px 0 0">Les ateliers sont les zones du plan d'ensemble ; les couleurs sont celles des chasubles du plan.</p>`:''}
 function renderBlocs(){
   $('#sBlocs').innerHTML=draft.blocs.length?draft.blocs.map((b,i)=>`<div class="blk"><div class="n">${i+1}</div><div><b>${esc(b.nom)}</b> <span class="tag">${esc(b.po||'')}</span>
   <div class="meta"><div><label for="bd${i}">Min</label><input id="bd${i}" type="number" min="1" data-bi="${i}" data-f="duree" value="${esc(b.duree)}"></div><div><label for="bn${i}">Notes / consignes</label><input id="bn${i}" data-bi="${i}" data-f="notes" value="${esc(b.notes||'')}"></div></div></div>
@@ -819,6 +939,8 @@ $('#sBlocs').addEventListener('click',e=>{
   keepDraft();renderBlocs();
 });
 ['sDate','sGroupe','sTitre','sObj'].forEach((id,k)=>$('#'+id).addEventListener('input',e=>{draft[['date','groupe','titre','obj'][k]]=e.target.value;keepDraft()}));
+['sPlan','sGr','sRd'].forEach(id=>$('#'+id).addEventListener('input',e=>{const k={sPlan:'plan',sGr:'gr',sRd:'rd'}[id];const v=e.target.value;if(id==='sPlan')draft.plan=v||undefined;else draft[k]=v===''?undefined:Math.max(0,Math.round(+v)||0);keepDraft();renderRotT()}));
+$('#sPlanDraw').onclick=()=>akOpenFor({type:'seance',id:draft.plan,nom:draft.titre?'Plan · '+draft.titre:'',f:'libre',done:sid=>{draft.plan=sid;keepDraft();location.hash='#seances';fillSch();loadDraftForm();toast('Plan attaché à la séance en cours')}});
 $('#sSave').onclick=async()=>{
   if(!draft.titre.trim()){toast('Donne un thème à la séance');$('#sTitre').focus();return}
   const{id,...o}=draft;o.duree=o.blocs.reduce((a,b)=>a+(+b.duree||0),0);
@@ -827,6 +949,14 @@ $('#sSave').onclick=async()=>{
 };
 $('#sNew').onclick=()=>{draft=newDraft();keepDraft();loadDraftForm()};
 $('#sFilt').onchange=renderSeances;
+/* fiche de séance imprimable (ou enregistrable en PDF) avec les schémas */
+function printSeance(s){
+  const pl=S.tactiques.find(t=>t.id===s.plan);
+  const B=(s.blocs||[]).map((b,i)=>{const x=S.exos.find(e=>e.id===b.exId);const sch=x?.sch?(S.tactiques.find(t=>t.id===x.schId)||x.sch):null;
+    return`<div class="pb2"><h2>${i+1}. ${esc(b.nom)} · ${esc(b.duree)} min</h2>${x?`<p>${esc((PH[x.ph]||'').split(' (')[0])} · ${esc(x.pr)} · ${esc(x.po)}${x.eff?' · '+esc(x.eff):''}${x.esp?' · '+esc(x.esp):''}</p>${x.cons?`<p><b>Organisation et consignes :</b> ${esc(x.cons)}</p>`:''}${x.evo?`<p><b>Évolutions :</b> ${esc(x.evo)}</p>`:''}`:''}${b.notes?`<p><b>Notes :</b> ${esc(b.notes)}</p>`:''}${sch?akMini(sch,''):''}</div>`}).join('');
+  $('#print').innerHTML=`<h1>${esc(s.titre)}</h1><p>${esc(s.groupe)} · ${esc(pd(s.date).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}))} · ${esc(s.duree||0)} min</p>${s.obj?`<p><b>Objectif :</b> ${esc(s.obj)}</p>`:''}${pl?`<div class="pb2"><h2>Plan d'ensemble</h2>${akMini(pl,'')}${rotTable(s,true)}</div>`:rotTable(s,true)}${B}`;
+  setTimeout(()=>{try{window.print()}catch(e){toast('Impression impossible ici : ouvre l’appli dans un navigateur')}},60);
+}
 const seanceText=s=>`${s.titre} — ${s.groupe} — ${fmtD(s.date)} (${s.duree||0} min)\n${s.obj?'Objectif : '+s.obj+'\n':''}`+(s.blocs||[]).map((b,i)=>`${i+1}. ${b.nom} (${b.duree} min)${b.notes?' — '+b.notes:''}`).join('\n');
 function renderSeances(){
   const f=$('#sFilt').value,t=di(today());
@@ -835,13 +965,14 @@ function renderSeances(){
   <div class="mut">${esc(fmtD(s.date))} · <span class="num">${esc(s.duree||0)}</span> min${di(s.date)<t?' · passée':''}</div>
   ${s.obj?`<div style="font-size:15px;margin-top:6px">${esc(s.obj)}</div>`:''}
   <ol>${(s.blocs||[]).map(b=>`<li>${esc(b.nom)} <span class="mut">${esc(b.duree)} min</span></li>`).join('')}</ol>
-  <div class="acts"><button class="sm" data-sedit="${esc(s.id)}">Modifier</button><button class="sm" data-sdup="${esc(s.id)}">Dupliquer</button><button class="sm" data-scopy="${esc(s.id)}">Copier le texte</button>${shareBtn('seances',s.id)}<button class="sm danger" data-del="seances|${esc(s.id)}">Supprimer</button></div></div>`).join(''):'<div class="empty" style="margin:14px">Aucune séance enregistrée.</div>';
+  <div class="acts"><button class="sm" data-sedit="${esc(s.id)}">Modifier</button><button class="sm" data-sdup="${esc(s.id)}">Dupliquer</button><button class="sm" data-scopy="${esc(s.id)}">Copier le texte</button><button class="sm" data-sfiche="${esc(s.id)}">Fiche</button>${shareBtn('seances',s.id)}<button class="sm danger" data-del="seances|${esc(s.id)}">Supprimer</button></div></div>`).join(''):'<div class="empty" style="margin:14px">Aucune séance enregistrée.</div>';
 }
 $('#sList').addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b||b.dataset.share||b.dataset.del)return;
-  const s=S.seances.find(x=>x.id===(b.dataset.sedit||b.dataset.sdup||b.dataset.scopy));if(!s)return;
+  const s=S.seances.find(x=>x.id===(b.dataset.sedit||b.dataset.sdup||b.dataset.scopy||b.dataset.sfiche));if(!s)return;
+  if(b.dataset.sfiche){printSeance(s);return}
   if(b.dataset.scopy){try{await navigator.clipboard.writeText(seanceText(s));toast('Séance copiée')}catch(err){toast('Copie refusée par le navigateur')}return}
-  draft={id:b.dataset.sedit?s.id:uid(),date:b.dataset.sedit?s.date:today(),groupe:s.groupe,titre:s.titre,obj:s.obj||'',blocs:JSON.parse(JSON.stringify(s.blocs||[]))};
+  draft={id:b.dataset.sedit?s.id:uid(),date:b.dataset.sedit?s.date:today(),groupe:s.groupe,titre:s.titre,obj:s.obj||'',blocs:JSON.parse(JSON.stringify(s.blocs||[])),plan:s.plan,gr:s.gr,rd:s.rd};
   keepDraft();loadDraftForm();window.scrollTo({top:0,behavior:'smooth'});toast(b.dataset.sedit?'Séance chargée pour modification':'Copie prête : choisis la date');
 });
 
@@ -854,9 +985,15 @@ function renderPerso(){
   const q=norm($('#mQ').value),L=S.exos.filter(x=>!q||norm(x.nom+' '+x.cons+' '+x.pr).includes(q)).sort((a,b)=>(b.maj||0)-(a.maj||0));
   $('#mCards').innerHTML=L.length?L.map(x=>`<article class="ex ph-${esc(x.ph)}"><div class="tags"><span class="tag"><span class="dot"></span>${esc((PH[x.ph]||'').split(' (')[0])}</span><span class="tag">${esc(x.pr)}</span><span class="tag">${esc(x.po)}</span></div>
   <h3>${esc(x.nom)}</h3><div class="mut">${esc(x.cat)} · ${esc(x.dur)} min${x.eff?' · '+esc(x.eff):''}${x.esp?' · '+esc(x.esp):''}</div>${x.cons?`<p>${esc(x.cons)}</p>`:''}${x.evo?`<p class="evo">Évolution : ${esc(x.evo)}</p>`:''}${x.sch?miniBoard(x.sch):''}
-  <div class="ft"><button class="sm pri" data-addex="${esc(x.id)}">+ Séance</button><button class="sm" data-xedit="${esc(x.id)}">Modifier</button>${shareBtn('exos',x.id)}<button class="sm danger ghost" data-del="exos|${esc(x.id)}">Supprimer</button></div></article>`).join(''):`<div class="empty">${S.exos.length?'Aucun exercice ne correspond.':'Ta bibliothèque est vide. Crée ton premier exercice avec le formulaire.'}</div>`;
+  <div class="ft"><button class="sm pri" data-addex="${esc(x.id)}">+ Séance</button><button class="sm" data-xedit="${esc(x.id)}">Modifier</button>${x.sch?`<button class="sm" data-xopen="${esc(x.id)}">Ardoise</button>`:''}${shareBtn('exos',x.id)}<button class="sm danger ghost" data-del="exos|${esc(x.id)}">Supprimer</button></div></article>`).join(''):`<div class="empty">${S.exos.length?'Aucun exercice ne correspond.':'Ta bibliothèque est vide. Crée ton premier exercice avec le formulaire.'}</div>`;
 }
-function fillSch(){const v=$('#xSch').value;$('#xSch').innerHTML='<option value="">Aucun</option>'+opts(S.tactiques.map(t=>[t.id,t.nom]));if(S.tactiques.some(t=>t.id===v))$('#xSch').value=v}
+function fillSch(){
+  const L=S.tactiques.slice().sort((a,b)=>String(a.nom).localeCompare(String(b.nom),'fr'));
+  const v=$('#xSch').value;$('#xSch').innerHTML='<option value="">Aucun</option>'+opts(L.map(t=>[t.id,t.nom]));if(S.tactiques.some(t=>t.id===v))$('#xSch').value=v;
+  const w=$('#sPlan').value;$('#sPlan').innerHTML='<option value="">Aucun</option>'+opts(L.map(t=>[t.id,t.nom]));$('#sPlan').value=S.tactiques.some(t=>t.id===(draft?.plan||w))?(draft?.plan||w):'';
+}
+$('#xDraw').onclick=()=>{const id=$('#xSch').value,nom=$('#xNom').value.trim();
+  akOpenFor({type:'exercice',id,nom,f:'libre',done:sid=>{location.hash='#mabiblio';fillSch();$('#xSch').value=sid;toast(xEdit?'Schéma prêt : clique sur « Mettre à jour »':'Schéma prêt : clique sur « Ajouter à ma bibliothèque »');$('#xSave').scrollIntoView({block:'center'})}})};
 $('#mQ').addEventListener('input',renderPerso);
 const addToDraft=e=>{
   const id=e.target.dataset.addex;if(!id)return;const x=allEx().find(y=>y.id===id);if(!x)return;
@@ -866,14 +1003,14 @@ const addToDraft=e=>{
 let xEdit=null;
 const resetX=()=>{xEdit=null;['xNom','xEff','xEsp','xCons','xEvo'].forEach(i=>$('#'+i).value='');$('#xSch').value='';$('#xFormT').textContent='Nouvel exercice';$('#xSave').textContent='Ajouter à ma bibliothèque'};
 $('#xCancel').onclick=resetX;
-$('#mCards').addEventListener('click',e=>{addToDraft(e);const id=e.target.dataset.xedit;if(!id)return;const x=S.exos.find(y=>y.id===id);if(!x)return;xEdit=id;
+$('#mCards').addEventListener('click',e=>{addToDraft(e);const xo=e.target.dataset.xopen;if(xo){const x=S.exos.find(y=>y.id===xo);if(!x?.sch)return;const t=S.tactiques.find(t=>t.id===x.schId);location.hash='#ardoise';t?akLoad(t,t.id):akLoad({...x.sch,nom:x.sch.nom||x.nom});return}const id=e.target.dataset.xedit;if(!id)return;const x=S.exos.find(y=>y.id===id);if(!x)return;xEdit=id;
   $('#xNom').value=x.nom;$('#xPh').value=x.ph;fillPr($('#xPr'),x.ph);$('#xPr').value=x.pr;$('#xPo').value=x.po;$('#xCat').value=x.cat;$('#xDur').value=x.dur;$('#xEff').value=x.eff||'';$('#xEsp').value=x.esp||'';$('#xCons').value=x.cons||'';$('#xEvo').value=x.evo||'';
-  const t=x.sch&&S.tactiques.find(t=>t.nom===x.sch.nom);$('#xSch').value=t?t.id:'';
+  const t=x.sch&&(S.tactiques.find(t=>t.id===x.schId)||S.tactiques.find(t=>t.nom===x.sch.nom));$('#xSch').value=t?t.id:'';
   $('#xFormT').textContent='Modifier '+x.nom;$('#xSave').textContent='Mettre à jour';window.scrollTo({top:0,behavior:'smooth'})});
 $('#xSave').onclick=async()=>{
   const nom=$('#xNom').value.trim();if(!nom){toast('Donne un nom à l’exercice');return}
   const o={nom,ph:$('#xPh').value,pr:$('#xPr').value,po:$('#xPo').value,cat:$('#xCat').value,dur:+$('#xDur').value||10,eff:$('#xEff').value,esp:$('#xEsp').value,cons:$('#xCons').value,evo:$('#xEvo').value};
-  const t=S.tactiques.find(t=>t.id===$('#xSch').value);if(t)o.sch={nom:t.nom,items:t.items||[],arrows:t.arrows||[],half:!!t.half};
+  const t=S.tactiques.find(t=>t.id===$('#xSch').value);if(t){o.sch=akClean(t);o.schId=t.id}
   else{const prev=S.exos.find(y=>y.id===xEdit);if(prev?.sch&&$('#xSch').value==='')o.sch=null}
   if(o.sch===null)delete o.sch;
   if(await save('exos',xEdit||uid(),o)){toast(xEdit?'Exercice mis à jour':'Exercice ajouté');resetX()}
@@ -964,54 +1101,9 @@ $('#eSave').onclick=async()=>{
   if(await save('events',eEdit||uid(),o)){toast(eEdit?'Événement mis à jour':'Événement ajouté');resetEv()}
 };
 
-/* ---------- ARDOISE ---------- */
-const svg=$('#aSvg');
-let B={items:[],arrows:[],half:false},tool='move',drag=null,tmp=null;
-const PRE={5:[[70,340],[240,200],[240,480],[380,340],[480,340]],8:[[60,340],[210,150],[190,340],[210,530],[350,190],[330,340],[350,490],[470,340]],11:[[50,340],[190,110],[170,260],[170,420],[190,570],[320,200],[300,340],[320,480],[450,130],[480,340],[450,550]]};
-const pitch=`<defs><marker id="mh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker><pattern id="st" width="105" height="680" patternUnits="userSpaceOnUse"><rect width="52.5" height="680" fill="#138047"/><rect x="52.5" width="52.5" height="680" fill="#117541"/></pattern></defs>
-<rect width="1050" height="680" fill="url(#st)"/><g fill="none" stroke="rgba(255,255,255,.85)" stroke-width="3"><rect x="25" y="25" width="1000" height="630"/><line x1="525" y1="25" x2="525" y2="655"/><circle cx="525" cy="340" r="87"/><rect x="25" y="148" width="157" height="384"/><rect x="868" y="148" width="157" height="384"/><rect x="25" y="252" width="52" height="176"/><rect x="973" y="252" width="52" height="176"/><path d="M182 287A87 87 0 0 1 182 393M868 287A87 87 0 0 0 868 393"/><rect x="11" y="305" width="14" height="70"/><rect x="1025" y="305" width="14" height="70"/></g><g fill="#fff"><circle cx="525" cy="340" r="4"/><circle cx="130" cy="340" r="4"/><circle cx="920" cy="340" r="4"/></g>`;
-function boardMarkup(b){
-  const ar=(b.arrows||[]).map((a,i)=>`<line data-ai="${i}" x1="${+a.x1}" y1="${+a.y1}" x2="${+a.x2}" y2="${+a.y2}" stroke="#fff" stroke-width="5" ${a.t==='pass'?'stroke-dasharray="14 10"':''} marker-end="url(#mh)" stroke-linecap="round"/>`).join('');
-  const it=(b.items||[]).map((o,i)=>{const x=+o.x,y=+o.y;
-    if(o.t==='ball')return`<g class="tk" data-ii="${i}"><circle cx="${x}" cy="${y}" r="11" fill="#fff" stroke="#111" stroke-width="3"/><circle cx="${x}" cy="${y}" r="4" fill="#111"/></g>`;
-    if(o.t==='cone')return`<g class="tk" data-ii="${i}"><path d="M${x} ${y-14}L${x+12} ${y+10}H${x-12}Z" fill="#ffb000" stroke="#7a4a00" stroke-width="2"/></g>`;
-    return`<g class="tk" data-ii="${i}"><circle cx="${x}" cy="${y+3}" r="22" fill="rgba(0,0,0,.25)"/><circle cx="${x}" cy="${y}" r="21" fill="${o.t==='a'?'#1f5fd6':'#ff6a13'}" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y+8}" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="23" fill="#fff">${esc(o.n??'')}</text></g>`}).join('');
-  return pitch+ar+it;
-}
-const miniBoard=b=>`<svg class="mini" viewBox="${b.half?'500 0 550 680':'0 0 1050 680'}" role="img" aria-label="Aperçu du schéma">${boardMarkup(b)}</svg>`;
-function drawBoard(){
-  svg.setAttribute('viewBox',B.half?'500 0 550 680':'0 0 1050 680');
-  svg.innerHTML=boardMarkup(B)+(tmp?`<line x1="${tmp.x1}" y1="${tmp.y1}" x2="${tmp.x2}" y2="${tmp.y2}" stroke="#fff" stroke-width="5" opacity=".7" ${tool==='pass'?'stroke-dasharray="14 10"':''} marker-end="url(#mh)"/>`:'');
-}
-const pt=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const r=p.matrixTransform(svg.getScreenCTM().inverse());return{x:Math.round(r.x),y:Math.round(r.y)}};
-svg.addEventListener('pointerdown',e=>{
-  const p=pt(e),g=e.target.closest('[data-ii]'),a=e.target.closest('[data-ai]');
-  if(tool==='erase'){if(g)B.items.splice(+g.dataset.ii,1);else if(a)B.arrows.splice(+a.dataset.ai,1);drawBoard();return}
-  if(tool==='move'&&g){drag={i:+g.dataset.ii,dx:p.x-B.items[g.dataset.ii].x,dy:p.y-B.items[g.dataset.ii].y};svg.setPointerCapture(e.pointerId);return}
-  if(tool==='run'||tool==='pass'){tmp={x1:p.x,y1:p.y,x2:p.x,y2:p.y};svg.setPointerCapture(e.pointerId)}
-});
-svg.addEventListener('pointermove',e=>{if(!drag&&!tmp)return;const p=pt(e);if(drag){B.items[drag.i].x=p.x-drag.dx;B.items[drag.i].y=p.y-drag.dy}else{tmp.x2=p.x;tmp.y2=p.y}drawBoard()});
-const endPtr=()=>{if(tmp&&Math.hypot(tmp.x2-tmp.x1,tmp.y2-tmp.y1)>20)B.arrows.push({...tmp,t:tool});drag=null;tmp=null;drawBoard()};
-svg.addEventListener('pointerup',endPtr);svg.addEventListener('pointercancel',endPtr);
-$('#aTools').addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.t){tool=b.dataset.t;$$('#aTools [data-t]').forEach(x=>x.classList.toggle('on',x===b))}
-  if(b.dataset.add){const t=b.dataset.add,cx=B.half?775:525;const n=t==='a'||t==='b'?B.items.filter(o=>o.t===t).length+1:'';B.items.push({t,x:t==='b'?cx+120:t==='a'?cx-120:cx,y:t==='cone'?120:340+((B.items.length*23)%120)-60,n})}
-  drawBoard();
-});
-$('#aPreset').onchange=e=>{const n=e.target.value;if(!n)return;B.items=B.items.filter(o=>o.t!=='a'&&o.t!=='b');PRE[n].forEach((p,i)=>{B.items.push({t:'a',x:p[0],y:p[1],n:i+1});B.items.push({t:'b',x:1050-p[0],y:p[1],n:i+1})});if(!B.items.some(o=>o.t==='ball'))B.items.push({t:'ball',x:525,y:340});e.target.value='';drawBoard()};
-$('#aHalf').onclick=()=>{B.half=!B.half;$('#aHalf').textContent=B.half?'Terrain entier':'Demi-terrain';drawBoard()};
-$('#aClear').onclick=()=>{B={items:[],arrows:[],half:B.half};drawBoard()};
-let aEdit=null;
-$('#aSave').onclick=async()=>{const nom=$('#aNom').value.trim();if(!nom){toast('Donne un nom au schéma');return}
-  const id=aEdit||uid();
-  if(await save('tactiques',id,{nom,items:B.items,arrows:B.arrows,half:B.half})){aEdit=id;toast('Schéma enregistré')}};
-function renderTac(){
-  $('#aList').innerHTML=S.tactiques.length?S.tactiques.slice().sort((a,b)=>(b.maj||0)-(a.maj||0)).map(t=>`<div class="tl"><b>${esc(t.nom)}</b><button class="sm" data-aload="${esc(t.id)}">Ouvrir</button>${shareBtn('tactiques',t.id)||'<span></span>'}<button class="sm danger ghost" data-del="tactiques|${esc(t.id)}">✕</button></div>`).join(''):'<div class="empty" style="margin:14px">Aucun schéma enregistré.</div>';
-}
-$('#aList').addEventListener('click',e=>{const id=e.target.dataset.aload;if(!id)return;const t=S.tactiques.find(x=>x.id===id);if(!t)return;
-  B={items:JSON.parse(JSON.stringify(t.items||[])),arrows:JSON.parse(JSON.stringify(t.arrows||[])),half:!!t.half};aEdit=id;$('#aNom').value=t.nom;$('#aHalf').textContent=B.half?'Terrain entier':'Demi-terrain';drawBoard();svg.scrollIntoView({behavior:'smooth',block:'center'})});
-$('#aNom').addEventListener('input',()=>{const t=S.tactiques.find(x=>x.id===aEdit);if(t&&t.nom!==$('#aNom').value)aEdit=null});
+/* ---------- ARDOISE (voir ardoise.js) ---------- */
+const miniBoard=b=>akMini(b);
+initArdoise({S,save,toast,uid,shareBtn,fmtD,byPos});
 
 /* ---------- TESTS ---------- */
 const d15=(v,p,s)=>Math.round(v/3.6*s*p/100);
@@ -1544,10 +1636,10 @@ function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='accueil';
   $('#vt').textContent=TITLES[v];$('#quick').style.display=v==='seances'?'none':'';
   try{localStorage.setItem('carnet-tab',v)}catch(e){}
   $('.grp.on')?.scrollIntoView({block:'nearest',inline:'nearest'});
-  if(v==='ardoise')drawBoard();}
+  if(v==='ardoise')akRender();}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 if(!location.hash){try{const t=localStorage.getItem('carnet-tab');if(t&&VIEWS.includes(t))history.replaceState(null,'','#'+t)}catch(e){}}
-loadDraftForm();rerender();route();drawBoard();
+loadDraftForm();rerender();route();
 
 /* ---------- APPLI DE BUREAU ---------- */
 function drawIcon(){return new Promise((ok,ko)=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.drawImage(im,8,8,240,240);ok(c.toDataURL('image/png'))};im.onerror=ko;im.src='logo.webp'})}
@@ -1613,5 +1705,6 @@ function startSync(){if(synced)return;synced=true;
 boot();
 }
 </script>
+<div id="print" aria-hidden="true"></div>
 </body>
 </html>
