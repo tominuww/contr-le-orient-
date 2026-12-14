@@ -11,9 +11,9 @@ let CO={S:{joueurs:[],matchs:[],tactiques:[],exos:[]},save:async()=>false,toast:
 /* ================= DONNÉES DE BASE ================= */
 const AK_FMT={
   '11':{lab:'Foot à 11',L:105,W:68,pa:[40.32,16.5],ga:[18.32,5.5],spot:11,cc:9.15,goal:7.32,gk:true,forms:['1-4-3-3','1-4-2-3-1','1-4-4-2','1-3-5-2','1-3-4-3','1-4-5-1','1-5-3-2']},
-  '8':{lab:'Foot à 8',L:65,W:45,pa:[26,13],ga:[12,4],spot:9,cc:7,goal:6,gk:true,forms:['1-3-3-1','1-2-3-2','1-3-2-2','1-2-4-1']},
-  '5':{lab:'Foot à 5',L:35,W:25,pa:[16,7],ga:null,spot:6,cc:4,goal:4,gk:true,forms:['1-2-1-1','1-1-2-1','1-2-2']},
-  '4':{lab:'Foot à 4',L:25,W:20,pa:null,ga:null,spot:0,cc:3,goal:3,gk:false,forms:['2-2','1-2-1','3-1']},
+  '8':{lab:'Foot à 8',L:65,W:45,pa:[26,13],ga:null,spot:0,cc:0,goal:6,gk:true,lines:'8',forms:['1-3-3-1','1-2-3-2','1-3-2-2','1-2-4-1']},
+  '5':{lab:'Foot à 5',L:35,W:25,pa:null,ga:null,spot:0,cc:0,goal:4,gk:true,prot:8,lines:'mini',forms:['1-2-1-1','1-1-2-1','1-2-2']},
+  '4':{lab:'Foot à 4',L:25,W:20,pa:null,ga:null,spot:0,cc:0,goal:3,gk:false,prot:7,lines:'mini',forms:['2-2','1-2-1','3-1']},
   'libre':{lab:'Surface libre',L:30,W:20,free:true,forms:[]}
 };
 const AK_VUES={full:'Entier',half:'Demi',quart:'Quart'};
@@ -37,6 +37,7 @@ const akId=()=>'o'+Date.now().toString(36).slice(-4)+Math.random().toString(36).
 const akLum=hex=>{const n=parseInt(hex.slice(1),16),c=[n>>16&255,n>>8&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
 const akInk=hex=>akLum(akHex(hex)||'#000000')>.45?'#0b1b33':'#ffffff';
 const akE=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const akFm=v=>String(Math.round(v*2)/2).replace('.',',');
 const akDist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 
 function akNew(f,vue){f=AK_FMT[f]?f:'11';const F=AK_FMT[f];return{v:2,nom:'',dossier:'',type:'tactique',ter:{f,vue:F.free?'full':(vue||'full'),L:F.L,W:F.W},objs:[],nseq:1,cols:{...AK_COL}}}
@@ -191,23 +192,29 @@ function akPitch(doc,V){
   const arc=(c,r,a0,a1,keep)=>{const pts=[];for(let i=0;i<=48;i++){const a=a0+(a1-a0)*i/48,p={x:c.x+r*Math.cos(a),y:c.y+r*Math.sin(a)};if(!keep||keep(p))pts.push(p)}return pts.length>1?pl(pts):''};
   let g=`<rect width="${V.w}" height="${V.h}" fill="#0f6a3a"/>`;
   const st=Math.max(2,V.vis/12);for(let x=0,i=0;x<V.vis;x+=st,i++)if(i%2)g+=rect(R(x,-V.pad,Math.min(V.vis,x+st),W+V.pad),'fill="#12753f"');
-  let m='';
+  /* lignes : foot à 4 et 5 = touche, point central, zone protégée en pointillés ;
+     foot à 8 = touche, ligne médiane, surface de réparation (sans arc) et surface des 6 m ; foot à 11 = toutes les lignes */
+  let m='',dash='';
   m+=rect(R(0,0,F.free?V.vis:L,W),'');
   if(!F.free){
-    m+=pl([{x:L/2,y:0},{x:L/2,y:W}]);m+=arc({x:L/2,y:W/2},F.cc,0,2*Math.PI);
+    const full=F.lines!=='mini'&&F.lines!=='8';
+    if(F.lines!=='mini')m+=pl([{x:L/2,y:0},{x:L/2,y:W}]);
+    if(full)m+=arc({x:L/2,y:W/2},F.cc,0,2*Math.PI);
+    if(F.prot)[F.prot,L-F.prot].forEach(x=>dash+=pl([{x,y:0},{x,y:W}]));
     [0,L].forEach(gx=>{const dir=gx?-1:1;
-      if(F.pa){m+=rect(R(gx,(W-F.pa[0])/2,gx+dir*F.pa[1],(W+F.pa[0])/2),'');m+=arc({x:gx+dir*F.spot,y:W/2},F.cc,0,2*Math.PI,p=>dir>0?p.x>gx+F.pa[1]:p.x<gx-F.pa[1])}
+      if(F.pa){m+=rect(R(gx,(W-F.pa[0])/2,gx+dir*F.pa[1],(W+F.pa[0])/2),'');if(full)m+=arc({x:gx+dir*F.spot,y:W/2},F.cc,0,2*Math.PI,p=>dir>0?p.x>gx+F.pa[1]:p.x<gx-F.pa[1])}
       if(F.ga)m+=rect(R(gx,(W-F.ga[0])/2,gx+dir*F.ga[1],(W+F.ga[0])/2),'');
-      [0,W].forEach(cy=>m+=arc({x:gx,y:cy},1,0,2*Math.PI,p=>p.x*dir>=gx*dir-.01&&(cy?p.y<=W:p.y>=0)));
-      const gd=Math.max(1.2,F.goal*.18);g+='';m+=rect(R(gx,(W-F.goal)/2,gx-dir*gd,(W+F.goal)/2),'stroke-width="3"');
+      if(full)[0,W].forEach(cy=>m+=arc({x:gx,y:cy},1,0,2*Math.PI,p=>p.x*dir>=gx*dir-.01&&(cy?p.y<=W:p.y>=0)));
+      const gd=Math.max(1.2,F.goal*.18);m+=rect(R(gx,(W-F.goal)/2,gx-dir*gd,(W+F.goal)/2),'stroke-width="3"');
     });
   }
   let dots='';
-  if(!F.free){const c=S({x:L/2,y:W/2});dots+=`<circle cx="${c.x}" cy="${c.y}" r="4"/>`;if(F.spot)[F.spot,L-F.spot].forEach(x=>{const p=S({x,y:W/2});dots+=`<circle cx="${p.x}" cy="${p.y}" r="3.5"/>`})}
+  if(!F.free&&F.lines!=='8'){const c=S({x:L/2,y:W/2});dots+=`<circle cx="${c.x}" cy="${c.y}" r="4"/>`}
+  if(!F.free&&F.spot&&F.lines!=='mini'&&F.lines!=='8')[F.spot,L-F.spot].forEach(x=>{const p=S({x,y:W/2});dots+=`<circle cx="${p.x}" cy="${p.y}" r="3.5"/>`});
   const vr=R(0,-V.pad,V.vis,W+V.pad),cut=doc.ter.vue!=='full'&&!F.free;
   const clip=`<clipPath id="${cid}">${rect(cut?R(-V.pad,-V.pad,V.vis+.05,W+V.pad):R(-V.pad,-V.pad,V.vis+V.pad,W+V.pad),'')}</clipPath>`;
   let edge='';if(cut){edge=`<g stroke="rgba(255,255,255,.75)" stroke-width="2.5" stroke-dasharray="10 8" fill="none">${pl([{x:V.vis,y:0},{x:V.vis,y:W}])}</g>`}
-  return`<defs>${clip}</defs>${g}<g clip-path="url(#${cid})"><g fill="none" stroke="rgba(255,255,255,.88)" stroke-width="2.5" stroke-linejoin="round">${m}</g><g fill="#fff">${dots}</g></g>${edge}`;
+  return`<defs>${clip}</defs>${g}<g clip-path="url(#${cid})"><g fill="none" stroke="rgba(255,255,255,.88)" stroke-width="2.5" stroke-linejoin="round">${m}</g>${dash?`<g fill="none" stroke="rgba(255,255,255,.8)" stroke-width="2.5" stroke-dasharray="9 7">${dash}</g>`:''}<g fill="#fff">${dots}</g></g>${edge}`;
 }
 function akHead(p,a,color,sz=13){const x1=p.x-sz*Math.cos(a-.42),y1=p.y-sz*Math.sin(a-.42),x2=p.x-sz*Math.cos(a+.42),y2=p.y-sz*Math.sin(a+.42);return`<path d="M${p.x.toFixed(1)} ${p.y.toFixed(1)}L${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}Z" fill="${color}"/>`}
 /* Trait d'un déplacement : course (plein), conduite (ondulé), passe (pointillés), tir (épais) */
@@ -247,7 +254,7 @@ function akObj1(o,p,V,doc,opt){
     return`<g class="ak-o"${id}><g${rot(o.r)}><rect x="${+x-w/2}" y="${+y-h/2}" width="${w}" height="${h}" fill="none" stroke="${c}" stroke-width="2.5"/><path d="${rungs}" stroke="${c}" stroke-width="2"/></g>${ring(w/2+5)}</g>`}
   if(o.k==='haie'){const w=Math.max(16,(o.w||1)*V.s);return`<g class="ak-o"${id}><g${rot(o.r)}><rect x="${+x-w/2}" y="${+y-3}" width="${w}" height="6" rx="2" fill="${c}" stroke="rgba(0,0,0,.45)" stroke-width="1.2"/><path d="M${+x-w/2+2} ${+y+3}v5M${+x+w/2-2} ${+y+3}v5" stroke="${c}" stroke-width="2.5"/></g>${ring(w/2+6)}</g>`}
   if(o.k==='zone'){const a=V.S({x:o.x,y:o.y}),b=V.S({x:o.x+o.w,y:o.y+o.h}),r={x:Math.min(a.x,b.x),y:Math.min(a.y,b.y),w:Math.abs(b.x-a.x),h:Math.abs(b.y-a.y)},zc=o.c||'#ffffff';
-    return`<g class="ak-o ak-z"${id}><rect x="${r.x.toFixed(1)}" y="${r.y.toFixed(1)}" width="${r.w.toFixed(1)}" height="${r.h.toFixed(1)}" fill="${zc}" fill-opacity=".14" stroke="${zc}" stroke-width="${sel?3.5:2.5}" ${o.dash===false?'':'stroke-dasharray="10 6"'}/>${o.lab?`<text x="${(r.x+8).toFixed(1)}" y="${(r.y+22*(opt.k||1)).toFixed(1)}" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="${20*(opt.k||1)}" fill="#fff" stroke="rgba(0,0,0,.6)" stroke-width="3" paint-order="stroke">${akE(o.lab)}</text>`:''}${sel&&opt.ids?`<rect data-zh="${akE(o.id)}" x="${(r.x+r.w-9*(opt.k||1)).toFixed(1)}" y="${(r.y+r.h-9*(opt.k||1)).toFixed(1)}" width="${18*(opt.k||1)}" height="${18*(opt.k||1)}" rx="3" fill="#ffd24d" stroke="#0b1b33" stroke-width="2" style="cursor:nwse-resize"/>`:''}</g>`}
+    return`<g class="ak-o ak-z"${id}><rect x="${r.x.toFixed(1)}" y="${r.y.toFixed(1)}" width="${r.w.toFixed(1)}" height="${r.h.toFixed(1)}" fill="${zc}" fill-opacity=".14" stroke="${zc}" stroke-width="${sel?3.5:2.5}" ${o.dash===false?'':'stroke-dasharray="10 6"'}/>${o.lab&&doc.type!=='tactique'?`<text x="${(r.x+8).toFixed(1)}" y="${(r.y+22*(opt.k||1)).toFixed(1)}" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="${20*(opt.k||1)}" fill="#fff" stroke="rgba(0,0,0,.6)" stroke-width="3" paint-order="stroke">${akE(o.lab)}</text>`:''}${sel&&opt.ids?`<text x="${(r.x+r.w/2).toFixed(1)}" y="${(r.y+r.h/2+7).toFixed(1)}" text-anchor="middle" font-family="Barlow,Arial" font-weight="700" font-size="${18*(opt.k||1)}" fill="#ffd24d" stroke="rgba(0,0,0,.7)" stroke-width="3" paint-order="stroke">${akFm(o.w)} × ${akFm(o.h)} m</text>`:''}${sel&&opt.ids?`<rect data-zh="${akE(o.id)}" x="${(r.x+r.w-9*(opt.k||1)).toFixed(1)}" y="${(r.y+r.h-9*(opt.k||1)).toFixed(1)}" width="${18*(opt.k||1)}" height="${18*(opt.k||1)}" rx="3" fill="#ffd24d" stroke="#0b1b33" stroke-width="2" style="cursor:nwse-resize"/>`:''}</g>`}
   if(o.k==='txt')return`<g class="ak-o"${id}><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="${o.sz||22}" fill="${o.c||'#fff'}" stroke="rgba(0,0,0,.7)" stroke-width="4" paint-order="stroke">${akE(o.txt)}</text>${sel?`<rect x="${+x-((o.txt||'').length*(o.sz||22)*.28+8)}" y="${+y-(o.sz||22)*.7}" width="${(o.txt||'').length*(o.sz||22)*.56+16}" height="${(o.sz||22)*1.4}" fill="none" stroke="#ffd24d" stroke-width="2.5" stroke-dasharray="5 3"/>`:''}</g>`;
   if(o.k==='fl'){const a=V.S({x:o.x,y:o.y}),b=V.S({x:o.x2,y:o.y2});const line=[a,b];
     return`<g class="ak-o"${id}><line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="transparent" stroke-width="18"/>${akStroke(line,o.t,1,'',opt.k||1)}${sel?`<circle cx="${a.x}" cy="${a.y}" r="6" fill="#ffd24d"/>`:''}${sel&&opt.ids?`<circle data-fh="${akE(o.id)}" cx="${b.x}" cy="${b.y}" r="${9*(opt.k||1)}" fill="#ffd24d" stroke="#0b1b33" stroke-width="2"/>`:''}</g>`}
@@ -278,6 +285,7 @@ function akMini(doc,cls='mini',orient){
 function akNameOf(jid){try{return CO.S.joueurs.find(j=>j.id===jid)?.nom||''}catch(e){return''}}
 
 /* ================= ÉDITEUR ================= */
+let akProf='tac';const AKP={};const AK_PTEAMS={tac:['A','B','GA','GB'],ent:Object.keys(AK_TEAMS)};
 let AD=akNew(),AKsc=null,akOr='h',akSeq=1,akSel=new Set(),akMode='sel',akAddK=null,akTrace=null,akDrag=null,akHist=[],akFut=[],akEditId=null,akDirty=false,akLink=null,akTab='terrain';
 let akAnim=null,akHold=null,akSpeed=1,akLines=true,akBallLines=true,akVideo=false;
 const akSvg=()=>document.getElementById('akSvg');
@@ -295,7 +303,7 @@ function akRender(framePos){
   const handles=(V,sc)=>{
     let h='';
     if(akMarq){const a=V.S(akMarq.a),b=V.S(akMarq.b);h+=`<rect x="${Math.min(a.x,b.x)}" y="${Math.min(a.y,b.y)}" width="${Math.abs(b.x-a.x)}" height="${Math.abs(b.y-a.y)}" fill="rgba(255,210,77,.12)" stroke="#ffd24d" stroke-dasharray="6 4" stroke-width="2"/>`}
-    if(akZoneNew){const a=V.S(akZoneNew.a),b=V.S(akZoneNew.b);h+=`<rect x="${Math.min(a.x,b.x)}" y="${Math.min(a.y,b.y)}" width="${Math.abs(b.x-a.x)}" height="${Math.abs(b.y-a.y)}" fill="rgba(255,255,255,.12)" stroke="#fff" stroke-dasharray="8 5" stroke-width="2.5"/>`}
+    if(akZoneNew){const a=V.S(akZoneNew.a),b=V.S(akZoneNew.b),zw=Math.abs(akZoneNew.b.x-akZoneNew.a.x),zh=Math.abs(akZoneNew.b.y-akZoneNew.a.y);h+=`<rect x="${Math.min(a.x,b.x)}" y="${Math.min(a.y,b.y)}" width="${Math.abs(b.x-a.x)}" height="${Math.abs(b.y-a.y)}" fill="rgba(255,255,255,.12)" stroke="#fff" stroke-dasharray="8 5" stroke-width="2.5"/><text x="${((a.x+b.x)/2).toFixed(1)}" y="${((a.y+b.y)/2+7).toFixed(1)}" text-anchor="middle" font-family="Barlow,Arial" font-weight="700" font-size="${20*akK}" fill="#ffd24d" stroke="rgba(0,0,0,.7)" stroke-width="3" paint-order="stroke">${akFm(zw)} × ${akFm(zh)} m</text>`}
     if(akAnim||framePos)return h;
     const one=akSel.size===1?akObjById([...akSel][0]):null;
     if(one&&(one.k==='j'||one.k==='ball')){const l=sc.legs[Math.min(akSeq,sc.n)]?.find(l=>l.o===one);
@@ -326,7 +334,7 @@ function akAddAt(kind,p){
   else if(kind.startsWith('fl:')){const len=Math.max(4,AKV.vis*.12);const dx=AKV.o==='h'?len:0,dy=AKV.o==='h'?0:0;o={id:akId(),k:'fl',t:kind.slice(3),x:p.x,y:p.y,x2:akR(p.x+(AKV.o==='h'?len:len)),y2:p.y};void dx;void dy}
   else if(AK_EQ[kind])o={id:akId(),k:kind,x:p.x,y:p.y,r:(kind==='minibut'||kind==='but')?(p.x>AKV.vis/2?270:90):0};
   if(!o)return;AD.objs.push(o);akSel=new Set([o.id]);
-  if(kind==='txt'||kind.startsWith('fl:')){akSetMode('sel');akTabSet('sel')}
+  akSetMode('sel');if(kind==='txt'||kind.startsWith('fl:'))akTabSet('sel');
   akRender();akPanels();
 }
 function akPlace(side,form){
@@ -390,7 +398,7 @@ function akMove(e){
 function akUp(e){
   if(akZoneNew){const a=akZoneNew.a,b=akZoneNew.b;akZoneNew=null;let x=Math.min(a.x,b.x),y=Math.min(a.y,b.y),w=Math.abs(b.x-a.x),h=Math.abs(b.y-a.y);
     if(w<1.5&&h<1.5){w=Math.min(20,AKV.vis*.3);h=Math.min(15,AKV.W*.35);x=akR(a.x-w/2);y=akR(a.y-h/2)}
-    akPush();const n=AD.objs.filter(o=>o.k==='zone').length+1;const o={id:akId(),k:'zone',x:akR(x),y:akR(y),w:akR(w),h:akR(h),lab:'Atelier '+n};AD.objs.push(o);akSel=new Set([o.id]);akRender();akPanels();return}
+    akPush();const n=AD.objs.filter(o=>o.k==='zone').length+1;const o={id:akId(),k:'zone',x:akR(x),y:akR(y),w:akR(w),h:akR(h)};if(akProf==='ent')o.lab='Atelier '+n;AD.objs.push(o);akSel=new Set([o.id]);akSetMode('sel');akRender();akPanels();return}
   if(akMarq){const a=akMarq.a,b=akMarq.b,add=akMarq.add;akMarq=null;
     if(akDist(a,b)<.6){if(!add)akSel.clear()}else{const x0=Math.min(a.x,b.x),x1=Math.max(a.x,b.x),y0=Math.min(a.y,b.y),y1=Math.max(a.y,b.y),pos=akCurPos();
       if(!add)akSel.clear();AD.objs.forEach(o=>{const q=pos[o.id]||o;if(q.x>=x0&&q.x<=x1&&q.y>=y0&&q.y<=y1)akSel.add(o.id)})}
@@ -460,7 +468,7 @@ function akBar(){const b=akQ('akPlay');if(b){b.textContent=akAnim?(akAnim.paused
 function akCtx(){
   const c=akQ('akCtx');if(!c)return;akBar();
   if(akMode==='trace'){const o=akObjById(akTrace?.id),m=o?.mv.find(m=>m.seq===akTrace.seq);c.innerHTML=`<span class="mut">Touche le terrain pour ajouter des points${m?.path.length?` (${m.path.length})`:''}. Touche le dernier point pour finir.</span><button class="sm pri" data-akdo="tend">Terminer le tracé</button>`;return}
-  if(akMode==='add'){c.innerHTML=`<span class="mut">${akAddK==='zone'?'Fais glisser sur le terrain pour dessiner la zone (ou touche une fois).':'Touche le terrain pour placer. Tu peux en placer plusieurs.'}</span><button class="sm" data-akdo="addend">Terminer</button>`;return}
+  if(akMode==='add'){c.innerHTML=`<span class="mut">${akAddK==='zone'?'Fais glisser sur le terrain pour dessiner la zone (ou touche une fois pour une zone de 20 × 15 m).':'Touche le terrain à l’endroit voulu.'}</span><button class="sm ghost" data-akdo="addend">Annuler</button>`;return}
   if(akAnim){c.innerHTML=`<span class="mut">Animation : séquence ${akSeq}/${AD.nseq}</span>`;return}
   if(!akSel.size){c.innerHTML=`<span class="mut">${akHold?'Fin de l’animation. ':''}Touche un pion pour le sélectionner, glisse pour le déplacer. Glisse sur une partie vide pour en sélectionner plusieurs.</span>`;return}
   const one=akSel.size===1?akObjById([...akSel][0]):null;let h=`<b>${akSel.size>1?akSel.size+' éléments':akLabel(one)}</b>`;
@@ -506,11 +514,11 @@ function akPSel(){
   const sw=(cur,def)=>`<div class="ak-sw" role="group" aria-label="Couleur">${AK_SWATCH.map(c=>`<button type="button" data-akc="${c}" style="background:${c}" aria-label="Couleur ${c}" aria-pressed="${(cur||def)===c}"></button>`).join('')}</div>`;
   if(o.k==='j'){
     const J=CO.S.joueurs.slice().sort((a,b)=>String(a.groupe).localeCompare(String(b.groupe))||a.nom.localeCompare(b.nom,'fr'));
-    h+=`<div class="row"><div><label for="akPTm">Équipe</label><select id="akPTm" data-akf="tm">${Object.entries(AK_TEAMS).map(([k,v])=>`<option value="${k}"${k===o.tm?' selected':''}>${v}</option>`).join('')}</select></div><div style="flex:0 1 90px"><label for="akPN">Numéro</label><input id="akPN" data-akf="n" maxlength="3" value="${akE(o.n)}"></div></div>
+    h+=`<div class="row"><div><label for="akPTm">Équipe</label><select id="akPTm" data-akf="tm">${Object.entries(AK_TEAMS).filter(([k])=>AK_PTEAMS[akProf].includes(k)||k===o.tm).map(([k,v])=>`<option value="${k}"${k===o.tm?' selected':''}>${v}</option>`).join('')}</select></div><div style="flex:0 1 90px"><label for="akPN">Numéro</label><input id="akPN" data-akf="n" maxlength="3" value="${akE(o.n)}"></div></div>
     <div class="row" style="margin-top:8px"><div><label for="akPJ">Joueur de l'effectif</label><select id="akPJ" data-akf="jid"><option value="">—</option>${J.map(j=>`<option value="${akE(j.id)}"${j.id===o.jid?' selected':''}>${akE(j.groupe)} · ${akE(j.nom)}</option>`).join('')}</select></div><div><label for="akPL">Étiquette</label><input id="akPL" data-akf="lab" maxlength="24" value="${akE(o.lab||'')}" placeholder="Ex. Piston"></div></div>
     <p class="mut" style="margin:6px 0 0">Le nom d'un joueur de l'effectif s'affiche sous le pion mais n'est jamais partagé.</p>`}
   if(AK_EQ[o.k]){h+=`<label>Couleur</label>${sw(o.c,AK_EQ[o.k][1])}`;if(['minibut','but','echelle','haie'].includes(o.k))h+=`<div class="row" style="margin-top:8px"><div><label for="akPW">Largeur (m)</label><input id="akPW" type="number" step=".5" min=".5" max="40" data-akf="w" value="${o.w||(o.k==='but'?(AK_FMT[AD.ter.f].goal||5):o.k==='echelle'?4:o.k==='haie'?1:2)}"></div><div><label>Orientation</label><div class="acts"><button class="sm" data-akdo="rot:-45">⟲ 45°</button><button class="sm" data-akdo="rot:45">⟳ 45°</button></div></div></div>`}
-  if(o.k==='zone')h+=`<label for="akPZ">Nom de la zone</label><input id="akPZ" data-akf="lab" maxlength="40" value="${akE(o.lab||'')}"><div class="row" style="margin-top:8px"><div><label for="akPZw">Longueur (m)</label><input id="akPZw" type="number" min="1" step=".5" data-akf="w" value="${o.w}"></div><div><label for="akPZh">Largeur (m)</label><input id="akPZh" type="number" min="1" step=".5" data-akf="h" value="${o.h}"></div></div><label style="margin-top:8px">Couleur</label>${sw(o.c,'#ffffff')}<label class="chk"><input type="checkbox" data-akf="dash"${o.dash===false?'':' checked'}> Bord en pointillés</label>`;
+  if(o.k==='zone')h+=`${akProf==='ent'?`<label for="akPZ">Nom de l'atelier</label><input id="akPZ" data-akf="lab" maxlength="40" value="${akE(o.lab||'')}">`:''}<p class="mut" style="margin:0">Les dimensions sont en mètres, à l'échelle du terrain.</p><div class="row" style="margin-top:8px"><div><label for="akPZw">Longueur (m)</label><input id="akPZw" type="number" min="1" step=".5" data-akf="w" value="${o.w}"></div><div><label for="akPZh">Largeur (m)</label><input id="akPZh" type="number" min="1" step=".5" data-akf="h" value="${o.h}"></div></div>${akProf==='ent'?`<label style="margin-top:8px">Couleur</label>${sw(o.c,'#ffffff')}`:''}<label class="chk"><input type="checkbox" data-akf="dash"${o.dash===false?'':' checked'}> Bord en pointillés</label>`;
   if(o.k==='txt')h+=`<label for="akPT">Texte</label><input id="akPT" data-akf="txt" maxlength="80" value="${akE(o.txt)}"><label for="akPS" style="margin-top:8px">Taille</label><input id="akPS" type="range" min="12" max="48" data-akf="sz" value="${o.sz||22}"><label>Couleur</label>${sw(o.c,'#ffffff')}`;
   if(o.k==='fl')h+=`<label for="akPF">Type de flèche</label><select id="akPF" data-akf="t">${['course','conduite','passe','tir'].map(t=>`<option value="${t}"${t===o.t?' selected':''}>${AK_TR[t]}</option>`).join('')}</select><p class="mut" style="margin:6px 0 0">Flèche fixe (pas animée). Glisse le rond jaune pour régler la pointe.</p>`;
   if(o.k==='j'||o.k==='ball'){const m=o.mv.find(m=>m.seq===akSeq);
@@ -529,11 +537,11 @@ function akPAnim(){
   akQ('akSeqInfo').textContent=`Séquence ${k} sur ${sc.n} · ${(sc.T[k+1]-sc.T[k]).toFixed(1).replace('.',',')} s · animation totale ${sc.total.toFixed(1).replace('.',',')} s`;
 }
 let akTlMax=3,akTlDrag=null;
-function akPCols(){const b=akQ('akColBox');if(b.contains(document.activeElement))return;b.innerHTML=Object.entries(AK_TEAMS).map(([k,v])=>`<label class="ak-col"><input type="color" data-akcol="${k}" value="${AD.cols[k]}"><span>${v}</span></label>`).join('')}
+function akPCols(){const b=akQ('akColBox');if(b.contains(document.activeElement))return;b.innerHTML=Object.entries(AK_TEAMS).filter(([k])=>AK_PTEAMS[akProf].includes(k)).map(([k,v])=>`<label class="ak-col"><input type="color" data-akcol="${k}" value="${AD.cols[k]}"><span>${v}</span></label>`).join('')}
 function akPList(){
   akQ('akName').value=document.activeElement===akQ('akName')?akQ('akName').value:(AD.nom||'');
-  if(document.activeElement!==akQ('akDos'))akQ('akDos').value=AD.dossier||'';akQ('akType').value=AD.type||'tactique';
-  const L=CO.S.tactiques.map(t=>({t,d:akNorm(t)}));const f=akQ('akFilt').value;
+  if(document.activeElement!==akQ('akDos'))akQ('akDos').value=AD.dossier||'';akQ('akType').value=[...akQ('akType').options].some(o=>o.value===AD.type)?AD.type:akQ('akType').options[0].value;
+  const L=CO.S.tactiques.map(t=>({t,d:akNorm(t)})).filter(x=>akProfType(x.d));const f=akQ('akFilt').value;
   const dos=[...new Set(L.map(x=>x.d.dossier).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
   akQ('akDosL').innerHTML=dos.map(d=>`<option value="${akE(d)}">`).join('');
   const groups=[...dos,''];const it=L.filter(x=>!f||x.d.type===f).sort((a,b)=>(b.t.maj||0)-(a.t.maj||0));
@@ -543,17 +551,35 @@ function akPList(){
 }
 function renderTac(){if(akTab==='list')akPList();if(akTab==='terrain')akPTerrain()}
 
+/* ----- deux ardoises : tactique (2 équipes, zones sans texte) et entraînement (tout le matériel) ----- */
+function akProfile(p){
+  if(p===akProf)return;akStop(true);if(akTrace)akTraceEnd();
+  AKP[akProf]={AD,akEditId,akHist,akFut,akSeq,akDirty,nom:akQ('akName').value,dos:akQ('akDos').value,link:akLink};
+  akProf=p;const st=AKP[p];akSel.clear();
+  if(st){AD=st.AD;akEditId=st.akEditId;akHist=st.akHist;akFut=st.akFut;akSeq=st.akSeq;akLink=st.link||null;akQ('akName').value=st.nom||'';akQ('akDos').value=st.dos||''}
+  else{AD=p==='ent'?{...akNew('libre'),type:'exercice'}:akNew('11');akEditId=null;akHist=[];akFut=[];akSeq=1;akLink=null;akQ('akName').value='';akQ('akDos').value=''}
+  akSetMode('sel');akSetDirty(st?st.akDirty:false);akApplyProf();akLinkBar();akTabSet('terrain');
+}
+function akApplyProf(){
+  const ent=akProf==='ent';
+  document.querySelectorAll('#v-ardoise [data-ent]').forEach(b=>b.hidden=!ent);document.querySelectorAll('#v-ardoise [data-tac]').forEach(b=>b.hidden=ent);
+  akQ('akType').innerHTML=ent?'<option value="exercice">Exercice</option><option value="seance">Plan de séance</option>':'<option value="tactique">Tactique</option>';
+  akQ('akTypeW').hidden=!ent;akQ('akFiltW').hidden=!ent;
+  akQ('akSvg').setAttribute('aria-label',ent?'Terrain de l’ardoise d’entraînement':'Terrain de l’ardoise tactique');
+}
+const akProfType=d=>akProf==='ent'?d.type!=='tactique':d.type==='tactique';
+
 /* ----- chargement / enregistrement ----- */
 function akLoad(doc,id){akStop(true);AD=akNorm(doc);akEditId=id||null;akSeq=1;akSel.clear();akHist=[];akFut=[];akSetMode('sel');akSetDirty(false);akRender();akPanels()}
-function akNewDoc(){const t=AD.ter;akLoad({...akNew(t.f,t.vue),ter:{...t},type:akLink?.type||'tactique'});akQ('akName').value=''}
+function akNewDoc(){const t=AD.ter;akLoad({...akNew(t.f,t.vue),ter:{...t},type:akLink?.type||(akProf==='ent'?'exercice':'tactique')});akQ('akName').value=''}
 async function akSave(copy){
   const nom=akQ('akName').value.trim();if(!nom){akTabSet('list');akQ('akName').focus();CO.toast('Donne un nom au schéma');return null}
-  AD.nom=nom.slice(0,80);AD.dossier=akQ('akDos').value.trim().slice(0,60);AD.type=akQ('akType').value;
+  AD.nom=nom.slice(0,80);AD.dossier=akQ('akDos').value.trim().slice(0,60);AD.type=akQ('akType').value||(akProf==='ent'?'exercice':'tactique');
   const id=(!copy&&akEditId)||CO.uid();const doc=akNorm(AD);
   if(await CO.save('tactiques',id,doc)){akEditId=id;akSetDirty(false);CO.toast(copy?'Copie enregistrée':'Schéma enregistré');if(akLink)akLinkBack(id);return id}return null;
 }
 /* lien avec un exercice ou une séance en cours de création */
-function akOpenFor(link){akLink=link;location.hash='#ardoise';
+function akOpenFor(link){akProfile('ent');akLink=link;location.hash='#conception';
   if(link.id&&CO.S.tactiques.some(t=>t.id===link.id))akLoad(CO.S.tactiques.find(t=>t.id===link.id),link.id);
   else{akLoad({...akNew(link.f||'libre'),type:link.type,nom:link.nom||''});}
   akQ('akName').value=AD.nom||link.nom||'';akQ('akType').value=link.type;akLinkBar()}
@@ -660,7 +686,7 @@ function initArdoise(ctx){
       const q=AKV.M({x:AKV.S({x:0,y:0}).x+v[0]*st*AKV.s,y:AKV.S({x:0,y:0}).y+v[1]*st*AKV.s});akShift(q.x,q.y);akRender()}
   });
   let rz=null;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(root.classList.contains('on')&&!akAnim)akRender()},120)});
-  akSeqChips();akTabSet('terrain');akRender();akPanels();
+  akApplyProf();akSeqChips();akTabSet('terrain');akRender();akPanels();
 }
 let akColPushed=false;
 function akField(t){
