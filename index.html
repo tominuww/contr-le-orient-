@@ -591,6 +591,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 </div>
 
 <script src="config.js"></script>
+<script src="supabase.js"></script>
 <script src="supabase-adapter.js"></script>
 <script>
 {
@@ -1362,7 +1363,8 @@ async function boot(){
     try{if(localStorage.getItem('co-nokeep')&&!sessionStorage.getItem('co-alive'))await EXT.logout()}catch(e){}
   }
   if(!await initDb()){clearTimeout(timer);
-    if(EXT){setSync('','Non connecté');OWN=!(await EXT.adminExists());openGate(OWN?'new':'login');if(OWN)$('#obIntro').textContent='Premier compte du site : tu en seras le responsable. Choisis ton nom d’utilisateur, ton code personnel et tes catégories.'}
+    if(EXT){setSync('','Non connecté');const ax=await EXT.adminExists();OWN=ax===false;openGate(OWN?'new':'login');
+      if(ax==null){setSync('off','Base injoignable');$('#lgErr').textContent='Impossible de joindre la base de données. Vérifie ta connexion internet puis recharge la page.';}if(OWN)$('#obIntro').textContent='Premier compte du site : tu en seras le responsable. Choisis ton nom d’utilisateur, ton code personnel et tes catégories.'}
     else offline();
     return}
   // Session (catégories, code d'invitation) : document privé meta

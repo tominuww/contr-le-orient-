@@ -9,9 +9,10 @@
   const DOMAIN = C.emailDomain || 'example.com';
   const LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
   let clientP = null;
-  const sb = () => clientP || (clientP = import(LIB).then(m => m.createClient(C.url, C.anonKey, {
-    auth: { persistSession: true, autoRefreshToken: true, storageKey: 'co-sb-auth' }
-  })));
+  const OPTS = { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'co-sb-auth' } };
+  // bibliothèque livrée avec le site (supabase.js) ; sinon chargée depuis jsDelivr
+  const sb = () => clientP || (clientP = (window.supabase?.createClient ? Promise.resolve(window.supabase) : import(LIB))
+    .then(m => m.createClient(C.url, C.anonKey, OPTS)));
   const email = u => u + '@' + DOMAIN;
   const pass = (u, pin) => 'CO-' + pin + '-' + u;     // Supabase demande au moins 6 caractères
   const fail = e => { const x = new Error(e?.message || 'erreur'); x.code = e?.code || e?.status || 'erreur'; return x };
@@ -93,7 +94,8 @@
     username: () => profile?.username || '',
     invite: () => profile?.invite || '',
     async adminExists() {
-      try { const s = await sb(); const { data, error } = await s.rpc('admin_exists'); return error ? true : !!data } catch (e) { return true }
+      try { const s = await sb(); const { data, error } = await s.rpc('admin_exists'); if (error) throw error; return !!data }
+      catch (e) { console.error('admin_exists', e); return null }   // null : base injoignable
     },
     async codeExists(c) {
       try { const s = await sb(); const { data, error } = await s.rpc('code_exists', { c }); return !error && !!data } catch (e) { return false }
