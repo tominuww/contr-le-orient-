@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contrôle orienté</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0d2a4c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Contrôle orienté">
+<meta name="claude:search" content="Contrôle orienté : application de suivi pour éducateur de football, présentée comme le bureau d'un jeu de gestion d'équipe (menus déroulants Portail, Effectif, Entraînement, Tactique, Club ; messages, à la une, programme, calendrier sur deux semaines, classement de charge). Connexion par nom d'utilisateur et code personnel ; création de session avec code d'invitation et catégories de U6 à Séniors, effectif avec photos. Séances, bibliothèque d'exercices et bibliothèque personnelle, RPE et charge, ardoise tactique, tests physiques ; le propriétaire choisit ce qu'il partage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE a youth coach's office, styled like a football management game's desk
+   PICTURE the club's station tower and stadium behind translucent panels
+   COLOUR club navy panels and club red accent (from the crest), navy-to-red "continue" button, pitch green only on the board
+   TYPE Barlow Condensed for menus, titles and figures + Barlow
+   LAYOUT top bar with drop-down groups + sub-menu row; the desk is a 3-column dashboard */
+:root{color-scheme:light dark;--bg:light-dark(#e8edf4,#07152b);--ink:light-dark(#141920,#e9ecf1);--mut:light-dark(#566070,#9aa4b4);--pan:light-dark(rgba(255,255,255,.87),rgba(9,26,52,.85));--pan2:light-dark(rgba(236,241,248,.96),rgba(18,42,78,.95));--line:light-dark(#cfd9e7,#264670);--acc:#b8202a;--acct:light-dark(#a8191a,#ff7a7f);--head:light-dark(#0d2a4c,#ffffff);--navy:#0d2a4c;--pitch:#0e6b3a;--blue:#1f5fd6;--org:#ff6a13;--red:light-dark(#c4262e,#ff6b6b);--ok:light-dark(#0e7a3f,#4fd08a);--warn:light-dark(#a85600,#ffb14a);--img:url(bg.webp);--bgpos:center 60%;--veil:light-dark(rgba(231,234,238,.12),rgba(8,10,24,.35))}
+@media(max-width:899px){:root{--bgpos:88% center}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:140px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+.bgimg{position:fixed;inset:0;background:linear-gradient(var(--veil),var(--veil)),var(--img) var(--bgpos)/cover no-repeat;z-index:-1}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+h3{font-size:21px}
+a{color:var(--acct)}
+input,select,textarea,button{font:inherit;font-size:16px;color:inherit}
+input,select,textarea{background:light-dark(#fff,#11151b);border:1px solid var(--line);border-radius:4px;padding:9px 10px;min-height:44px;width:100%}
+textarea{min-height:70px;resize:vertical}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button,.btn{cursor:pointer;border-radius:4px;min-height:44px;padding:8px 14px;font-weight:600;background:var(--pan2);border:1px solid var(--line);text-decoration:none;color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:hover,.btn:hover{border-color:var(--acc)}
+.pri,.acc{background:var(--acc);color:#fff;border-color:var(--acc)}
+.pri:hover,.acc:hover{background:#951419}
+.sm{min-height:36px;padding:4px 10px;font-size:14px}
+.ghost{background:none}
+.danger{color:var(--red)}
+.on-share{color:var(--ok);border-color:var(--ok)}
+label{display:block;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.row>*{flex:1 1 140px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+@media(min-width:1100px){.grid2{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+.panel{background:var(--pan);border:1px solid var(--line);border-radius:10px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);margin-bottom:18px}
+.ph{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:12px 16px 8px;border-radius:10px 10px 0 0}
+.ph h3{font-size:21px;color:var(--head)}
+.ph h3 a{color:inherit;text-decoration:none}
+.ph+.pb{padding-top:6px}
+.pb{padding:14px}
+.mut{color:var(--mut);font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:3px;padding:1px 7px;background:var(--pan2);border:1px solid var(--line);white-space:nowrap}
+.num{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:nth-child(even){background:color-mix(in srgb,var(--pan2) 60%,transparent)}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.empty{padding:20px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:6px}
+@media(max-width:600px){table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut);font-size:13px;font-weight:600;flex:none}.stack td select{max-width:60%}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* shell : en-tête façon bureau de jeu de gestion */
+.top{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:22px;align-items:center;padding:8px max(2vw,14px) 4px max(2vw,22px);background:light-dark(rgba(255,255,255,.92),rgba(7,22,46,.92));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(#ffffff 0 33%,#0d2a4c 33% 66%,#a8191a 66%)}
+.idn{grid-row:1/3;display:flex;gap:10px;align-items:center;color:inherit;text-decoration:none}
+.idn b{font-family:"Barlow Condensed";font-size:22px;line-height:1;display:block;white-space:nowrap}
+.idn span{font-size:12px;color:var(--mut);white-space:nowrap;display:block;max-width:180px;overflow:hidden;text-overflow:ellipsis}
+#groups{grid-column:2;grid-row:1;display:flex;gap:2px;align-items:center}
+.grp{position:relative}
+.gl{display:flex;align-items:center;gap:3px;font-family:"Barlow Condensed";font-weight:700;font-size:27px;line-height:1.2;color:var(--ink);text-decoration:none;padding:2px 9px;border-radius:6px;white-space:nowrap}
+.gl svg{width:15px;height:15px;opacity:.55;flex:none}
+.gl:hover{background:var(--pan2)}
+.grp.on .gl{color:var(--acct)}
+.dd{display:none;position:absolute;top:100%;left:0;min-width:220px;background:var(--pan2);border:1px solid var(--line);border-radius:8px;padding:6px;box-shadow:0 14px 30px rgba(0,0,0,.4);z-index:3}
+.dd a{display:block;padding:9px 10px;border-radius:5px;color:var(--ink);text-decoration:none;font-weight:600}
+.dd a:hover,.dd a.on{background:color-mix(in srgb,var(--acc) 24%,transparent)}
+@media(hover:hover) and (min-width:900px){.grp:hover .dd,.grp:focus-within .dd{display:block}}
+#nav{grid-column:2;grid-row:2;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-left:4px}
+#nav a{padding:6px 6px 7px;color:var(--ink);text-decoration:none;font-size:15.5px;font-weight:500;border-bottom:3px solid transparent;white-space:nowrap}
+#nav a:hover{color:var(--acct)}
+#nav a.on{border-bottom-color:var(--acc);color:var(--acct);font-weight:700}
+.t1r{grid-column:3;grid-row:1;display:flex;align-items:center;gap:10px;justify-content:flex-end}
+.datebox{border:1px solid var(--line);border-radius:8px;padding:4px 12px;line-height:1.1;background:var(--pan2);text-align:center}
+.datebox b{font-family:"Barlow Condensed";font-size:20px;display:block}
+.datebox span{font-size:12px;color:var(--mut)}
+.go{display:flex;align-items:center;justify-content:space-between;gap:18px;min-width:230px;min-height:48px;padding:6px 14px;border-radius:8px;color:#fff;text-decoration:none;font-family:"Barlow Condensed";font-weight:700;font-size:21px;background:linear-gradient(90deg,#0d2a4c,#a8191a);border:2px solid #ff5a5f;box-shadow:0 0 16px rgba(220,40,50,.35)}
+.go svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.go:hover{filter:brightness(1.12)}
+.t2r{grid-column:3;grid-row:2;display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:flex-end;align-items:center;font-size:13px;color:var(--mut)}
+#who{font-weight:700;color:var(--ink)}
+#sync::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#ffd23a;margin-right:6px}
+#sync.ok::before{background:#4fd08a}#sync.off::before{background:var(--red)}
+.view{display:none;padding:18px max(2vw,14px) 60px;max-width:1400px;margin:0 auto}
+#v-accueil{max-width:1780px}
+.intro{background:var(--pan);padding:8px 12px;border-radius:6px;display:inline-block;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.view.on{display:block}
+.intro{margin:0 0 16px;color:var(--mut)}
+#toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:6px;font-weight:600;display:none;z-index:40;max-width:90vw}
+@media(max-width:1380px) and (min-width:900px){.gl{font-size:23px;padding:2px 6px}.go{min-width:0}}
+@media(max-width:1180px) and (min-width:900px){.gl{font-size:21px}.datebox{display:none}}
+@media(max-width:899px){
+ .top{grid-template-columns:minmax(0,1fr) auto;column-gap:10px;padding:8px 12px 2px 16px}
+ .idn{grid-row:1;grid-column:1}
+ .t1r{grid-column:2;grid-row:1}.datebox{display:none}
+ .go{min-width:0;font-size:17px;min-height:42px;gap:8px;padding:4px 10px}.go .l2{display:none}
+ #groups{grid-column:1/-1;grid-row:2;overflow-x:auto;scrollbar-width:none;margin:6px -12px 0 -6px}
+ .gl{font-size:21px;padding:2px 8px}.gl svg{display:none}
+ #nav{grid-column:1/-1;grid-row:3}
+ .t2r{grid-column:1/-1;grid-row:4;justify-content:flex-start;flex-wrap:nowrap;padding:0 0 4px;gap:10px}#role,#inst{display:none!important}
+ #logout{min-height:30px;padding:2px 8px;font-size:13px;margin-left:auto}
+ .idn b{font-size:20px}.logo{width:40px!important;height:40px!important}
+}
+@media(min-width:900px){.go .l1{display:none}}
+.logo{flex:none;display:block;object-fit:contain;width:56px;height:56px}
+
+/* bureau */
+.desk{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:900px){.desk{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ccen{grid-column:1/-1;order:-1}}
+@media(min-width:1280px){.desk{grid-template-columns:minmax(0,.95fr) minmax(0,1.4fr) minmax(0,1fr)}.ccen{grid-column:auto;order:0}}
+.desk .panel{margin:0}
+.ccen,.cright{display:flex;flex-direction:column;gap:16px}
+@media(max-width:1279px){.ccen{order:-1}}
+@media(max-width:899px){.msgs{max-height:430px}}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{min-height:36px;padding:4px 11px;font-size:14px}
+.seg button[aria-pressed=true],.seg button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.seg .c{font-family:"Barlow Condensed";font-weight:700}
+.msgs{margin:10px 12px 12px;border:1px solid var(--line);border-radius:8px;overflow-y:auto;max-height:780px;background:color-mix(in srgb,var(--pan2) 40%,transparent)}
+.msg{display:grid;grid-template-columns:10px 40px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.msg:last-child{border-bottom:0}
+.msg:hover{background:var(--pan2)}
+.msg .nw{width:9px;height:9px;border-radius:50%;background:var(--acc)}
+.msg .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--pan2);border:1px solid var(--line)}
+.msg.m-al .ic{border-color:var(--red);color:var(--red)}
+.ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.msg small{display:block;font-size:13px;color:var(--mut)}
+.msg b{display:block;font-weight:600;line-height:1.25}
+.msg time{font-size:13px;color:var(--mut);align-self:start;white-space:nowrap}
+.mhd{padding:5px 12px;font-size:13px;font-weight:700;background:var(--pan2);border-bottom:1px solid var(--line)}
+.une-b{display:grid;margin:4px 12px 0;border-radius:8px;overflow:hidden;color:#fff;background:linear-gradient(90deg,rgba(7,21,43,.94) 30%,rgba(7,21,43,.45)),var(--img) right 40%/cover}
+.slide{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:center;padding:24px 26px;min-height:240px;color:inherit;text-decoration:none;opacity:0;visibility:hidden;transition:opacity .45s}
+.slide.on{opacity:1;visibility:visible}
+.slide .k{font-size:14px;font-weight:600;color:#ffb3b6}
+.slide h2{font-family:Barlow,sans-serif;font-weight:700;font-size:clamp(24px,2.3vw,32px);line-height:1.15;margin:6px 0 10px}
+.slide p{margin:0;color:#d3deee;font-size:15px}
+.slide .big{text-align:center}
+.slide .big b{font-size:clamp(48px,5vw,68px);line-height:1;display:block}
+.slide .big span{font-size:14px;color:#d3deee;text-transform:capitalize}
+.dots{display:flex;gap:6px;padding:10px 12px 12px}
+.dots button{flex:1;min-height:18px;padding:0;border:0;background:none}
+.dots button::after{content:"";display:block;height:6px;border-radius:3px;background:var(--line)}
+.dots button[aria-current=true]::after{background:var(--acc)}
+@media(max-width:600px){.slide{grid-template-columns:minmax(0,1fr);padding:18px}.slide .big{text-align:left}}
+.nm{display:flex;gap:12px;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.crest{width:52px;height:52px;flex:none;border-radius:50%;display:grid;place-items:center;font-family:"Barlow Condensed";font-weight:800;font-size:17px;color:#fff;background:linear-gradient(135deg,#a8191a,#0d2a4c);border:2px solid var(--line)}
+.nm b{display:block;font-size:19px;line-height:1.2}
+.nm2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 20px;margin-top:10px;font-size:14px}
+.nm2 small{color:var(--mut);font-size:13px}
+.form{display:flex;gap:3px;margin-top:3px}
+.form i{width:16px;height:16px;border-radius:3px}
+.mini-t th,.mini-t td{padding:6px 4px}
+.wk2{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.wk2 .wd{font-size:13px;font-weight:700;color:var(--mut);padding:0 4px}
+.wk2 a{min-height:92px;background:var(--pan2);border:1px solid var(--line);border-radius:6px;padding:5px;text-decoration:none;color:inherit;font-size:13px;display:flex;flex-direction:column;gap:3px;overflow:hidden}
+.wk2 a:hover{border-color:var(--acc)}
+.wk2 a.past{opacity:.6}
+.wk2 a.td{background:color-mix(in srgb,var(--acc) 34%,var(--pan2));border-color:var(--acc);opacity:1}
+.wk2 .d{font-weight:700;font-family:"Barlow Condensed";font-size:17px;line-height:1.1}
+.wk2 .chip{font-size:12px;margin:0}
+@media(max-width:600px){.wk2 a{min-height:58px}}
+.prg{display:grid;grid-template-columns:84px auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 16px;border-top:1px solid var(--line);font-size:15px;text-decoration:none;color:inherit}
+.prg:nth-child(even){background:color-mix(in srgb,var(--pan2) 60%,transparent)}
+.prg:hover{background:var(--pan2)}
+.prg .dte{font-weight:700;text-transform:capitalize}
+.prg .tt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:600px){.prg{grid-template-columns:72px minmax(0,1fr) auto}.prg .tag{display:none}}
+.lgt{max-height:520px;overflow:auto}
+.lgt table{font-size:14px}
+.lgt th{position:sticky;top:0;background:var(--pan2)}
+.lgt td.zb{width:4px;padding:0;background:var(--zc,transparent)}
+.lgd{display:flex;flex-wrap:wrap;gap:4px 14px;padding:10px 16px 12px;font-size:13px;color:var(--mut)}
+.lgd i{display:inline-block;width:4px;height:12px;margin-right:6px;vertical-align:-1px}
+.ph select{width:auto;min-height:36px;padding:4px 8px;font-size:14px}
+
+/* séances */
+.blk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;background:var(--pan2);border:1px solid var(--line);border-radius:4px;padding:12px;margin-bottom:8px}
+.blk .n{font-family:"Barlow Condensed";font-weight:800;font-size:26px;color:var(--acct);width:28px;text-align:center}
+.blk .ctl{display:flex;flex-direction:column;gap:4px}
+.blk .meta{display:grid;grid-template-columns:90px minmax(0,1fr);gap:8px;margin-top:8px}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:3px solid var(--acc);padding-top:10px;margin-top:6px}
+.total .num{font-size:34px}
+.sc{border-bottom:1px solid var(--line);padding:12px 14px}
+.sc:last-child{border-bottom:0}
+.sc ol{margin:8px 0 10px;padding-left:20px;font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+
+/* bibliothèque */
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.ex{border:1px solid var(--line);border-radius:6px;padding:14px;background:var(--pan);display:flex;flex-direction:column;gap:8px;border-top:5px solid var(--c,var(--acc))}
+.ex h3{font-size:22px}
+.ex .tags{display:flex;flex-wrap:wrap;gap:5px}
+.ex p{margin:0;font-size:15px}
+.ex .evo{font-size:14px;color:var(--mut)}
+.ex .ft{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:auto;padding-top:6px}
+.ph-att{--c:#1f5fd6}.ph-def{--c:#c4262e}.ph-ta{--c:#ff6a13}.ph-td{--c:#8a4bd1}.ph-hp{--c:#0e8a4a}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:5px}
+
+/* rpe */
+.borg{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:2px;margin:4px 0}
+.borg div{height:40px;display:grid;place-items:center;color:#fff;font-family:"Barlow Condensed";font-weight:800;font-size:20px;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.borg div:first-child{border-radius:4px 0 0 4px}.borg div:last-child{border-radius:0 4px 4px 0}
+@media(max-width:600px){.scl span:nth-child(2),.scl span:nth-child(3),.scl span:nth-child(5){visibility:hidden}}
+.scl{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:2px;font-size:13px;color:var(--mut);text-align:center;line-height:1.15}
+.bars{display:flex;align-items:end;gap:3px;height:170px;border-bottom:2px solid var(--ink);padding-top:22px}
+.bars div{flex:1;background:var(--pitch);border-radius:2px 2px 0 0;position:relative;min-height:2px}
+.bars div.m{background:var(--acc)}
+.bars div span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:13px;white-space:nowrap;color:var(--mut)}
+.bax{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:4px}
+.pill{font-weight:700;border-radius:3px;padding:2px 7px;white-space:nowrap}
+.z-lo{background:color-mix(in srgb,var(--blue) 22%,transparent)}
+.z-ok{background:color-mix(in srgb,var(--ok) 24%,transparent)}
+.z-w{background:color-mix(in srgb,var(--warn) 28%,transparent)}
+.z-hi{background:color-mix(in srgb,var(--red) 26%,transparent)}
+
+/* calendrier */
+.calh{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.calh h3{flex:1;text-transform:capitalize;font-size:26px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.cal>div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:92px;padding:4px;font-size:13px;cursor:pointer}
+.cal .wd{min-height:0;font-weight:700;color:var(--mut);text-align:center;cursor:default;padding:6px 0;background:var(--pan2)}
+.cal .out{opacity:.4}
+.cal .td .d{background:var(--acc);color:#fff;border-radius:50%}
+.cal .sel{outline:3px solid var(--acc);outline-offset:-3px}
+.cal .d{display:inline-grid;place-items:center;width:26px;height:26px;font-weight:700}
+.chip{display:block;border-radius:3px;padding:1px 5px;margin-top:2px;color:#fff;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background:var(--c)}
+.t-Entraînement{--c:#0e6b3a}.t-Match{--c:#e0443c}.t-Plateau{--c:#1f5fd6}.t-Tournoi{--c:#ff6a13}.t-Réunion{--c:#5a6372}.t-Tests{--c:#8a4bd1}.t-Séance{--c:#0a5530}
+@media(max-width:600px){.cal>div{min-height:58px}.chip{display:inline-block;width:9px;height:9px;padding:0;margin:1px;border-radius:50%;text-indent:-99px}}
+.ev{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+.ev:last-child{border-bottom:0}
+.ev .h{font-family:"Barlow Condensed";font-weight:700;font-size:20px;line-height:1.1}
+.ev b{display:block}
+
+/* ardoise */
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tools button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.board{background:#127a43;border-radius:6px;overflow:hidden;touch-action:none;user-select:none;border:1px solid var(--line)}
+.board svg{display:block;width:100%;height:auto;max-height:72vh}
+.tk{cursor:grab}
+.tl{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line)}
+.tl:last-child{border-bottom:0}
+.mini{display:block;width:100%;max-width:420px;border-radius:4px;margin-top:8px}
+
+/* tests */
+.proto{font-size:15px;background:var(--pan2);border-left:4px solid var(--acc);padding:10px 12px;border-radius:0 4px 4px 0;margin:10px 0}
+.hbar{height:10px;border-radius:2px;background:var(--acc);display:block}
+.up{color:var(--ok);font-weight:700}.dn{color:var(--red);font-weight:700}
+.zt td,.zt th{text-align:right;font-variant-numeric:tabular-nums}.zt td:first-child,.zt th:first-child{text-align:left}
+
+/* session, effectif, ma bibliothèque */
+.ob{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:16px;background:linear-gradient(rgba(5,16,34,.5),rgba(5,16,34,.8)),var(--img) var(--bgpos)/cover;overflow-y:auto}
+.ob[hidden]{display:none}
+.obox{width:min(640px,100%);background:var(--pan);border:1px solid var(--line);border-radius:12px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.obox h2{font-size:clamp(30px,5vw,42px);font-weight:800}
+.obbrand{display:flex;gap:10px;align-items:center}.obbrand b{font-family:"Barlow Condensed";font-size:26px}
+.obtabs{padding:4px 16px 0}.obtabs button{flex:1}
+.chk{display:flex;gap:8px;align-items:center;font-weight:500;color:var(--ink);margin-top:12px;font-size:15px}.chk input{width:22px;min-height:22px;height:22px;flex:none}
+.pin{font-family:"Barlow Condensed";font-size:24px;letter-spacing:.3em}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 12px}
+.steps{display:flex;gap:6px;margin-bottom:12px}.steps span{flex:1;height:4px;border-radius:2px;background:var(--line)}.steps span.on{background:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:40px;min-width:58px;padding:6px 10px}
+.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.av{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;background:var(--pan2);border:2px solid var(--line);display:inline-grid;place-items:center;font-family:"Barlow Condensed";font-weight:800;font-size:18px;color:var(--mut)}
+.av.s{width:30px;height:30px;font-size:14px;border-width:1px;vertical-align:middle;margin-right:6px}
+.pcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.pc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;background:var(--pan2);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:4px;padding:10px}
+.pc .av{width:64px;height:64px;font-size:24px}
+.pc .acts{grid-column:1/-1}
+.ph-pick{display:flex;gap:12px;align-items:center}
+.code{font-family:"Barlow Condensed";font-weight:800;font-size:24px;letter-spacing:.06em}
+.blocked{text-align:center}
+
+/* partage */
+.sh{padding:12px 14px;border-bottom:1px solid var(--line)}
+.sh:last-child{border-bottom:0}
+.sh summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.sh summary b{font-size:17px}
+.sh .body{margin-top:8px;font-size:15px}
+.note{border-left:4px solid var(--blue);background:var(--pan2);padding:10px 12px;border-radius:0 4px 4px 0;font-size:15px;margin:0 0 12px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="bgimg" aria-hidden="true"></div>
+
+<header class="top">
+<a class="idn" href="#accueil"><img class="logo" src="logo.webp" width="46" height="46" alt=""><div><b>Contrôle orienté</b><span id="brandSub">Ma session</span></div></a>
+<nav id="groups" aria-label="Menu principal"></nav>
+<div class="t1r"><div class="datebox"><b id="today"></b><span id="todayY"></span></div><a class="go" href="#seances" id="quick"><span class="l2">Nouvelle séance</span><span class="l1">Séance</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6l6 6-6 6M13 6l6 6-6 6"/></svg></a></div>
+<nav id="nav" aria-label="Sous-menu"></nav>
+<div class="t2r"><span id="sync">Connexion…</span><span id="syncM"></span><span id="who"></span><span id="role"></span><button class="sm ghost" id="inst" hidden></button><button class="sm ghost" id="logout" hidden>Se déconnecter</button></div>
+</header>
+<div class="main">
+<h1 id="vt" class="sr">Vue d’ensemble</h1>
+<div id="toast" role="status"></div>
+
+<!-- ============ BUREAU ============ -->
+<section class="view" id="v-accueil">
+<div class="desk">
+<div class="panel cmsg"><div class="ph"><h3>Messages</h3></div>
+<div class="pb" style="padding-bottom:0"><div class="seg" id="mF" role="group" aria-label="Filtrer les messages"><button type="button" data-f="all">Tous</button><button type="button" data-f="al">Alertes <span class="c"></span></button><button type="button" data-f="ev">À venir <span class="c"></span></button><button type="button" data-f="se">Séances &amp; RPE</button><button type="button" data-f="sh">Partage</button></div></div>
+<div class="msgs" id="hMsg"></div></div>
+<div class="ccen">
+<div class="panel"><div class="ph"><h3><a href="#calendrier">À la une ›</a></h3></div><div class="une-b" id="hUne"></div><div class="dots" id="hDots"></div></div>
+<div class="duo">
+<div class="panel"><div class="ph"><h3>Prochain match</h3><a href="#calendrier" class="mut">Calendrier</a></div><div class="pb" id="hMatch"></div></div>
+<div class="panel"><div class="ph"><h3>Mes catégories</h3><a href="#effectif" class="mut">Effectif</a></div><div class="pb" id="hKpi"></div></div>
+</div>
+<div class="panel"><div class="ph"><h3>Calendrier</h3><a href="#calendrier" class="mut">Mois complet</a></div><div class="pb"><div class="wk2" id="hCal"></div></div></div>
+</div>
+<div class="cright">
+<div class="panel"><div class="ph"><h3>Programme</h3><a href="#calendrier" class="mut">Ajouter</a></div><div id="hProg"></div></div>
+<div class="panel"><div class="ph"><h3>Charge des joueurs</h3><select id="hG" class="gsel all" aria-label="Catégorie"></select></div><div id="hTab"></div>
+<div class="lgd"><span><i style="background:var(--blue)"></i>Sous-charge (ACWR &lt; 0,8)</span><span><i style="background:var(--ok)"></i>Zone optimale</span><span><i style="background:var(--warn)"></i>Vigilance (1,3 à 1,5)</span><span><i style="background:var(--red)"></i>Risque (&gt; 1,5)</span></div></div>
+</div>
+</div>
+</section>
+
+<!-- ============ SÉANCES ============ -->
+<section class="view" id="v-seances">
+<p class="intro">Ajoute les exercices depuis la <a href="#bibliotheque">bibliothèque</a>, puis ajuste durées et consignes.</p>
+<div class="grid2">
+<div class="panel"><div class="ph"><h3>Concevoir une séance</h3></div><div class="pb">
+<div class="row">
+<div><label for="sDate">Date</label><input type="date" id="sDate"></div>
+<div><label for="sGroupe">Groupe</label><select id="sGroupe" class="gsel"></select></div>
+</div>
+<div class="row" style="margin-top:10px">
+<div style="flex-basis:100%"><label for="sTitre">Thème de la séance</label><input id="sTitre" placeholder="Ex. Conserver pour progresser"></div>
+<div style="flex-basis:100%"><label for="sObj">Objectif / critères de réussite</label><textarea id="sObj" placeholder="Ce que les joueurs doivent réussir à faire"></textarea></div>
+</div>
+<h3 style="margin:18px 0 10px">Déroulé</h3>
+<div id="sBlocs"></div>
+<div class="total"><span class="mut">Durée totale</span><span><span class="num" id="sTot">0</span> min</span></div>
+<div class="row" style="margin-top:14px">
+<button class="pri" id="sSave">Enregistrer la séance</button>
+<button id="sNew" class="ghost">Nouvelle séance</button>
+</div>
+</div></div>
+<div class="panel"><div class="ph"><h3>Séances enregistrées</h3><select id="sFilt" class="gsel all" style="width:auto"></select></div><div id="sList"></div></div>
+</div>
+</section>
+
+<!-- ============ BIBLIOTHÈQUE ============ -->
+<section class="view" id="v-bibliotheque">
+<div class="panel"><div class="ph"><h3>Filtrer</h3><span class="mut" id="bCount"></span></div><div class="pb filters">
+<div><label for="bQ">Rechercher</label><input id="bQ" type="search" placeholder="rondo, finition, 2c1…"></div>
+<div><label for="bPh">Phase de jeu</label><select id="bPh"></select></div>
+<div><label for="bPr">Principe</label><select id="bPr"></select></div>
+<div><label for="bPo">Procédé</label><select id="bPo"></select></div>
+<div><label for="bCat">Catégorie</label><select id="bCat"><option value="">Toutes</option><option>U6-U9</option><option>U10-U13</option><option>U14+</option></select></div>
+</div></div>
+<div id="bCards" class="cards"></div>
+<p class="intro" style="margin-top:16px">Tes propres exercices sont dans <a href="#mabiblio">Ma bibliothèque</a>. « Copier dans ma bibliothèque » crée une version que tu peux modifier.</p>
+</section>
+
+<!-- ============ MA BIBLIOTHÈQUE ============ -->
+<section class="view" id="v-mabiblio">
+<div class="grid2">
+<div class="panel"><div class="ph"><h3 id="xFormT">Nouvel exercice</h3></div><div class="pb">
+<div class="row">
+<div style="flex-basis:100%"><label for="xNom">Nom</label><input id="xNom"></div>
+<div><label for="xPh">Phase</label><select id="xPh"></select></div>
+<div><label for="xPr">Principe</label><select id="xPr"></select></div>
+<div><label for="xPo">Procédé</label><select id="xPo"></select></div>
+<div><label for="xCat">Catégorie</label><select id="xCat"><option>U6-U9</option><option selected>U10-U13</option><option>U14+</option></select></div>
+<div><label for="xDur">Durée (min)</label><input id="xDur" type="number" min="1" value="15"></div>
+<div><label for="xEff">Effectif</label><input id="xEff" placeholder="8 joueurs"></div>
+<div><label for="xEsp">Espace</label><input id="xEsp" placeholder="20 × 15 m"></div>
+<div style="flex-basis:100%"><label for="xCons">Organisation et consignes</label><textarea id="xCons"></textarea></div>
+<div style="flex-basis:100%"><label for="xEvo">Variables / évolutions</label><input id="xEvo"></div>
+<div style="flex-basis:100%"><label for="xSch">Schéma de l'ardoise (facultatif)</label><select id="xSch"></select></div>
+</div>
+<div class="row" style="margin-top:12px"><button class="pri" id="xSave">Ajouter à ma bibliothèque</button><button class="ghost" id="xCancel">Annuler</button></div>
+</div></div>
+<div class="panel"><div class="ph"><h3>Mes exercices</h3><input id="mQ" type="search" placeholder="Rechercher" aria-label="Rechercher dans ma bibliothèque" style="width:auto;flex:0 1 220px"></div><div class="pb"><div id="mCards" class="cards" style="grid-template-columns:minmax(0,1fr)"></div></div></div>
+</div>
+</section>
+
+<!-- ============ RPE ============ -->
+<section class="view" id="v-rpe">
+<p class="intro">Charge (UA) = RPE × durée en minutes (méthode de Foster). Échelle de Borg CR-10.</p>
+<div class="grid2">
+<div class="panel"><div class="ph"><h3>Questionnaire d'après séance</h3></div><div class="pb">
+<div class="borg" id="rScale"></div>
+<div class="scl" id="rScl"></div>
+<div class="row" style="margin-top:14px">
+<div><label for="rGroupe">Groupe</label><select id="rGroupe" class="gsel"></select></div>
+<div><label for="rDate">Date</label><input type="date" id="rDate"></div>
+<div><label for="rDur">Durée (min)</label><input type="number" id="rDur" min="1" value="75"></div>
+<div><label for="rType">Type</label><select id="rType"><option>Entraînement</option><option>Match</option><option>Plateau</option></select></div>
+</div>
+<p class="mut" style="margin:12px 0 6px">Laisse le RPE vide si le joueur est absent. Bien-être (Hooper) : 1 = très bien, 7 = très mal.</p>
+<div id="rTable"></div>
+<div class="row" style="margin-top:12px"><button class="pri" id="rSave">Enregistrer les réponses</button></div>
+</div></div>
+<div>
+<div class="panel"><div class="ph"><h3>Charge moyenne du groupe · 28 jours</h3></div><div class="pb">
+<div class="bars" id="rBars"></div>
+<div class="bax" id="rBax"></div>
+<p class="mut" style="margin:8px 0 0"><span class="dot" style="--c:var(--acc)"></span>match · <span class="dot" style="--c:var(--pitch)"></span>entraînement</p>
+</div></div>
+<div class="panel"><div class="ph"><h3>Suivi individuel</h3></div><div id="rSuivi"></div>
+<p class="mut" style="padding:0 14px 12px;margin:8px 0 0">ACWR = charge 7 j ÷ moyenne hebdo sur 28 j : zone favorable ≈ 0,8–1,3, vigilance au-delà de 1,5 (Gabbett, 2016). Monotonie &gt; 2 = séances trop uniformes (Foster, 1998). Repères indicatifs, issus surtout d'études adultes : chez les jeunes, suis surtout l'évolution de chaque joueur.</p></div>
+<div class="panel"><div class="ph"><h3>Séances saisies</h3></div><div id="rHist"></div></div>
+</div>
+</div>
+</section>
+
+<!-- ============ CALENDRIER ============ -->
+<section class="view" id="v-calendrier">
+<div class="grid2">
+<div class="panel"><div class="pb">
+<div class="calh"><button class="sm" id="cPrev" aria-label="Mois précédent">‹</button><h3 id="cMonth"></h3><button class="sm" id="cToday">Aujourd'hui</button><button class="sm" id="cNext" aria-label="Mois suivant">›</button></div>
+<div class="cal" id="cGrid"></div>
+<p class="mut"><span class="chip t-Entraînement" style="display:inline-block">Entraînement</span> <span class="chip t-Match" style="display:inline-block">Match</span> <span class="chip t-Plateau" style="display:inline-block">Plateau</span> <span class="chip t-Tournoi" style="display:inline-block">Tournoi</span> <span class="chip t-Séance" style="display:inline-block">Séance prévue</span></p>
+</div></div>
+<div>
+<div class="panel"><div class="ph"><h3 id="cFormT">Ajouter un événement</h3></div><div class="pb">
+<div class="row">
+<div style="flex-basis:100%"><label for="eTitre">Intitulé</label><input id="eTitre" placeholder="Ex. Match contre …"></div>
+<div><label for="eType">Type</label><select id="eType"><option>Entraînement</option><option>Match</option><option>Plateau</option><option>Tournoi</option><option>Tests</option><option>Réunion</option></select></div>
+<div><label for="eGroupe">Groupe</label><select id="eGroupe" class="gsel all"></select></div>
+<div><label for="eDate">Date</label><input type="date" id="eDate"></div>
+<div><label for="eHeure">Heure</label><input type="time" id="eHeure" value="18:00"></div>
+<div style="flex-basis:100%"><label for="eLieu">Lieu / notes</label><input id="eLieu"></div>
+</div>
+<div class="row" style="margin-top:12px"><button class="pri" id="eSave">Enregistrer</button><button class="ghost" id="eCancel">Annuler</button></div>
+</div></div>
+<div class="panel"><div class="ph"><h3 id="cDayT">À venir</h3></div><div id="cList"></div></div>
+</div>
+</div>
+</section>
+
+<!-- ============ ARDOISE ============ -->
+<section class="view" id="v-ardoise">
+<p class="intro">Glisse les joueurs, trace courses (trait plein) et passes (pointillés).</p>
+<div class="tools" id="aTools">
+<button data-t="move" class="on">Déplacer</button><button data-t="run">Course →</button><button data-t="pass">Passe ⇢</button><button data-t="erase">Gomme</button>
+<button data-add="a">+ Bleu</button><button data-add="b">+ Orange</button><button data-add="ball">+ Ballon</button><button data-add="cone">+ Plot</button>
+<select id="aPreset" style="width:auto" aria-label="Placer une équipe"><option value="">Placer une équipe…</option><option value="5">Foot à 5 (U8)</option><option value="8">Foot à 8 (U13) 1-3-3-1</option><option value="11">Foot à 11 · 1-4-3-3</option></select>
+<button id="aHalf">Demi-terrain</button><button id="aClear" class="danger">Tout effacer</button>
+</div>
+<div class="board"><svg id="aSvg" viewBox="0 0 1050 680"></svg></div>
+<div class="grid2" style="margin-top:16px">
+<div class="panel"><div class="pb row"><div><label for="aNom">Nom du schéma</label><input id="aNom" placeholder="Ex. Sortie de balle 1-3-3-1"></div><button class="pri" id="aSave" style="flex:0 1 auto">Enregistrer</button></div></div>
+<div class="panel"><div class="ph"><h3>Schémas enregistrés</h3></div><div id="aList"></div></div>
+</div>
+</section>
+
+<!-- ============ TESTS ============ -->
+<section class="view" id="v-tests">
+<div class="grid2">
+<div class="panel"><div class="ph"><h3>Saisir un test</h3></div><div class="pb">
+<div class="row">
+<div style="flex-basis:100%"><label for="tTest">Test</label><select id="tTest"></select></div>
+<div><label for="tGroupe">Groupe</label><select id="tGroupe" class="gsel"></select></div>
+<div><label for="tDate">Date</label><input type="date" id="tDate"></div>
+</div>
+<div class="proto" id="tProto"></div>
+<div id="tTable"></div>
+<div class="row" style="margin-top:12px"><button class="pri" id="tSave">Enregistrer les résultats</button></div>
+</div></div>
+<div>
+<div class="panel"><div class="ph"><h3 id="tResT">Résultats</h3></div><div class="pb"><div id="tRes"></div><div id="tZones"></div></div></div>
+<div class="panel"><div class="ph"><h3>Historique</h3></div><div id="tHist"></div></div>
+</div>
+</div>
+</section>
+
+<!-- ============ EFFECTIF ============ -->
+<section class="view" id="v-effectif">
+<p class="intro">Prénom + initiale suffisent. Les joueurs et leurs photos restent dans ton carnet privé : ils ne sont jamais partagés.</p>
+<div class="grid2">
+<div>
+<div class="panel"><div class="ph"><h3 id="jFormT">Ajouter un joueur</h3></div><div class="pb">
+<div class="ph-pick" style="margin-bottom:12px"><span class="av" id="jAv" style="width:72px;height:72px;font-size:26px">?</span><div><label for="jPhoto" class="btn sm" style="color:var(--ink);margin:0">Choisir une photo</label><input type="file" id="jPhoto" accept="image/*" hidden> <button class="sm ghost" id="jPhotoX" hidden>Retirer la photo</button><div class="mut">Recadrée et réduite automatiquement.</div></div></div>
+<div class="row">
+<div style="flex-basis:100%"><label for="jNom">Prénom et initiale</label><input id="jNom" placeholder="Ex. Lucas M."></div>
+<div><label for="jGroupe">Catégorie</label><select id="jGroupe" class="gsel"></select></div>
+<div><label for="jPoste">Poste</label><select id="jPoste"><option value="">—</option><option>Gardien</option><option>Défenseur</option><option>Milieu</option><option>Attaquant</option><option>Polyvalent</option></select></div>
+<div><label for="jAnnee">Année de naissance</label><input id="jAnnee" type="number" min="1950" max="2025" placeholder="2014"></div>
+</div>
+<div class="row" style="margin-top:12px"><button class="pri" id="jSave">Enregistrer</button><button class="ghost" id="jCancel">Annuler</button></div>
+</div></div>
+<div class="panel"><div class="ph"><h3>Ajouter toute l'équipe</h3></div><div class="pb">
+<div class="row"><div><label for="bkG">Catégorie</label><select id="bkG" class="gsel"></select></div></div>
+<label for="bkL" style="margin-top:10px">Un joueur par ligne</label><textarea id="bkL" style="min-height:140px" placeholder="Lucas M.&#10;Inès B.&#10;Noah K."></textarea>
+<div class="row" style="margin-top:12px"><button class="pri" id="bkSave" style="flex:0 1 auto">Ajouter ces joueurs</button></div>
+</div></div>
+<div class="panel"><div class="ph"><h3>Mes catégories</h3></div><div class="pb"><div class="chips" id="catEdit"></div><div class="row" style="margin-top:12px"><button id="catSave" style="flex:0 1 auto">Enregistrer les catégories</button></div>
+<p class="mut" id="exNote" style="margin:14px 0 0;display:none">Des données d'exemple sont présentes. <button class="sm danger" id="exClear">Effacer les exemples</button></p></div></div>
+</div>
+<div class="panel"><div class="ph"><h3>Joueurs</h3><span class="mut" id="jCount"></span></div><div id="jList" class="pb"></div></div>
+</div>
+</section>
+
+<!-- ============ PARTAGE ============ -->
+<section class="view" id="v-partage">
+<div class="grid2">
+<div>
+<div class="panel"><div class="ph"><h3 id="pT">Ce que tu partages</h3></div><div class="pb" id="pHelp"></div><div id="pList"></div></div>
+<div class="panel" id="codesBox" hidden><div class="ph"><h3>Codes d'invitation</h3></div><div class="pb">
+<p style="margin:0 0 10px" id="cdHelp"></p>
+<div class="row"><div><label for="cdLab">Pour qui ?</label><input id="cdLab" placeholder="Ex. Karim, U11"></div><button class="pri" id="cdNew" style="flex:0 1 auto">Créer un code</button></div>
+</div><div id="cdList"></div>
+<div class="pb" id="rsBox" hidden style="border-top:1px solid var(--line)"><h3 style="font-size:19px;margin-bottom:8px;color:var(--head)">Code oublié par un éducateur</h3>
+<div class="row"><div><label for="rsUser">Son nom d'utilisateur</label><input id="rsUser" autocapitalize="none" spellcheck="false"></div><div><label for="rsPin">Nouveau code (4 à 8 chiffres)</label><input id="rsPin" class="pin" inputmode="numeric" maxlength="8" autocomplete="off"></div><button class="pri" id="rsGo" style="flex:0 1 auto">Changer son code</button></div></div></div>
+</div>
+<div class="panel"><div class="ph"><h3>Comment ça marche</h3></div><div class="pb" id="pHow"></div></div>
+<div class="panel" id="dataBox"><div class="ph"><h3>Mes données</h3></div><div class="pb">
+<p style="margin:0 0 10px" id="dxHelp">Exporte ton carnet (session, joueurs avec photos, séances, RPE, tests, bibliothèque, schémas, calendrier) dans un fichier, pour le sauvegarder ou le transférer vers une autre version de l'appli.</p>
+<div class="acts"><button class="pri" id="dxExp">Exporter dans un fichier</button><button id="dxCopy">Copier le texte</button></div>
+<div style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">
+<label for="dxFile">Importer un export</label><input type="file" id="dxFile" accept=".json,application/json">
+<label for="dxPaste" style="margin-top:8px">… ou colle ici le texte copié</label><textarea id="dxPaste" spellcheck="false"></textarea>
+<p class="mut" style="margin:6px 0 8px">L'import ajoute les éléments à ton carnet et remplace ceux qui ont le même identifiant. Rien n'est supprimé.</p>
+<button id="dxImp">Importer</button></div>
+</div></div>
+</div>
+</section>
+</div>
+
+<div class="ob" id="ob" hidden>
+<div class="obox">
+<div class="ph"><div class="obbrand"><img class="logo" src="logo.webp" width="46" height="46" alt=""><b>Contrôle orienté</b></div><span class="mut" id="obT">Connexion</span></div>
+<div class="seg obtabs" id="obTabs" role="tablist"><button type="button" role="tab" id="tLog" aria-selected="true" aria-controls="ob0">Se connecter</button><button type="button" role="tab" id="tNew" aria-selected="false" aria-controls="ob1">Créer ma session</button></div>
+<div class="pb" id="ob0" role="tabpanel">
+<h2>Connexion</h2>
+<p class="mut" id="lgIntro" style="margin:4px 0 14px">Entre le nom d'utilisateur et le code personnel choisis à la création de ta session.</p>
+<label for="lgUser">Nom d'utilisateur</label><input id="lgUser" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Ex. coach.tom">
+<label for="lgPin" style="margin-top:12px">Code personnel</label><input id="lgPin" class="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8" placeholder="••••">
+<label class="chk"><input type="checkbox" id="lgKeep" checked> Rester connecté sur cet appareil</label>
+<p class="mut" id="lgErr" role="alert" style="color:var(--red);min-height:1.5em;margin:10px 0 0"></p>
+<div class="row" style="margin-top:6px"><button class="pri" id="lgGo">Se connecter</button><button class="ghost" id="lgForgot" type="button">Code oublié ?</button></div>
+<div id="lgReset" hidden style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">
+<p class="mut" style="margin:0 0 8px">Indique ton nom d'utilisateur ci-dessus, puis choisis un nouveau code.</p>
+<div class="two"><div><label for="lgNew">Nouveau code (4 à 8 chiffres)</label><input id="lgNew" class="pin" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8"></div><div><label for="lgNew2">Confirme le code</label><input id="lgNew2" class="pin" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8"></div></div>
+<button class="pri" id="lgSet" style="margin-top:10px">Changer mon code</button>
+</div>
+</div>
+<div class="pb" id="ob1" role="tabpanel" hidden>
+<div id="obExists" hidden><h2>Session existante</h2><p>Une session existe déjà sur ce compte<span id="obExU"></span>. Utilise l'onglet « Se connecter ».</p></div>
+<div id="obForm">
+<div class="steps"><span class="on"></span><span></span></div>
+<h2 id="obH">Créer ma session</h2>
+<p class="mut" id="obIntro" style="margin:4px 0 14px"></p>
+<div id="obCodeRow"><label for="obCode">Code d'invitation</label><input id="obCode" autocomplete="off" autocapitalize="characters" placeholder="Ex. K7P2QX" style="text-transform:uppercase;font-family:'Barlow Condensed';font-size:22px;letter-spacing:.06em"></div>
+<div id="obIdRow"><label for="obNom" style="margin-top:12px">Nom d'utilisateur</label><input id="obNom" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Ex. coach.tom">
+<div class="two" style="margin-top:12px"><div><label for="obPin">Code personnel (4 à 8 chiffres)</label><input id="obPin" class="pin" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8"></div><div><label for="obPin2">Confirme le code</label><input id="obPin2" class="pin" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8"></div></div></div>
+<label style="margin-top:12px">Tes catégories</label><div class="chips" id="obCats"></div>
+<p class="mut" id="obErr" role="alert" style="color:var(--red);min-height:1.5em;margin:10px 0 0"></p>
+<div class="row" style="margin-top:6px"><button class="pri" id="obNext">Continuer</button></div>
+</div>
+</div>
+<div class="pb" id="ob2" hidden>
+<div class="steps"><span class="on"></span><span class="on"></span></div>
+<h2>Ton effectif</h2>
+<p class="mut" style="margin:4px 0 14px">Un joueur par ligne, prénom + initiale. Tu ajouteras postes et photos dans l'onglet Effectif.</p>
+<div id="obLists"></div>
+<div class="row" style="margin-top:12px"><button class="pri" id="obDone">Créer ma session</button><button class="ghost" id="obSkip">Plus tard</button></div>
+</div>
+<div class="pb blocked" id="ob3" hidden>
+<h2>Session bloquée</h2>
+<p>Ton code d'invitation a été supprimé par le coach. Demande-lui un nouveau code.</p>
+<label for="obCode2">Nouveau code</label><input id="obCode2" style="text-transform:uppercase;font-family:'Barlow Condensed';font-size:22px;max-width:260px">
+<p class="mut" id="obErr2" role="alert" style="color:var(--red);min-height:1.5em"></p>
+<button class="pri" id="obRe">Valider</button>
+</div>
+</div>
+</div>
+
+<script src="config.js"></script>
+<script src="supabase-adapter.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const EXT=window.CO_EXT||null;   // version hébergée ailleurs (GitHub Pages + Supabase) : voir supabase-adapter.js
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CATS=['U6','U7','U8','U9','U10','U11','U12','U13','U14','U15','U16','U17','U18','Séniors'];
+let GROUPES=[...CATS];   // remplacé par les catégories de la session
+let META={},SESS=null,CODES=[],SESSIONS=[];
+const COLS=['joueurs','seances','exos','rpe','events','tactiques','tests'];
+const SHAREABLE={seances:'Séance',exos:'Exercice',tactiques:'Schéma tactique',events:'Événement'};
+const S={};COLS.forEach(c=>S[c]=[]);
+let SH=[];               // documents de la collection « partage »
+let db=null,me=null,OWN=false;
+const col=c=>db.collection('data/users/'+me+'/lists/'+c);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const p2=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const today=()=>ymd(new Date());
+const pd=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const di=s=>Math.round(pd(s)/864e5);
+const fmtD=s=>pd(s).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});
+const fr=(n,d=1)=>Number(n).toLocaleString('fr-FR',{maximumFractionDigits:d,minimumFractionDigits:0});
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2600)};
+const opts=(arr,sel)=>arr.map(o=>{const[v,l]=Array.isArray(o)?o:[o,o];return`<option value="${esc(v)}"${v===sel?' selected':''}>${esc(l)}</option>`}).join('');
+const jName=id=>S.joueurs.find(j=>j.id===id)?.nom||'Joueur retiré';
+const okPhoto=s=>typeof s==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s);
+const ini=n=>String(n||'?').trim().charAt(0).toUpperCase();
+const av=(j,cls='')=>okPhoto(j?.photo)?`<img class="av ${cls}" src="${j.photo}" alt="">`:`<span class="av ${cls}" aria-hidden="true">${esc(ini(j?.nom))}</span>`;
+const players=g=>S.joueurs.filter(j=>j.groupe===g).sort((a,b)=>a.nom.localeCompare(b.nom,'fr'));
+{const n=new Date();$('#today').textContent=n.toLocaleDateString('fr-FR',{day:'numeric',month:'numeric',year:'numeric'});const w=n.toLocaleDateString('fr-FR',{weekday:'long'});$('#todayY').textContent=w[0].toUpperCase()+w.slice(1)}
+
+/* ---------- PARTAGE : copie publique d'un élément ---------- */
+const shId=(c,id)=>c+'_'+id;
+const isShared=(c,id)=>SH.some(x=>x.id===shId(c,id));
+function shareDoc(c,x){
+  if(c==='seances')return{titre:x.titre,sous:`${x.groupe} · ${x.duree||0} min`,d:{titre:x.titre,obj:x.obj||'',groupe:x.groupe,duree:x.duree||0,blocs:x.blocs||[]}};
+  if(c==='exos'){const{id,maj,ex,perso,...d}=x;return{titre:x.nom,sous:`${(PH[x.ph]||'').split(' (')[0]} · ${x.pr} · ${x.dur} min`,d}}
+  if(c==='tactiques')return{titre:x.nom,sous:x.half?'Demi-terrain':'Terrain entier',d:{nom:x.nom,items:x.items||[],arrows:x.arrows||[],half:!!x.half}};
+  return{titre:x.titre,sous:`${x.type}${x.groupe?' · '+x.groupe:''} · ${fmtD(x.date)}${x.heure?' '+x.heure.replace(':','h'):''}`,d:{titre:x.titre,type:x.type,groupe:x.groupe||'',date:x.date,heure:x.heure||'',lieu:x.lieu||''}};
+}
+async function setShare(c,id,on){
+  if(!db||!OWN)return;
+  const x=S[c].find(y=>y.id===id);
+  try{
+    if(on&&x)await db.collection('partage').doc(shId(c,id)).set({kind:c,src:id,...shareDoc(c,{...x,id}),at:Date.now()});
+    else await db.collection('partage').doc(shId(c,id)).delete();
+    toast(on?'Partagé avec les éducateurs invités':'N’est plus partagé');
+  }catch(e){toast('Partage impossible ('+(e.code||'erreur')+')')}
+}
+const shareBtn=(c,id)=>OWN&&db?`<button class="sm ${isShared(c,id)?'on-share':''}" data-share="${c}|${esc(id)}" aria-pressed="${isShared(c,id)}">${isShared(c,id)?'Partagé ✓':'Partager'}</button>`:'';
+document.addEventListener('click',e=>{const b=e.target.closest('[data-share]');if(!b)return;const[c,id]=b.dataset.share.split('|');setShare(c,id,!isShared(c,id))});
+
+async function save(c,id,obj){
+  obj={...obj,maj:Date.now()};
+  if(db){try{await col(c).doc(id).set(obj)}catch(e){toast(e.code==='quota_exceeded'?'Base pleine : supprime d’anciennes données.':'Échec de l’enregistrement ('+(e.code||'erreur')+')');return false}
+    if(OWN&&SHAREABLE[c]&&isShared(c,id)){try{await db.collection('partage').doc(shId(c,id)).set({kind:c,src:id,...shareDoc(c,{...obj,id}),at:Date.now()})}catch(e){toast('Copie partagée non mise à jour')}}
+    return true}
+  const i=S[c].findIndex(x=>x.id===id);const r={id,...obj};i<0?S[c].push(r):S[c][i]=r;rerender(c);return true;
+}
+async function del(c,id){
+  if(db){try{await col(c).doc(id).delete()}catch(e){toast('Suppression impossible ('+(e.code||'erreur')+')');return}
+    if(OWN&&isShared(c,id)){try{await db.collection('partage').doc(shId(c,id)).delete()}catch(e){}}return}
+  S[c]=S[c].filter(x=>x.id!==id);rerender(c);
+}
+// suppression en deux temps
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-del]');if(!b)return;
+  if(b.dataset.armed){const[c,id]=b.dataset.del.split('|');c==='partage'?setShare(...id.split('~'),false):del(c,id);return}
+  b.dataset.armed=1;const t=b.textContent;b.textContent='Confirmer ?';b.classList.add('acc');
+  setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent=t;b.classList.remove('acc')}},3000);
+});
+
+function fillGroups(){
+  $$('.gsel').forEach(s=>{const v=s.value,all=s.classList.contains('all');s.innerHTML=(all?'<option value="">Toutes les catégories</option>':'')+opts(GROUPES);
+    s.value=GROUPES.includes(v)?v:all?'':(GROUPES[0]||'')});
+  $('#brandSub').textContent=SESS?.cats?.length?SESS.cats.join(' · '):'Ma session';
+}
+fillGroups();
+
+/* ---------- BIBLIOTHÈQUE : DONNÉES ---------- */
+const PH={att:'Attaque (possession)',def:'Défense (non-possession)',ta:'Transition offensive',td:'Transition défensive',hp:'Hors phase (athlétique, technique)'};
+const PR={att:['Conserver','Progresser','Marquer'],def:['Récupérer','Empêcher de progresser','Protéger son but'],ta:['Attaque rapide','Contre-attaque'],td:['Contre-pressing','Repli défensif'],hp:['Technique','Motricité','Physique']};
+const PO=['Échauffement','Exercice','Situation','Jeu','Match à thème','Atelier'];
+const LIB=[
+['l1','Rondo 4c1','att','Conserver','Échauffement','U10-U13 U14+',10,'5 joueurs','8 × 8 m','Quatre joueurs sur les côtés d’un carré conservent face à un défenseur au centre. 2 touches maximum ; celui qui perd le ballon passe au centre.','Passer à 1 touche, ou 5c2 dans 10 × 10 m.'],
+['l2','Rondo 5c2 avec passe qui casse','att','Conserver','Exercice','U10-U13 U14+',12,'7 joueurs','12 × 12 m','Bonus quand une passe passe entre les deux défenseurs. Les défenseurs changent après une récupération.','Interdire la passe au voisin direct.'],
+['l3','Possession 4c4 + 2 jokers','att','Conserver','Jeu','U10-U13 U14+',15,'10 joueurs','25 × 20 m','L’équipe en possession joue avec deux jokers extérieurs. 1 point toutes les 8 passes consécutives.','Jokers à 1 touche ; réduire l’espace pour augmenter la pression.'],
+['l4','Jeu à 3 zones','att','Progresser','Jeu','U10-U13 U14+',15,'12 joueurs','40 × 30 m','Terrain en 3 zones. 1 point quand l’équipe trouve un partenaire dans la zone opposée après avoir conservé dans la zone centrale.','Autoriser un joueur à monter en soutien ; limiter les touches au centre.'],
+['l5','Le jeu des portes','att','Progresser','Jeu','U6-U9 U10-U13',12,'6 à 8 joueurs','20 × 20 m','6 petites portes de 2 m réparties. Point quand un joueur passe le ballon à travers une porte à un partenaire ou la franchit en conduite.','Portes réservées à une équipe ; 2 portes de suite = bonus.'],
+['l6','Conduite et franchissement de ligne','att','Progresser','Jeu','U6-U9',10,'2 à 6 joueurs','15 × 10 m','1c1 ou 2c2 : on marque en arrêtant le ballon sur la ligne adverse en conduite.','Ajouter un appui sur le côté ; donner deux lignes à défendre.'],
+['l7','Sortie de balle 3c2 + gardien','att','Progresser','Situation','U10-U13 U14+',15,'6 joueurs','35 × 30 m','Le gardien relance ; 3 joueurs doivent sortir le ballon par une des deux portes au milieu face à 2 attaquants adverses.','Passer en 4c3 ; le pressing adverse a 6 secondes.'],
+['l8','Conservation, 3e homme','att','Progresser','Jeu','U14+',15,'10 joueurs','30 × 25 m','5c5 : point quand une passe vers l’avant est jouée vers un 3e joueur après une remise (combinaison A-B-A-C).','2 touches obligatoires ; ajouter une cible dans chaque camp.'],
+['l9','1c1 face au but','att','Marquer','Situation','U10-U13 U14+',12,'pairs + gardien','20 × 20 m','L’attaquant reçoit de face et doit éliminer puis tirer en moins de 6 secondes. Le défenseur part de la ligne de but.','Départ dos au but ; défenseur qui part de côté.'],
+['l10','2c1 + gardien','att','Marquer','Situation','U10-U13 U14+',12,'3 + gardien','30 × 25 m','Deux attaquants contre un défenseur : fixer, passer au bon moment, conclure. Le défenseur qui récupère marque dans un mini-but.','3c2 ; temps limité à 8 secondes.'],
+['l11','Centres et reprises 3c2','att','Marquer','Situation','U13 U14+',15,'5 + gardien','demi-terrain','Un latéral centre après une combinaison ; 3 attaquants attaquent premier poteau, second poteau et point de penalty face à 2 défenseurs.','Centre en retrait uniquement ; ajouter un 3e défenseur.'],
+['l12','Finition après une-deux','att','Marquer','Exercice','U10-U13 U14+',12,'6 à 10 + gardien','25 m','Passe au remiseur, une-deux, contrôle orienté puis frappe. Rotation des postes à chaque passage.','Frappe en une touche ; enchaînement pied faible.'],
+['l13','Tir après conduite','att','Marquer','Exercice','U6-U9 U10-U13',10,'6 à 10 + gardien','20 m','Conduite en slalom entre 4 plots puis frappe dans un but avec cibles (coins = 2 points).','Défenseur qui part en retard derrière.'],
+['l14','Match 3c3 aux mini-buts','att','Marquer','Jeu','U6-U9',12,'6 joueurs','25 × 15 m','Format plateau : 4 mini-buts, sans gardien. On peut marquer dans les deux buts adverses.','Le but ne compte qu’en zone de tir.'],
+['l15','Match à la passe décisive','att','Marquer','Match à thème','U10-U13 U14+',20,'8c8','demi-terrain','Un but marqué après une passe en retrait ou un centre compte double.','But valable seulement si tous les joueurs ont passé la médiane.'],
+['l16','L’épervier','def','Récupérer','Jeu','U6-U9',8,'8 à 12 joueurs','20 × 15 m','Chaque joueur traverse en conduite ; l’épervier au centre récupère les ballons. Ceux qui perdent leur ballon deviennent éperviers.','Deux éperviers au départ ; zone refuge.'],
+['l17','Pressing à 2 sur le porteur','def','Récupérer','Situation','U10-U13 U14+',12,'2c3','20 × 20 m','Deux défenseurs coordonnent : le premier presse et oriente, le second couvre et ferme la passe. Récupération = but en mini-but.','Ajouter un joker aux attaquants ; 3c4.'],
+['l18','Pressing haut 6 secondes','def','Récupérer','Match à thème','U13 U14+',20,'8c8','terrain foot à 8','Après la perte en moitié adverse, récupérer en 6 secondes rapporte 1 point même sans marquer.','Pressing déclenché uniquement sur passe en retrait.'],
+['l19','Cadrer et temporiser 1c1','def','Empêcher de progresser','Exercice','U10-U13 U14+',10,'pairs','10 × 20 m','Le défenseur avance vers le porteur, ralentit et oriente vers l’extérieur. L’attaquant doit franchir la ligne en conduite.','Ajouter un appui pour l’attaquant ; couloir réduit.'],
+['l20','Bloc à 3 : coulisser','def','Empêcher de progresser','Situation','U10-U13 U14+',15,'3c4','30 × 25 m','Trois défenseurs coulissent ensemble selon le côté du ballon et ferment l’axe. Les attaquants doivent passer une passe dans l’une des 3 portes.','4 défenseurs contre 5 ; ajouter un milieu défensif.'],
+['l21','Défendre la surface 4c3','def','Protéger son but','Situation','U13 U14+',15,'7 + gardien','surface + 20 m','Trois défenseurs et le gardien protègent la surface contre quatre attaquants. Récupération = contre en mini-but.','Centre obligatoire depuis l’aile.'],
+['l22','2c2 en zone de vérité','def','Protéger son but','Situation','U10-U13 U14+',10,'4 + gardien','25 × 20 m','Duel 2c2 devant le but : priorité à l’axe et au marquage du joueur le plus dangereux.','Ajouter un joker offensif.'],
+['l23','Récupère et marque en 8 s','ta','Attaque rapide','Jeu','U10-U13 U14+',15,'10 joueurs','40 × 30 m','Possession 5c5 ; après une récupération, l’équipe a 8 secondes pour marquer dans l’un des deux buts.','Réduire à 6 secondes ; passe vers l’avant obligatoire en premier.'],
+['l24','Contre-attaque 3c2','ta','Contre-attaque','Situation','U10-U13 U14+',15,'5 + 2 gardiens','demi-terrain','Les défenseurs récupèrent un centre adverse et contre-attaquent à 3 contre 2 repliants.','Un repliant de plus après 4 s.'],
+['l25','Le jeu des cibles','ta','Attaque rapide','Jeu','U10-U13',12,'2 × 4 + 2 cibles','30 × 25 m','Après récupération, la première passe doit trouver la cible placée au fond. 2 points si en une passe.','Cible qui remise et l’équipe termine en mini-but.'],
+['l26','Contre-pressing 5 secondes','td','Contre-pressing','Jeu','U13 U14+',15,'10 joueurs','30 × 25 m','Possession 5c5 ; l’équipe qui perd le ballon marque un point si elle le reprend en moins de 5 secondes.','Récupération = tentative de but immédiate.'],
+['l27','Repli 2c1 inversé','td','Repli défensif','Situation','U10-U13 U14+',12,'3 + gardien','30 × 20 m','Un attaquant perd le ballon et doit se replier pour aider son défenseur face au 2c1 adverse.','Départ du repliant à 5 m de retard.'],
+['l28','Transitions 4c4 + 4 en attente','td','Repli défensif','Jeu','U13 U14+',18,'12 joueurs + 2 gardiens','40 × 30 m','L’équipe qui encaisse sort, l’équipe en attente entre aussitôt : l’équipe qui vient de marquer doit se replier.','Entrée par les côtés ; but compté double en contre.'],
+['l29','Parcours de motricité','hp','Motricité','Atelier','U6-U9',12,'6 à 12','15 m','Sauts à pieds joints, slalom, roulade, équilibre sur une ligne, conduite pour finir.','Avec ballon dans les mains, puis aux pieds.'],
+['l30','Jeu du miroir','hp','Motricité','Échauffement','U6-U9 U10-U13',6,'pairs','5 × 5 m','Le leader se déplace (pas chassés, arrêts, demi-tours) ; son partenaire reproduit face à lui.','Ajouter un ballon ; le suiveur doit toucher un plot au signal.'],
+['l31','Les déménageurs','hp','Motricité','Jeu','U6-U9',8,'8 à 12','20 × 20 m','Deux équipes ramènent un à un les ballons du centre dans leur maison. Ensuite on a le droit de voler chez l’adversaire.','Ballon aux pieds uniquement.'],
+['l32','Jeu des couleurs','hp','Technique','Échauffement','U6-U9 U10-U13',8,'8 à 12','20 × 20 m','Conduite libre ; à l’annonce d’une couleur, aller toucher le plot de cette couleur avec la semelle puis repartir.','Annonces par geste ; passes vers un partenaire de la même chasuble.'],
+['l33','Défis de jonglerie','hp','Technique','Atelier','U6-U9 U10-U13',10,'tous','libre','Paliers : 1 rebond entre chaque touche, puis pied fort, pied faible, alterné, cuisse. Chacun note son record.','Jonglerie à deux ; relance de volée.'],
+['l34','Conduite slalom en relais','hp','Technique','Exercice','U6-U9',8,'2 à 4 équipes','15 m','Relais en slalom entre 6 plots, retour en conduite rapide. Toucher le ballon à chaque plot.','Intérieur puis extérieur du pied ; pied faible.'],
+['l35','Contrôle orienté en triangle','hp','Technique','Exercice','U10-U13 U14+',12,'3 à 6','triangle de 10 m','Passe, contrôle orienté pour éliminer un plot imaginaire, passe au suivant. Changer de sens toutes les 2 min.','Défenseur passif puis actif.'],
+['l36','Passe et suit en losange','hp','Technique','Exercice','U10-U13 U14+',12,'8 à 12','losange de 15 m','Passe au joueur suivant et suivre sa passe. Ajouter un une-deux au sommet.','Une touche ; deux ballons en même temps.'],
+['l37','Échauffement préventif','hp','Physique','Échauffement','U10-U13 U14+',15,'tous','20 m','Course, mobilité de hanche, sauts et réceptions contrôlés, gainage, changements de direction (inspiré du programme 11+ Kids).','Progression des niveaux chaque mois.'],
+['l38','Intermittent 15-15 avec ballon','hp','Physique','Atelier','U13 U14+',12,'tous','distance selon VMA','15 s de course à 100–110 % de la VMA, 15 s de récupération ; finir chaque course par une passe ou un tir. Distances calculées dans l’onglet Tests.','10-20 ; 2 séries de 6 min.'],
+['l39','Départs réactifs en duel','hp','Physique','Atelier','U10-U13 U14+',10,'pairs','15 m','Départ allongé ou dos au sens de course sur signal visuel ; le premier sur le ballon tire.','Changement de direction après 5 m.'],
+['l40','Échelle de rythme et finition','hp','Physique','Atelier','U10-U13 U14+',12,'6 à 10 + gardien','échelle + 15 m','Appuis dans l’échelle, réception d’une passe puis frappe en une touche.','Haies basses à la place de l’échelle.'],
+['l41','Gainage et proprioception à deux','hp','Physique','Atelier','U13 U14+',10,'pairs','libre','Gainage avec passes à la main, équilibre unipodal avec échanges de ballon de la tête ou du pied.','Surface instable ; yeux fermés.'],
+['l42','Match à 4 buts','att','Progresser','Match à thème','U10-U13 U14+',20,'6c6 à 8c8','40 × 30 m','Chaque équipe attaque deux buts sur les côtés : il faut renverser le jeu pour trouver le but libre.','But valable après au moins un renversement.']
+];
+const LIBO=LIB.map(r=>({id:r[0],nom:r[1],ph:r[2],pr:r[3],po:r[4],cat:r[5],dur:r[6],eff:r[7],esp:r[8],cons:r[9],evo:r[10]}));
+const allEx=()=>[...LIBO,...S.exos.map(x=>({...x,perso:true}))];
+
+/* ---------- SÉANCES ---------- */
+let draft=null;
+const newDraft=()=>({id:uid(),date:today(),groupe:GROUPES[0]||'',titre:'',obj:'',blocs:[]});
+try{draft=JSON.parse(localStorage.getItem('carnet-draft'))}catch(e){}
+if(!draft||!Array.isArray(draft.blocs))draft=newDraft();
+const keepDraft=()=>{try{localStorage.setItem('carnet-draft',JSON.stringify(draft))}catch(e){}};
+function loadDraftForm(){$('#sDate').value=draft.date;$('#sGroupe').value=draft.groupe;$('#sTitre').value=draft.titre;$('#sObj').value=draft.obj;renderBlocs()}
+function renderBlocs(){
+  $('#sBlocs').innerHTML=draft.blocs.length?draft.blocs.map((b,i)=>`<div class="blk"><div class="n">${i+1}</div><div><b>${esc(b.nom)}</b> <span class="tag">${esc(b.po||'')}</span>
+  <div class="meta"><div><label for="bd${i}">Min</label><input id="bd${i}" type="number" min="1" data-bi="${i}" data-f="duree" value="${esc(b.duree)}"></div><div><label for="bn${i}">Notes / consignes</label><input id="bn${i}" data-bi="${i}" data-f="notes" value="${esc(b.notes||'')}"></div></div></div>
+  <div class="ctl"><button class="sm" data-mv="${i}|-1" aria-label="Monter">↑</button><button class="sm" data-mv="${i}|1" aria-label="Descendre">↓</button><button class="sm danger" data-rm="${i}" aria-label="Retirer">✕</button></div></div>`).join(''):'<div class="empty">Aucun exercice. Ouvre la bibliothèque et clique sur « + Séance ».</div>';
+  sumBlocs();
+}
+const sumBlocs=()=>{$('#sTot').textContent=draft.blocs.reduce((a,b)=>a+(+b.duree||0),0)};
+$('#sBlocs').addEventListener('input',e=>{const i=e.target.dataset.bi;if(i==null)return;draft.blocs[i][e.target.dataset.f]=e.target.dataset.f==='duree'?+e.target.value:e.target.value;sumBlocs();keepDraft()});
+$('#sBlocs').addEventListener('click',e=>{
+  const mv=e.target.dataset.mv,rm=e.target.dataset.rm;
+  if(mv){const[i,d]=mv.split('|').map(Number),j=i+d;if(j<0||j>=draft.blocs.length)return;[draft.blocs[i],draft.blocs[j]]=[draft.blocs[j],draft.blocs[i]]}
+  else if(rm!=null)draft.blocs.splice(+rm,1);else return;
+  keepDraft();renderBlocs();
+});
+['sDate','sGroupe','sTitre','sObj'].forEach((id,k)=>$('#'+id).addEventListener('input',e=>{draft[['date','groupe','titre','obj'][k]]=e.target.value;keepDraft()}));
+$('#sSave').onclick=async()=>{
+  if(!draft.titre.trim()){toast('Donne un thème à la séance');$('#sTitre').focus();return}
+  const{id,...o}=draft;o.duree=o.blocs.reduce((a,b)=>a+(+b.duree||0),0);
+  const prev=S.seances.find(s=>s.id===id);if(prev?.ex)o.ex=true;
+  if(await save('seances',id,o)){toast('Séance enregistrée');draft=newDraft();keepDraft();loadDraftForm()}
+};
+$('#sNew').onclick=()=>{draft=newDraft();keepDraft();loadDraftForm()};
+$('#sFilt').onchange=renderSeances;
+const seanceText=s=>`${s.titre} — ${s.groupe} — ${fmtD(s.date)} (${s.duree||0} min)\n${s.obj?'Objectif : '+s.obj+'\n':''}`+(s.blocs||[]).map((b,i)=>`${i+1}. ${b.nom} (${b.duree} min)${b.notes?' — '+b.notes:''}`).join('\n');
+function renderSeances(){
+  const f=$('#sFilt').value,t=di(today());
+  const L=S.seances.filter(s=>!f||s.groupe===f).sort((a,b)=>{const A=di(a.date)>=t,B=di(b.date)>=t;return A!==B?(A?-1:1):A?a.date.localeCompare(b.date):b.date.localeCompare(a.date)});
+  $('#sList').innerHTML=L.length?L.map(s=>`<div class="sc"><div class="row" style="align-items:baseline"><b style="flex:2 1 200px;font-size:18px">${esc(s.titre)}</b><span class="tag" style="flex:0 0 auto">${esc(s.groupe)}</span></div>
+  <div class="mut">${esc(fmtD(s.date))} · <span class="num">${esc(s.duree||0)}</span> min${di(s.date)<t?' · passée':''}</div>
+  ${s.obj?`<div style="font-size:15px;margin-top:6px">${esc(s.obj)}</div>`:''}
+  <ol>${(s.blocs||[]).map(b=>`<li>${esc(b.nom)} <span class="mut">${esc(b.duree)} min</span></li>`).join('')}</ol>
+  <div class="acts"><button class="sm" data-sedit="${esc(s.id)}">Modifier</button><button class="sm" data-sdup="${esc(s.id)}">Dupliquer</button><button class="sm" data-scopy="${esc(s.id)}">Copier le texte</button>${shareBtn('seances',s.id)}<button class="sm danger" data-del="seances|${esc(s.id)}">Supprimer</button></div></div>`).join(''):'<div class="empty" style="margin:14px">Aucune séance enregistrée.</div>';
+}
+$('#sList').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b||b.dataset.share||b.dataset.del)return;
+  const s=S.seances.find(x=>x.id===(b.dataset.sedit||b.dataset.sdup||b.dataset.scopy));if(!s)return;
+  if(b.dataset.scopy){try{await navigator.clipboard.writeText(seanceText(s));toast('Séance copiée')}catch(err){toast('Copie refusée par le navigateur')}return}
+  draft={id:b.dataset.sedit?s.id:uid(),date:b.dataset.sedit?s.date:today(),groupe:s.groupe,titre:s.titre,obj:s.obj||'',blocs:JSON.parse(JSON.stringify(s.blocs||[]))};
+  keepDraft();loadDraftForm();window.scrollTo({top:0,behavior:'smooth'});toast(b.dataset.sedit?'Séance chargée pour modification':'Copie prête : choisis la date');
+});
+
+/* ---------- BIBLIOTHÈQUE ---------- */
+$('#bPh').innerHTML='<option value="">Toutes</option>'+opts(Object.entries(PH));
+$('#bPo').innerHTML='<option value="">Tous</option>'+opts(PO);
+const fillPr=(sel,ph,all)=>{const list=ph?PR[ph]:Object.values(PR).flat();sel.innerHTML=(all?'<option value="">Tous</option>':'')+opts(list)};
+fillPr($('#bPr'),'',true);
+$('#bPh').onchange=()=>{fillPr($('#bPr'),$('#bPh').value,true);renderLib()};
+['bQ','bPr','bPo','bCat'].forEach(id=>$('#'+id).addEventListener('input',renderLib));
+$('#xPh').innerHTML=opts(Object.entries(PH));$('#xPo').innerHTML=opts(PO);fillPr($('#xPr'),'att');
+$('#xPh').onchange=()=>fillPr($('#xPr'),$('#xPh').value);
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+function renderLib(){
+  const q=norm($('#bQ').value),ph=$('#bPh').value,pr=$('#bPr').value,po=$('#bPo').value,cat=$('#bCat').value;
+  const L=LIBO.filter(x=>(!ph||x.ph===ph)&&(!pr||x.pr===pr)&&(!po||x.po===po)&&(!cat||String(x.cat).includes(cat.replace('U14+','U14'))||(cat==='U10-U13'&&String(x.cat).includes('U13')))&&(!q||norm(x.nom+' '+x.cons+' '+x.pr).includes(q)));
+  $('#bCount').textContent=L.length+' exercice'+(L.length>1?'s':'');
+  $('#bCards').innerHTML=L.length?L.map(x=>`<article class="ex ph-${esc(x.ph)}"><div class="tags"><span class="tag"><span class="dot"></span>${esc((PH[x.ph]||'').split(' (')[0])}</span><span class="tag">${esc(x.pr)}</span><span class="tag">${esc(x.po)}</span>${x.perso?'<span class="tag">Perso</span>':''}</div>
+  <h3>${esc(x.nom)}</h3><div class="mut">${esc(x.cat)} · ${esc(x.dur)} min · ${esc(x.eff)} · ${esc(x.esp)}</div><p>${esc(x.cons)}</p>${x.evo?`<p class="evo">Évolution : ${esc(x.evo)}</p>`:''}
+  <div class="ft"><button class="sm pri" data-addex="${esc(x.id)}">+ Séance</button><button class="sm" data-copyex="${esc(x.id)}">Copier dans ma bibliothèque</button></div></article>`).join(''):'<div class="empty">Aucun exercice ne correspond à ces filtres.</div>';
+}
+function renderPerso(){
+  const q=norm($('#mQ').value),L=S.exos.filter(x=>!q||norm(x.nom+' '+x.cons+' '+x.pr).includes(q)).sort((a,b)=>(b.maj||0)-(a.maj||0));
+  $('#mCards').innerHTML=L.length?L.map(x=>`<article class="ex ph-${esc(x.ph)}"><div class="tags"><span class="tag"><span class="dot"></span>${esc((PH[x.ph]||'').split(' (')[0])}</span><span class="tag">${esc(x.pr)}</span><span class="tag">${esc(x.po)}</span></div>
+  <h3>${esc(x.nom)}</h3><div class="mut">${esc(x.cat)} · ${esc(x.dur)} min${x.eff?' · '+esc(x.eff):''}${x.esp?' · '+esc(x.esp):''}</div>${x.cons?`<p>${esc(x.cons)}</p>`:''}${x.evo?`<p class="evo">Évolution : ${esc(x.evo)}</p>`:''}${x.sch?miniBoard(x.sch):''}
+  <div class="ft"><button class="sm pri" data-addex="${esc(x.id)}">+ Séance</button><button class="sm" data-xedit="${esc(x.id)}">Modifier</button>${shareBtn('exos',x.id)}<button class="sm danger ghost" data-del="exos|${esc(x.id)}">Supprimer</button></div></article>`).join(''):`<div class="empty">${S.exos.length?'Aucun exercice ne correspond.':'Ta bibliothèque est vide. Crée un exercice ou copie-en un depuis la <a href="#bibliotheque">bibliothèque</a>.'}</div>`;
+}
+function fillSch(){const v=$('#xSch').value;$('#xSch').innerHTML='<option value="">Aucun</option>'+opts(S.tactiques.map(t=>[t.id,t.nom]));if(S.tactiques.some(t=>t.id===v))$('#xSch').value=v}
+$('#mQ').addEventListener('input',renderPerso);
+const addToDraft=e=>{
+  const id=e.target.dataset.addex;if(!id)return;const x=allEx().find(y=>y.id===id);if(!x)return;
+  draft.blocs.push({exId:x.id,nom:x.nom,po:x.po,duree:+x.dur||10,notes:''});keepDraft();renderBlocs();
+  toast(`« ${x.nom} » ajouté (${draft.blocs.length} exercice${draft.blocs.length>1?'s':''} dans la séance)`);
+};
+$('#bCards').addEventListener('click',e=>{addToDraft(e);const id=e.target.dataset.copyex;if(!id)return;const x=LIBO.find(y=>y.id===id);if(!x)return;
+  const{id:_,...o}=x;save('exos',uid(),{...o,nom:x.nom}).then(ok=>ok&&toast('Copié dans ta bibliothèque'))});
+let xEdit=null;
+const resetX=()=>{xEdit=null;['xNom','xEff','xEsp','xCons','xEvo'].forEach(i=>$('#'+i).value='');$('#xSch').value='';$('#xFormT').textContent='Nouvel exercice';$('#xSave').textContent='Ajouter à ma bibliothèque'};
+$('#xCancel').onclick=resetX;
+$('#mCards').addEventListener('click',e=>{addToDraft(e);const id=e.target.dataset.xedit;if(!id)return;const x=S.exos.find(y=>y.id===id);if(!x)return;xEdit=id;
+  $('#xNom').value=x.nom;$('#xPh').value=x.ph;fillPr($('#xPr'),x.ph);$('#xPr').value=x.pr;$('#xPo').value=x.po;$('#xCat').value=x.cat;$('#xDur').value=x.dur;$('#xEff').value=x.eff||'';$('#xEsp').value=x.esp||'';$('#xCons').value=x.cons||'';$('#xEvo').value=x.evo||'';
+  const t=x.sch&&S.tactiques.find(t=>t.nom===x.sch.nom);$('#xSch').value=t?t.id:'';
+  $('#xFormT').textContent='Modifier '+x.nom;$('#xSave').textContent='Mettre à jour';window.scrollTo({top:0,behavior:'smooth'})});
+$('#xSave').onclick=async()=>{
+  const nom=$('#xNom').value.trim();if(!nom){toast('Donne un nom à l’exercice');return}
+  const o={nom,ph:$('#xPh').value,pr:$('#xPr').value,po:$('#xPo').value,cat:$('#xCat').value,dur:+$('#xDur').value||10,eff:$('#xEff').value,esp:$('#xEsp').value,cons:$('#xCons').value,evo:$('#xEvo').value};
+  const t=S.tactiques.find(t=>t.id===$('#xSch').value);if(t)o.sch={nom:t.nom,items:t.items||[],arrows:t.arrows||[],half:!!t.half};
+  else{const prev=S.exos.find(y=>y.id===xEdit);if(prev?.sch&&$('#xSch').value==='')o.sch=null}
+  if(o.sch===null)delete o.sch;
+  if(await save('exos',xEdit||uid(),o)){toast(xEdit?'Exercice mis à jour':'Exercice ajouté');resetX()}
+};
+
+/* ---------- RPE (échelle de Borg CR-10) ---------- */
+const RPEL=['Rien','Très faible','Faible','Modéré','Un peu dur','Dur','','Très dur','','','Maximal'];
+const RPEC=['#2e9e4f','#57b046','#8cc43c','#b9cf33','#e9c62a','#f2a929','#f08a2a','#ea6a2b','#e2492c','#cf302b','#a91f2a'];
+$('#rScale').innerHTML=RPEL.map((l,i)=>`<div style="background:${RPEC[i]}" title="${esc(l||String(i))}">${i}</div>`).join('');
+$('#rScl').innerHTML=RPEL.map(l=>`<span>${esc(l)}</span>`).join('');
+$('#rDate').value=today();
+let rDirty=false;
+const rDocId=()=>$('#rDate').value+'_'+$('#rGroupe').value.replace(/[^A-Za-z0-9]/g,'');
+function buildRpeTable(){
+  const g=$('#rGroupe').value,P=players(g),ex=S.rpe.find(r=>r.id===rDocId());
+  if(ex){$('#rDur').value=ex.duree;$('#rType').value=ex.type||'Entraînement'}
+  const sel=(id,f,max,v,lab)=>`<select data-j="${esc(id)}" data-f="${f}" aria-label="${lab}">${'<option value="">–</option>'+Array.from({length:max+1-(f==='rpe'?0:1)},(_,k)=>{const n=f==='rpe'?k:k+1;return`<option value="${n}"${String(v)===String(n)?' selected':''}>${n}${f==='rpe'&&RPEL[n]?' · '+RPEL[n]:''}</option>`}).join('')}</select>`;
+  $('#rTable').innerHTML=P.length?`<div class="scroll"><table class="stack"><thead><tr><th>Joueur</th><th>RPE</th><th>Fatigue</th><th>Sommeil</th><th>Courbatures</th><th>Stress</th></tr></thead><tbody>${P.map(j=>{const e=ex?.entries?.[j.id]||{};return`<tr><td>${av(j,'s')}<b>${esc(j.nom)}</b></td><td>${sel(j.id,'rpe',10,e.rpe,'RPE')}</td><td>${sel(j.id,'fat',7,e.fat,'Fatigue')}</td><td>${sel(j.id,'som',7,e.som,'Sommeil')}</td><td>${sel(j.id,'cou',7,e.cou,'Courbatures')}</td><td>${sel(j.id,'str',7,e.str,'Stress')}</td></tr>`}).join('')}</tbody></table></div>${ex?'<p class="mut">Séance déjà saisie : tu modifies les réponses existantes.</p>':''}`:'<div class="empty">Aucun joueur dans ce groupe. Ajoute-les dans l’onglet <a href="#effectif">Effectif</a>.</div>';
+  rDirty=false;
+}
+$('#rTable').addEventListener('change',()=>rDirty=true);
+['rGroupe','rDate'].forEach(id=>$('#'+id).addEventListener('change',()=>{buildRpeTable();renderRpe()}));
+$('#rSave').onclick=async()=>{
+  const entries={};
+  $$('#rTable select').forEach(s=>{if(s.value==='')return;(entries[s.dataset.j]??={})[s.dataset.f]=+s.value});
+  Object.keys(entries).forEach(k=>{if(entries[k].rpe==null)delete entries[k]});
+  if(!Object.keys(entries).length){toast('Renseigne au moins un RPE');return}
+  const o={date:$('#rDate').value,groupe:$('#rGroupe').value,duree:+$('#rDur').value||0,type:$('#rType').value,entries};
+  if(await save('rpe',rDocId(),o)){rDirty=false;toast('Réponses enregistrées')}
+};
+const hooper=e=>['fat','som','cou','str'].every(k=>e[k])?e.fat+e.som+e.cou+e.str:null;
+function loadRows(g){
+  const t=di(today()),R=S.rpe.filter(r=>r.groupe===g);
+  return players(g).map(j=>{
+    const byDay={};let lastH=null,lastD=-1;
+    R.forEach(r=>{const e=r.entries?.[j.id];if(!e)return;const d=di(r.date);byDay[d]=(byDay[d]||0)+e.rpe*r.duree;const h=hooper(e);if(h&&d>lastD){lastD=d;lastH=h}});
+    const a=[...Array(7)].map((_,k)=>byDay[t-6+k]||0),c=[...Array(28)].map((_,k)=>byDay[t-27+k]||0);
+    const acute=a.reduce((x,y)=>x+y,0),chron=c.reduce((x,y)=>x+y,0)/4,mean=acute/7,sd=Math.sqrt(a.reduce((x,y)=>x+(y-mean)**2,0)/7);
+    return{j,acute,chron,acwr:chron?acute/chron:null,mono:sd?mean/sd:null,lastH};
+  });
+}
+function renderRpe(){
+  const g=$('#rGroupe').value,t=di(today()),R=S.rpe.filter(r=>r.groupe===g);
+  const days=[...Array(28)].map((_,k)=>t-27+k);
+  const daily=days.map(d=>{const rs=R.filter(r=>di(r.date)===d);if(!rs.length)return null;const ls=rs.flatMap(r=>Object.values(r.entries||{}).map(e=>e.rpe*r.duree));return{v:ls.length?ls.reduce((a,b)=>a+b,0)/ls.length:0,m:rs.some(r=>r.type==='Match')}});
+  const mx=Math.max(1,...daily.map(x=>x?.v||0));
+  const lab=d=>pd(ymd(new Date(Math.round(d*864e5)))).toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+  $('#rBars').innerHTML=daily.map((x,k)=>`<div class="${x?.m?'m':''}" style="height:${x?Math.max(2,x.v/mx*100):0}%" title="${esc(lab(days[k]+.5))}">${x&&x.v===mx?`<span>${fr(x.v,0)} UA</span>`:''}</div>`).join('');
+  $('#rBax').innerHTML=`<span>${esc(lab(days[0]+.5))}</span><span>${esc(lab(days[14]+.5))}</span><span>aujourd’hui</span>`;
+  const rows=loadRows(g);
+  const z=v=>v==null?'':v<.8?'z-lo':v<=1.3?'z-ok':v<=1.5?'z-w':'z-hi';
+  $('#rSuivi').innerHTML=rows.length?`<div class="scroll"><table class="stack"><thead><tr><th>Joueur</th><th class="r">Charge 7 j</th><th class="r">Moy. hebdo 28 j</th><th class="r">ACWR</th><th class="r">Monotonie</th><th class="r">Hooper</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${av(r.j,'s')}<b>${esc(r.j.nom)}</b></td><td class="r num">${fr(r.acute,0)}</td><td class="r num">${fr(r.chron,0)}</td><td class="r">${r.acwr==null?'—':`<span class="pill ${z(r.acwr)}">${fr(r.acwr,2)}</span>`}</td><td class="r">${r.mono==null?'—':`<span class="pill ${r.mono>2?'z-w':''}">${fr(r.mono,2)}</span>`}</td><td class="r">${r.lastH==null?'—':`<span class="num">${r.lastH}/28</span>`}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty" style="margin:14px">Ajoute des joueurs pour voir leur suivi.</div>';
+  const H=R.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,12);
+  $('#rHist').innerHTML=H.length?H.map(r=>{const es=Object.values(r.entries||{}),m=es.length?es.reduce((a,e)=>a+e.rpe,0)/es.length:0;return`<div class="ev"><div class="h">${esc(pd(r.date).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}))}</div><div><b>${esc(r.type||'Entraînement')} · ${esc(r.duree)} min</b><span class="mut">${es.length} réponse${es.length>1?'s':''} · RPE moyen ${fr(m)} · ${fr(m*r.duree,0)} UA</span></div><div><button class="sm" data-redit="${esc(r.date)}">Ouvrir</button> <button class="sm danger ghost" data-del="rpe|${esc(r.id)}">✕</button></div></div>`}).join(''):'<div class="empty" style="margin:14px">Aucune séance saisie pour ce groupe.</div>';
+}
+$('#rHist').addEventListener('click',e=>{const d=e.target.dataset.redit;if(!d)return;$('#rDate').value=d;buildRpeTable();window.scrollTo({top:0,behavior:'smooth'})});
+
+/* ---------- CALENDRIER ---------- */
+let calM=new Date();calM.setDate(1);let calSel=null,eEdit=null;
+$('#eDate').value=today();
+const evItems=()=>[...S.events.map(e=>({...e,k:'ev'})),...S.seances.map(s=>({id:s.id,k:'se',type:'Séance',titre:s.titre,groupe:s.groupe,date:s.date,heure:'',lieu:(s.duree||0)+' min'}))];
+function renderCal(){
+  $('#cMonth').textContent=calM.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+  const off=(calM.getDay()+6)%7,start=new Date(calM.getFullYear(),calM.getMonth(),1-off),I=evItems(),td=today();
+  let h=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'].map(d=>`<div class="wd">${d}</div>`).join('');
+  for(let k=0;k<42;k++){const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+k),s=ymd(d);
+    if(k>=35&&d.getMonth()!==calM.getMonth())break;
+    const its=I.filter(i=>i.date===s).sort((a,b)=>String(a.heure).localeCompare(String(b.heure)));
+    h+=`<div data-day="${s}" class="${d.getMonth()!==calM.getMonth()?'out':''} ${s===td?'td':''} ${s===calSel?'sel':''}"><span class="d">${d.getDate()}</span>${its.slice(0,3).map(i=>`<span class="chip t-${esc(i.type)}">${esc(i.heure?i.heure.replace(':','h')+' ':'')}${esc(i.titre)}</span>`).join('')}${its.length>3?`<span class="mut">+${its.length-3}</span>`:''}</div>`}
+  $('#cGrid').innerHTML=h;
+  const L=calSel?I.filter(i=>i.date===calSel):I.filter(i=>di(i.date)>=di(td)).sort((a,b)=>(a.date+a.heure).localeCompare(b.date+b.heure)).slice(0,10);
+  $('#cDayT').textContent=calSel?pd(calSel).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}):'À venir';
+  $('#cList').innerHTML=L.length?L.map(i=>evRow(i,calSel,true)).join(''):`<div class="empty" style="margin:14px">${calSel?'Rien ce jour-là.':'Aucun événement à venir.'}</div>`;
+}
+const evRow=(i,dayMode,ctl)=>`<div class="ev"><div class="h">${dayMode?esc(i.heure?.replace(':','h')||''):esc(pd(i.date).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}))}<div class="mut" style="font-family:Barlow;font-size:13px">${dayMode?'':esc(i.heure?.replace(':','h')||'')}</div></div><div><b><span class="dot t-${esc(i.type)}"></span>${esc(i.titre)}</b><span class="mut">${esc(i.type)}${i.groupe?' · '+esc(i.groupe):''}${i.lieu?' · '+esc(i.lieu):''}</span></div><div class="acts">${!ctl?'':i.k==='ev'?`<button class="sm" data-eedit="${esc(i.id)}">Modifier</button>${shareBtn('events',i.id)}<button class="sm danger ghost" data-del="events|${esc(i.id)}">✕</button>`:'<a href="#seances" class="mut">séance</a>'}</div></div>`;
+$('#cGrid').addEventListener('click',e=>{const c=e.target.closest('[data-day]');if(!c)return;calSel=calSel===c.dataset.day?null:c.dataset.day;if(calSel&&!eEdit)$('#eDate').value=calSel;renderCal()});
+$('#cPrev').onclick=()=>{calM.setMonth(calM.getMonth()-1);renderCal()};
+$('#cNext').onclick=()=>{calM.setMonth(calM.getMonth()+1);renderCal()};
+$('#cToday').onclick=()=>{calM=new Date();calM.setDate(1);calSel=null;renderCal()};
+const resetEv=()=>{eEdit=null;$('#cFormT').textContent='Ajouter un événement';$('#eTitre').value='';$('#eLieu').value='';$('#eSave').textContent='Enregistrer'};
+$('#eCancel').onclick=resetEv;
+$('#cList').addEventListener('click',e=>{const id=e.target.dataset.eedit;if(!id)return;const v=S.events.find(x=>x.id===id);if(!v)return;eEdit=id;
+  $('#eTitre').value=v.titre;$('#eType').value=v.type;$('#eGroupe').value=v.groupe||'';$('#eDate').value=v.date;$('#eHeure').value=v.heure||'';$('#eLieu').value=v.lieu||'';$('#cFormT').textContent='Modifier l’événement';$('#eSave').textContent='Mettre à jour';$('#eTitre').focus()});
+$('#eSave').onclick=async()=>{
+  const titre=$('#eTitre').value.trim();if(!titre||!$('#eDate').value){toast('Intitulé et date obligatoires');return}
+  const o={titre,type:$('#eType').value,groupe:$('#eGroupe').value,date:$('#eDate').value,heure:$('#eHeure').value,lieu:$('#eLieu').value};
+  if(eEdit&&S.events.find(x=>x.id===eEdit)?.ex)o.ex=true;
+  if(await save('events',eEdit||uid(),o)){toast(eEdit?'Événement mis à jour':'Événement ajouté');resetEv()}
+};
+
+/* ---------- ARDOISE ---------- */
+const svg=$('#aSvg');
+let B={items:[],arrows:[],half:false},tool='move',drag=null,tmp=null;
+const PRE={5:[[70,340],[240,200],[240,480],[380,340],[480,340]],8:[[60,340],[210,150],[190,340],[210,530],[350,190],[330,340],[350,490],[470,340]],11:[[50,340],[190,110],[170,260],[170,420],[190,570],[320,200],[300,340],[320,480],[450,130],[480,340],[450,550]]};
+const pitch=`<defs><marker id="mh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker><pattern id="st" width="105" height="680" patternUnits="userSpaceOnUse"><rect width="52.5" height="680" fill="#138047"/><rect x="52.5" width="52.5" height="680" fill="#117541"/></pattern></defs>
+<rect width="1050" height="680" fill="url(#st)"/><g fill="none" stroke="rgba(255,255,255,.85)" stroke-width="3"><rect x="25" y="25" width="1000" height="630"/><line x1="525" y1="25" x2="525" y2="655"/><circle cx="525" cy="340" r="87"/><rect x="25" y="148" width="157" height="384"/><rect x="868" y="148" width="157" height="384"/><rect x="25" y="252" width="52" height="176"/><rect x="973" y="252" width="52" height="176"/><path d="M182 287A87 87 0 0 1 182 393M868 287A87 87 0 0 0 868 393"/><rect x="11" y="305" width="14" height="70"/><rect x="1025" y="305" width="14" height="70"/></g><g fill="#fff"><circle cx="525" cy="340" r="4"/><circle cx="130" cy="340" r="4"/><circle cx="920" cy="340" r="4"/></g>`;
+function boardMarkup(b){
+  const ar=(b.arrows||[]).map((a,i)=>`<line data-ai="${i}" x1="${+a.x1}" y1="${+a.y1}" x2="${+a.x2}" y2="${+a.y2}" stroke="#fff" stroke-width="5" ${a.t==='pass'?'stroke-dasharray="14 10"':''} marker-end="url(#mh)" stroke-linecap="round"/>`).join('');
+  const it=(b.items||[]).map((o,i)=>{const x=+o.x,y=+o.y;
+    if(o.t==='ball')return`<g class="tk" data-ii="${i}"><circle cx="${x}" cy="${y}" r="11" fill="#fff" stroke="#111" stroke-width="3"/><circle cx="${x}" cy="${y}" r="4" fill="#111"/></g>`;
+    if(o.t==='cone')return`<g class="tk" data-ii="${i}"><path d="M${x} ${y-14}L${x+12} ${y+10}H${x-12}Z" fill="#ffb000" stroke="#7a4a00" stroke-width="2"/></g>`;
+    return`<g class="tk" data-ii="${i}"><circle cx="${x}" cy="${y+3}" r="22" fill="rgba(0,0,0,.25)"/><circle cx="${x}" cy="${y}" r="21" fill="${o.t==='a'?'#1f5fd6':'#ff6a13'}" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y+8}" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="23" fill="#fff">${esc(o.n??'')}</text></g>`}).join('');
+  return pitch+ar+it;
+}
+const miniBoard=b=>`<svg class="mini" viewBox="${b.half?'500 0 550 680':'0 0 1050 680'}" role="img" aria-label="Aperçu du schéma">${boardMarkup(b)}</svg>`;
+function drawBoard(){
+  svg.setAttribute('viewBox',B.half?'500 0 550 680':'0 0 1050 680');
+  svg.innerHTML=boardMarkup(B)+(tmp?`<line x1="${tmp.x1}" y1="${tmp.y1}" x2="${tmp.x2}" y2="${tmp.y2}" stroke="#fff" stroke-width="5" opacity=".7" ${tool==='pass'?'stroke-dasharray="14 10"':''} marker-end="url(#mh)"/>`:'');
+}
+const pt=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const r=p.matrixTransform(svg.getScreenCTM().inverse());return{x:Math.round(r.x),y:Math.round(r.y)}};
+svg.addEventListener('pointerdown',e=>{
+  const p=pt(e),g=e.target.closest('[data-ii]'),a=e.target.closest('[data-ai]');
+  if(tool==='erase'){if(g)B.items.splice(+g.dataset.ii,1);else if(a)B.arrows.splice(+a.dataset.ai,1);drawBoard();return}
+  if(tool==='move'&&g){drag={i:+g.dataset.ii,dx:p.x-B.items[g.dataset.ii].x,dy:p.y-B.items[g.dataset.ii].y};svg.setPointerCapture(e.pointerId);return}
+  if(tool==='run'||tool==='pass'){tmp={x1:p.x,y1:p.y,x2:p.x,y2:p.y};svg.setPointerCapture(e.pointerId)}
+});
+svg.addEventListener('pointermove',e=>{if(!drag&&!tmp)return;const p=pt(e);if(drag){B.items[drag.i].x=p.x-drag.dx;B.items[drag.i].y=p.y-drag.dy}else{tmp.x2=p.x;tmp.y2=p.y}drawBoard()});
+const endPtr=()=>{if(tmp&&Math.hypot(tmp.x2-tmp.x1,tmp.y2-tmp.y1)>20)B.arrows.push({...tmp,t:tool});drag=null;tmp=null;drawBoard()};
+svg.addEventListener('pointerup',endPtr);svg.addEventListener('pointercancel',endPtr);
+$('#aTools').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.t){tool=b.dataset.t;$$('#aTools [data-t]').forEach(x=>x.classList.toggle('on',x===b))}
+  if(b.dataset.add){const t=b.dataset.add,cx=B.half?775:525;const n=t==='a'||t==='b'?B.items.filter(o=>o.t===t).length+1:'';B.items.push({t,x:t==='b'?cx+120:t==='a'?cx-120:cx,y:t==='cone'?120:340+((B.items.length*23)%120)-60,n})}
+  drawBoard();
+});
+$('#aPreset').onchange=e=>{const n=e.target.value;if(!n)return;B.items=B.items.filter(o=>o.t!=='a'&&o.t!=='b');PRE[n].forEach((p,i)=>{B.items.push({t:'a',x:p[0],y:p[1],n:i+1});B.items.push({t:'b',x:1050-p[0],y:p[1],n:i+1})});if(!B.items.some(o=>o.t==='ball'))B.items.push({t:'ball',x:525,y:340});e.target.value='';drawBoard()};
+$('#aHalf').onclick=()=>{B.half=!B.half;$('#aHalf').textContent=B.half?'Terrain entier':'Demi-terrain';drawBoard()};
+$('#aClear').onclick=()=>{B={items:[],arrows:[],half:B.half};drawBoard()};
+let aEdit=null;
+$('#aSave').onclick=async()=>{const nom=$('#aNom').value.trim();if(!nom){toast('Donne un nom au schéma');return}
+  const id=aEdit||uid();
+  if(await save('tactiques',id,{nom,items:B.items,arrows:B.arrows,half:B.half})){aEdit=id;toast('Schéma enregistré')}};
+function renderTac(){
+  $('#aList').innerHTML=S.tactiques.length?S.tactiques.slice().sort((a,b)=>(b.maj||0)-(a.maj||0)).map(t=>`<div class="tl"><b>${esc(t.nom)}</b><button class="sm" data-aload="${esc(t.id)}">Ouvrir</button>${shareBtn('tactiques',t.id)||'<span></span>'}<button class="sm danger ghost" data-del="tactiques|${esc(t.id)}">✕</button></div>`).join(''):'<div class="empty" style="margin:14px">Aucun schéma enregistré.</div>';
+}
+$('#aList').addEventListener('click',e=>{const id=e.target.dataset.aload;if(!id)return;const t=S.tactiques.find(x=>x.id===id);if(!t)return;
+  B={items:JSON.parse(JSON.stringify(t.items||[])),arrows:JSON.parse(JSON.stringify(t.arrows||[])),half:!!t.half};aEdit=id;$('#aNom').value=t.nom;$('#aHalf').textContent=B.half?'Terrain entier':'Demi-terrain';drawBoard();svg.scrollIntoView({behavior:'smooth',block:'center'})});
+$('#aNom').addEventListener('input',()=>{const t=S.tactiques.find(x=>x.id===aEdit);if(t&&t.nom!==$('#aNom').value)aEdit=null});
+
+/* ---------- TESTS ---------- */
+const d15=(v,p,s)=>Math.round(v/3.6*s*p/100);
+const TESTS=[
+{id:'vma',nom:'VMA (VAMEVAL, Gacon 45-15, TUB2…)',u:'km/h',hi:1,f:['VMA (km/h)'],proto:'Test progressif sur piste : noter la vitesse du dernier palier complètement terminé. Sert à individualiser les courses intermittentes.',calc:([v])=>({m:v,t:`15-15 à 100 % : ${d15(v,100,15)} m · 30-30 à 95 % : ${d15(v,95,30)} m`})},
+{id:'leger',nom:'Luc Léger (navette 20 m)',u:'km/h',hi:1,f:['Palier atteint'],proto:'Navettes de 20 m au bip, départ 8,5 km/h, +0,5 km/h par palier d’une minute. Vitesse finale ≈ 8 + 0,5 × palier. VO2max estimée avec l’âge (équation de Léger, 6–18 ans).',calc:([p],age)=>{const v=8+.5*p;const vo=age?31.025+3.238*v-3.248*age+.1536*age*v:null;return{m:v,t:`Vitesse finale ${fr(v)} km/h${vo?` · VO2max ≈ ${fr(vo)} ml/kg/min`:' · indique l’année de naissance pour la VO2max'}`}}},
+{id:'ift',nom:'30-15 IFT',u:'km/h',hi:1,f:['VIFT (km/h)'],proto:'Courses de 30 s en navette de 40 m entrecoupées de 15 s de récupération, +0,5 km/h par palier. La VIFT sert à programmer les intermittents courts (Buchheit).',calc:([v])=>({m:v,t:`15-15 à 90 % VIFT : ≈ ${d15(v,90,15)} m · à 95 % : ≈ ${d15(v,95,15)} m (en ligne droite)`})},
+{id:'yoyo',nom:'Yo-Yo IR1',u:'m',hi:1,f:['Distance totale (m)'],proto:'Navettes 2 × 20 m de plus en plus rapides avec 10 s de récupération active. Résultat : distance totale parcourue.',calc:([d])=>({m:d,t:`VO2max estimée ≈ ${fr(d*.0084+36.4)} ml/kg/min (Bangsbo, 2008)`})},
+{id:'s10',nom:'Sprint 10 m',u:'s',hi:0,f:['Temps (s)'],proto:'Départ debout arrêté, meilleur de 2 essais avec 2 min de récupération. Évalue l’accélération.',calc:([s])=>({m:s,t:`Vitesse moyenne ${fr(10/s,2)} m/s (${fr(36/s)} km/h)`})},
+{id:'s20',nom:'Sprint 20 m',u:'s',hi:0,f:['Temps (s)'],proto:'Départ debout arrêté, meilleur de 2 essais.',calc:([s])=>({m:s,t:`Vitesse moyenne ${fr(20/s,2)} m/s (${fr(72/s)} km/h)`})},
+{id:'s30',nom:'Sprint 30 m',u:'s',hi:0,f:['Temps (s)'],proto:'Départ debout arrêté, meilleur de 2 essais.',calc:([s])=>({m:s,t:`Vitesse moyenne ${fr(30/s,2)} m/s (${fr(108/s)} km/h)`})},
+{id:'cmj',nom:'Détente verticale (CMJ)',u:'cm',hi:1,f:['Hauteur (cm)'],proto:'Saut avec contre-mouvement, mains sur les hanches, meilleur de 3. Avec une appli chronométrant le temps de vol t : h = 9,81 × t² ÷ 8.',calc:([h])=>({m:h,t:`Hauteur ${fr(h)} cm`})},
+{id:'sls',nom:'Saut en longueur sans élan',u:'cm',hi:1,f:['Distance (cm)'],proto:'Pieds parallèles derrière la ligne, mesure au talon le plus proche, meilleur de 3.',calc:([d])=>({m:d,t:`Distance ${fr(d)} cm`})},
+{id:'illi',nom:'Agilité Illinois',u:'s',hi:0,f:['Temps (s)'],proto:'Parcours 10 × 5 m avec slalom central, départ allongé. Meilleur de 2.',calc:([s])=>({m:s,t:`Temps ${fr(s,2)} s`})},
+{id:'slal',nom:'Conduite de balle en slalom',u:'s',hi:0,f:['Temps (s)'],proto:'Slalom aller-retour entre 6 plots espacés de 2 m. Une pénalité de 1 s par plot touché.',calc:([s])=>({m:s,t:`Temps ${fr(s,2)} s`})},
+{id:'jong',nom:'Jonglerie',u:'touches',hi:1,f:['Pied fort','Pied faible'],proto:'Nombre de touches consécutives sans que le ballon touche le sol, meilleur de 3 essais par pied.',calc:([a,b])=>({m:(a||0)+(b||0),t:`Total ${(a||0)+(b||0)} · pied faible ${b??'–'}`})},
+{id:'ruff',nom:'Ruffier-Dickson',u:'indice',hi:0,f:['P0 repos','P1 après 30 flexions','P2 après 1 min'],proto:'Pouls au repos (P0), juste après 30 flexions complètes en 45 s (P1), puis 1 minute après (P2). Indice de Ruffier = (P0 + P1 + P2 − 200) ÷ 10.',calc:([a,b,c])=>{const r=(a+b+c-200)/10,d=((b-70)+2*(c-a))/10;const cat=r<=0?'très bonne':r<=5?'bonne':r<=10?'moyenne':r<=15?'insuffisante':'faible';return{m:r,t:`Adaptation cardiaque ${cat} · Dickson ${fr(d)}`}}}
+];
+$('#tTest').innerHTML=opts(TESTS.map(t=>[t.id,t.nom]));$('#tDate').value=today();
+const curT=()=>TESTS.find(t=>t.id===$('#tTest').value);
+const ageOf=j=>j.annee?new Date().getFullYear()-j.annee:null;
+const tDocId=()=>$('#tTest').value+'_'+$('#tDate').value+'_'+$('#tGroupe').value.replace(/[^A-Za-z0-9]/g,'');
+let tDirty=false;
+function buildTestTable(){
+  const T=curT(),P=players($('#tGroupe').value),ex=S.tests.find(x=>x.id===tDocId());
+  $('#tProto').textContent=T.proto;
+  $('#tTable').innerHTML=P.length?`<div class="scroll"><table class="stack"><thead><tr><th>Joueur</th>${T.f.map(f=>`<th>${esc(f)}</th>`).join('')}</tr></thead><tbody>${P.map(j=>`<tr><td><b>${esc(j.nom)}</b></td>${T.f.map((f,k)=>`<td><input type="number" step="any" inputmode="decimal" aria-label="${esc(f)}" data-j="${esc(j.id)}" data-k="${k}" value="${esc(ex?.res?.[j.id]?.[k]??'')}" style="max-width:120px"></td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<div class="empty">Aucun joueur dans ce groupe. Ajoute-les dans l’onglet <a href="#effectif">Effectif</a>.</div>';
+  tDirty=false;
+}
+$('#tTable').addEventListener('input',()=>tDirty=true);
+['tTest','tGroupe','tDate'].forEach(id=>$('#'+id).addEventListener('change',()=>{buildTestTable();renderTests()}));
+$('#tSave').onclick=async()=>{
+  const res={};$$('#tTable input').forEach(i=>{if(i.value==='')return;(res[i.dataset.j]??=[])[+i.dataset.k]=+i.value});
+  if(!Object.keys(res).length){toast('Aucun résultat saisi');return}
+  if(await save('tests',tDocId(),{test:$('#tTest').value,date:$('#tDate').value,groupe:$('#tGroupe').value,res})){tDirty=false;toast('Résultats enregistrés')}
+};
+function renderTests(){
+  const T=curT(),g=$('#tGroupe').value,sess=S.tests.filter(x=>x.test===T.id&&x.groupe===g).sort((a,b)=>b.date.localeCompare(a.date));
+  $('#tResT').textContent='Résultats · '+T.nom;
+  const last=sess[0];
+  const calc=(s,id)=>{const v=s?.res?.[id];if(!v||(T.id!=='jong'&&T.f.some((_,k)=>v[k]==null||isNaN(v[k]))))return null;const j=S.joueurs.find(x=>x.id===id);return T.calc(v,j?ageOf(j):null)};
+  if(!last){$('#tRes').innerHTML='<div class="empty">Pas encore de résultats pour ce test et ce groupe.</div>';$('#tHist').innerHTML='';$('#tZones').innerHTML='';return}
+  const rows=Object.keys(last.res).map(id=>{const c=calc(last,id);if(!c)return null;const prev=sess.slice(1).find(s=>s.res?.[id]);const pc=prev?calc(prev,id):null;return{id,c,pc}}).filter(Boolean);
+  if(!rows.length){$('#tRes').innerHTML='<div class="empty">Résultats incomplets.</div>';$('#tZones').innerHTML='';}else{
+  const vals=rows.map(r=>r.c.m),mean=vals.reduce((a,b)=>a+b,0)/vals.length,mx=Math.max(...vals),mn=Math.min(...vals);
+  rows.sort((a,b)=>T.hi?b.c.m-a.c.m:a.c.m-b.c.m);
+  $('#tRes').innerHTML=`<p class="mut">${esc(fmtD(last.date))} · ${rows.length} joueur${rows.length>1?'s':''} · moyenne <b class="num" style="font-size:18px">${fr(mean,2)}</b> ${esc(T.u)}</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Joueur</th><th class="r">${esc(T.u)}</th><th>Niveau dans le groupe</th><th class="r">Évolution</th><th>Interprétation</th></tr></thead><tbody>${rows.map((r,i)=>{const w=mx===mn?100:T.hi?20+80*(r.c.m-mn)/(mx-mn):20+80*(mx-r.c.m)/(mx-mn);const dv=r.pc?r.c.m-r.pc.m:null;const good=dv!=null&&(T.hi?dv>0:dv<0);
+  return`<tr><td class="num">${i+1}</td><td><b>${esc(jName(r.id))}</b></td><td class="r num" style="font-size:18px">${fr(r.c.m,2)}</td><td style="min-width:90px"><span class="hbar" style="width:${w}%"></span><span class="mut">${mean?fr((r.c.m-mean)/mean*100,0)+' % / moy.':''}</span></td><td class="r">${dv==null||dv===0?'—':`<span class="${good?'up':'dn'}">${dv>0?'+':''}${fr(dv,2)}</span>`}</td><td style="font-size:14px">${esc(r.c.t)}</td></tr>`}).join('')}</tbody></table></div>`;
+  if(['vma','leger'].includes(T.id)){const pcts=[80,90,100,105,110,120],durs=[10,15,20,30];
+    $('#tZones').innerHTML=`<h3 style="margin:20px 0 6px">Distances d'intermittent par joueur (m)</h3><p class="mut">Pour un 15-15, chaque joueur court la distance de sa ligne pendant 15 s. Base : VMA du dernier test.</p><div class="row" style="margin-bottom:8px"><div><label for="zPct">Intensité</label><select id="zPct">${opts(pcts.map(p=>[String(p),p+' % VMA']),'100')}</select></div></div><div class="scroll"><table class="zt" id="zTab"></table></div>`;
+    const fill=()=>{const p=+$('#zPct').value;$('#zTab').innerHTML=`<thead><tr><th>Joueur</th><th>VMA</th>${durs.map(d=>`<th>${d} s</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(jName(r.id))}</td><td class="num">${fr(r.c.m)}</td>${durs.map(d=>`<td class="num">${d15(r.c.m,p,d)}</td>`).join('')}</tr>`).join('')}</tbody>`};
+    fill();$('#zPct').onchange=fill;
+  }else $('#tZones').innerHTML='';}
+  $('#tHist').innerHTML=sess.map(s=>{const vs=Object.keys(s.res).map(id=>calc(s,id)?.m).filter(v=>v!=null);return`<div class="ev"><div class="h">${esc(pd(s.date).toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'2-digit'}))}</div><div><b>Moyenne ${vs.length?fr(vs.reduce((a,b)=>a+b,0)/vs.length,2):'–'} ${esc(T.u)}</b><span class="mut">${vs.length} joueur${vs.length>1?'s':''}</span></div><div><button class="sm" data-topen="${esc(s.date)}">Ouvrir</button> <button class="sm danger ghost" data-del="tests|${esc(s.id)}">✕</button></div></div>`}).join('');
+}
+$('#tHist').addEventListener('click',e=>{const d=e.target.dataset.topen;if(!d)return;$('#tDate').value=d;buildTestTable();window.scrollTo({top:0,behavior:'smooth'})});
+
+/* ---------- EFFECTIF ---------- */
+let jEdit=null,jPhoto=null;
+const showJAv=()=>{const el=$('#jAv'),nm=$('#jNom').value;el.outerHTML=okPhoto(jPhoto)?`<img class="av" id="jAv" src="${jPhoto}" alt="" style="width:72px;height:72px">`:`<span class="av" id="jAv" style="width:72px;height:72px;font-size:26px">${esc(ini(nm))}</span>`;$('#jPhotoX').hidden=!jPhoto};
+$('#jNom').addEventListener('input',()=>{if(!jPhoto)showJAv()});
+function shrink(file){return new Promise((ok,ko)=>{const u=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{const s=Math.min(im.width,im.height),c=document.createElement('canvas');c.width=c.height=192;
+    c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,192,192);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.78))};
+  im.onerror=()=>{URL.revokeObjectURL(u);ko()};im.src=u})}
+$('#jPhoto').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{jPhoto=await shrink(f);showJAv()}catch(err){toast('Image illisible : essaie une photo JPEG ou PNG')}});
+$('#jPhotoX').onclick=()=>{jPhoto=null;showJAv()};
+const resetJ=()=>{jEdit=null;jPhoto=null;$('#jNom').value='';$('#jAnnee').value='';$('#jPoste').value='';$('#jFormT').textContent='Ajouter un joueur';$('#jSave').textContent='Enregistrer';showJAv()};
+$('#jCancel').onclick=resetJ;
+$('#jSave').onclick=async()=>{const nom=$('#jNom').value.trim();if(!nom){toast('Indique le prénom');return}
+  if(!$('#jGroupe').value){toast('Choisis d’abord tes catégories');return}
+  const o={nom,groupe:$('#jGroupe').value,poste:$('#jPoste').value,annee:+$('#jAnnee').value||null};
+  if(jPhoto)o.photo=jPhoto;
+  const prev=S.joueurs.find(j=>j.id===jEdit);if(prev?.ex)o.ex=true;
+  if(await save('joueurs',jEdit||uid(),o)){toast(jEdit?'Joueur modifié':'Joueur ajouté');resetJ();$('#jNom').focus()}};
+$('#bkSave').onclick=async()=>{const g=$('#bkG').value,L=$('#bkL').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  if(!g){toast('Choisis d’abord tes catégories');return}if(!L.length){toast('Écris au moins un prénom');return}
+  const b=$('#bkSave');b.disabled=true;let n=0;for(const nom of L)if(await save('joueurs',uid(),{nom:nom.slice(0,40),groupe:g,poste:'',annee:null}))n++;
+  b.disabled=false;$('#bkL').value='';toast(n+' joueur'+(n>1?'s':'')+' ajouté'+(n>1?'s':'')+' en '+g)};
+let catDraft=[];
+function renderCatEdit(){$('#catEdit').innerHTML=CATS.map(c=>`<button type="button" data-cat="${esc(c)}" aria-pressed="${catDraft.includes(c)}">${esc(c)}</button>`).join('')}
+$('#catEdit').addEventListener('click',e=>{const c=e.target.dataset.cat;if(!c)return;catDraft=catDraft.includes(c)?catDraft.filter(x=>x!==c):[...catDraft,c];renderCatEdit()});
+$('#catSave').onclick=async()=>{if(!catDraft.length){toast('Garde au moins une catégorie');return}await saveSession({cats:CATS.filter(c=>catDraft.includes(c))});toast('Catégories enregistrées')};
+function renderJ(){
+  const tot=GROUPES.reduce((a,g)=>a+players(g).length,0);$('#jCount').textContent=tot+' joueur'+(tot>1?'s':'');
+  $('#jList').innerHTML=GROUPES.length?GROUPES.map(g=>{const P=players(g);return`<h3 style="margin:4px 0 8px">${esc(g)} <span class="mut" style="font-family:Barlow;font-size:15px">${P.length} joueur${P.length>1?'s':''}</span></h3>${P.length?`<div class="pcs">${P.map(j=>`<div class="pc">${av(j)}<div><b style="font-size:17px">${esc(j.nom)}</b><div class="mut">${esc(j.poste||'Poste à définir')}${j.annee?' · '+esc(j.annee):''}</div></div><div class="acts"><button class="sm" data-jedit="${esc(j.id)}">Modifier</button><button class="sm danger ghost" data-del="joueurs|${esc(j.id)}">Retirer</button></div></div>`).join('')}</div>`:'<p class="mut">Aucun joueur.</p>'}`}).join('<div style="height:18px"></div>'):'<div class="empty">Choisis tes catégories pour commencer.</div>';
+  $('#exNote').style.display=COLS.some(c=>S[c].some(x=>x.ex))?'block':'none';
+}
+$('#jList').addEventListener('click',e=>{const id=e.target.dataset.jedit;if(!id)return;const j=S.joueurs.find(x=>x.id===id);if(!j)return;jEdit=id;jPhoto=okPhoto(j.photo)?j.photo:null;
+  $('#jNom').value=j.nom;$('#jGroupe').value=j.groupe;$('#jPoste').value=j.poste||'';$('#jAnnee').value=j.annee||'';$('#jFormT').textContent='Modifier '+j.nom;$('#jSave').textContent='Mettre à jour';showJAv();window.scrollTo({top:0,behavior:'smooth'})});
+$('#exClear').onclick=async e=>{const b=e.target;if(!b.dataset.armed){b.dataset.armed=1;b.textContent='Confirmer la suppression des exemples ?';return}
+  b.disabled=true;for(const c of COLS)for(const x of S[c].filter(y=>y.ex))await del(c,x.id);toast('Exemples effacés');b.disabled=false;delete b.dataset.armed;b.textContent='Effacer les exemples'};
+
+/* ---------- SESSION ET CODES D'INVITATION ---------- */
+const normCode=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const newCode=()=>{const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint8Array(6));return[...r].map(x=>A[x%A.length]).join('')};
+const metaRef=()=>db.collection('data/users/'+me).doc('meta');
+async function saveSession(patch){
+  SESS={...(SESS||{}),...patch};META={...META,sess:SESS};
+  if(!db){applySession();return true}
+  try{await metaRef().set(META)}catch(e){toast('Session non enregistrée ('+(e.code||'erreur')+')');return false}
+  // registre visible du propriétaire : refusé aux invités en lecture seule, sans conséquence pour eux
+  try{await db.collection('sessions').doc(me).set({nom:SESS.nom||'',cats:SESS.cats||[],code:SESS.code||'',at:SESS.at||Date.now(),maj:Date.now()})}catch(e){}
+  return true
+}
+function applySession(){$('#who').textContent=SESS?.user?'@'+SESS.user:'';GROUPES=SESS?.cats?.length?SESS.cats:[];catDraft=[...GROUPES];fillGroups();renderCatEdit();if(!draft.groupe||!GROUPES.includes(draft.groupe)){draft.groupe=GROUPES[0]||'';loadDraftForm()}rerender()}
+let obCats=[];
+function renderObCats(){$('#obCats').innerHTML=CATS.map(c=>`<button type="button" data-oc="${esc(c)}" aria-pressed="${obCats.includes(c)}">${esc(c)}</button>`).join('')}
+$('#obCats').addEventListener('click',e=>{const c=e.target.dataset.oc;if(!c)return;obCats=obCats.includes(c)?obCats.filter(x=>x!==c):[...obCats,c];renderObCats()});
+/* ---------- CONNEXION : nom d'utilisateur + code personnel ---------- */
+const normUser=s=>String(s||'').trim().toLowerCase();
+const okUser=s=>(EXT?/^[a-z0-9._-]{3,24}$/i:/^[\p{L}\p{N}._-]{3,24}$/u).test(String(s||'').trim());
+const okPin=s=>/^\d{4,8}$/.test(s);
+async function hashPin(pin,salt){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+'|'+pin));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const newSalt=()=>[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');
+const AUTHK='co-auth';
+const remembered=()=>{try{const a=JSON.parse(localStorage.getItem(AUTHK)||'null');return!!(a&&a.me===me&&SESS?.pin&&a.t===SESS.pin.slice(0,16))}catch(e){return false}};
+const remember=on=>{try{on?localStorage.setItem(AUTHK,JSON.stringify({me,t:SESS.pin.slice(0,16)})):localStorage.removeItem(AUTHK)}catch(e){}};
+let gateMode='login',obSecure=false,obCatsOnly=false;
+function obTab(t){const lg=t==='login';$('#tLog').setAttribute('aria-selected',lg);$('#tNew').setAttribute('aria-selected',!lg);$('#ob0').hidden=!lg;$('#ob1').hidden=lg;$('#ob2').hidden=true;$('#ob3').hidden=true;$('#obTabs').hidden=obSecure||obCatsOnly;
+  $('#obT').textContent=lg?'Connexion':obSecure?'Protéger ma session':obCatsOnly?'Mes catégories':'Nouvelle session';
+  const has=!EXT&&!!SESS?.pin;$('#obExists').hidden=!(has&&!lg&&!obSecure);$('#obForm').hidden=has&&!obSecure;$('#obExU').textContent=has?' (@'+SESS.user+')':'';
+  $('#lgIntro').textContent=EXT||SESS?.pin?'Entre le nom d’utilisateur et le code personnel choisis à la création de ta session.':'Aucune session n’existe encore sur ce compte claude.ai : crée la tienne dans l’onglet « Créer ma session ».';
+  setTimeout(()=>(lg?$('#lgUser'):obCatsOnly?null:$(OWN||obSecure?'#obNom':'#obCode'))?.focus(),50)}
+$('#tLog').onclick=()=>obTab('login');$('#tNew').onclick=()=>obTab('new');
+function openGate(mode){
+  gateMode=mode;obSecure=mode==='secure';obCatsOnly=mode==='cats';$('#ob').hidden=false;
+  $('#obCodeRow').hidden=OWN||obSecure||obCatsOnly;$('#obIdRow').hidden=obCatsOnly;
+  $('#lgKeep').closest('label').hidden=false;
+  $('#obH').textContent=obSecure?'Protège ta session':'Créer ma session';
+  $('#obIntro').textContent=obCatsOnly?'Ton compte est prêt. Choisis les catégories que tu entraînes (de U6 à Séniors).':obSecure?'Ta session existe déjà. Choisis un nom d’utilisateur et un code personnel : ils te serviront à te connecter.':OWN?'Choisis ton nom d’utilisateur, ton code personnel et les catégories que tu entraînes (de U6 à Séniors).':'Entre le code d’invitation que le coach t’a donné, puis choisis ton nom d’utilisateur, ton code personnel et tes catégories.';
+  $$('#ob1 .steps').forEach(s=>s.hidden=obSecure);$('#obH').textContent=obCatsOnly?'Mes catégories':$('#obH').textContent;
+  obCats=[...(SESS?.cats||[])];renderObCats();
+  ['lgPin','obPin','obPin2'].forEach(i=>$('#'+i).value='');$('#lgErr').textContent='';$('#obErr').textContent='';
+  obTab(mode==='login'?'login':'new');
+}
+const openOnboarding=()=>openGate('new');
+const unlock=()=>{$('#ob').hidden=true;$('#logout').hidden=false;rerender()};
+let fails=0,lockUntil=0;
+$('#lgGo').onclick=async()=>{const err=$('#lgErr');err.textContent='';
+  if(EXT){
+    if(Date.now()<lockUntil){err.textContent='Trop d’essais : patiente '+Math.ceil((lockUntil-Date.now())/1000)+' s.';return}
+    const b=$('#lgGo');b.disabled=true;const r=await EXT.login(normUser($('#lgUser').value),$('#lgPin').value.trim());b.disabled=false;
+    if(r.ok){fails=0;$('#lgPin').value='';keepFlag($('#lgKeep').checked);$('#ob').hidden=true;boot();return}
+    if(++fails>=5){lockUntil=Date.now()+30000;fails=0}
+    err.textContent=r.msg;return}
+  if(!db){err.textContent='Hors connexion : impossible de vérifier.';return}
+  if(!SESS?.pin){err.textContent='Aucune session sur ce compte claude.ai. Ta session est liée au compte claude.ai avec lequel tu l’as créée ; sinon, crée-la dans l’onglet « Créer ma session ».';return}
+  if(Date.now()<lockUntil){err.textContent='Trop d’essais : patiente '+Math.ceil((lockUntil-Date.now())/1000)+' s.';return}
+  const u=$('#lgUser').value,pin=$('#lgPin').value.trim();
+  if(normUser(u)===SESS.userN&&await hashPin(pin,SESS.salt)===SESS.pin){fails=0;remember($('#lgKeep').checked);$('#lgPin').value='';unlock();toast('Bienvenue, '+SESS.user);return}
+  if(++fails>=5){lockUntil=Date.now()+30000;fails=0}
+  err.textContent='Nom d’utilisateur ou code incorrect.';
+};
+$('#lgPin').addEventListener('keydown',e=>{if(e.key==='Enter')$('#lgGo').click()});
+$('#lgForgot').onclick=()=>{if(EXT){$('#lgErr').textContent='Code oublié : demande au responsable du club de te donner un nouveau code (il le fait dans Club → Partage & codes).';return}$('#lgReset').hidden=!$('#lgReset').hidden;if(!$('#lgReset').hidden)$('#lgNew').focus()};
+$('#lgSet').onclick=async()=>{const err=$('#lgErr');err.textContent='';
+  if(!SESS?.pin){err.textContent='Aucune session sur ce compte claude.ai.';return}
+  if(normUser($('#lgUser').value)!==SESS.userN){err.textContent='Indique d’abord ton nom d’utilisateur exact.';return}
+  const a=$('#lgNew').value.trim(),b=$('#lgNew2').value.trim();
+  if(!okPin(a)){err.textContent='Le code doit faire 4 à 8 chiffres.';return}
+  if(a!==b){err.textContent='Les deux codes ne sont pas identiques.';return}
+  const salt=newSalt();if(!await saveSession({salt,pin:await hashPin(a,salt)}))return;
+  $('#lgNew').value=$('#lgNew2').value='';$('#lgReset').hidden=true;remember($('#lgKeep').checked);unlock();toast('Nouveau code enregistré');
+};
+$('#logout').onclick=()=>{if(EXT){EXT.logout().finally(()=>location.reload());return}remember(false);openGate('login')};
+// « Rester connecté » décoché (version extérieure) : la connexion ne survit pas à la fermeture de l'onglet
+const keepFlag=on=>{try{on?localStorage.removeItem('co-nokeep'):localStorage.setItem('co-nokeep','1');sessionStorage.setItem('co-alive','1')}catch(e){}};
+async function checkCode(c){if(!c)return false;if(EXT)return EXT.codeExists(c);try{const s=await db.collection('codes').doc(c).get();return!!s.exists}catch(e){return false}}
+$('#obNext').onclick=async()=>{
+  const err=$('#obErr');err.textContent='';
+  const code=normCode($('#obCode').value),nom=$('#obNom').value.trim(),pin=$('#obPin').value.trim();
+  if(obCatsOnly){if(!obCats.length){err.textContent='Choisis au moins une catégorie.';return}
+    const un=EXT?.username()||SESS?.user||'';SESS={...(SESS||{}),nom:un,user:un,userN:normUser(un),cats:CATS.filter(c=>obCats.includes(c)),code:SESS?.code||EXT?.invite()||'',at:SESS?.at||Date.now()};
+    return showPlayersStep()}
+  if(!EXT&&SESS?.pin&&!obSecure){err.textContent='Une session existe déjà sur ce compte : connecte-toi.';return}
+  if(!OWN&&!obSecure&&!code){err.textContent='Entre ton code d’invitation.';return}
+  if(!okUser(nom)){err.textContent='Nom d’utilisateur : 3 à 24 caractères (lettres, chiffres, point, tiret), sans espace.';return}
+  if(!okPin(pin)){err.textContent='Le code personnel doit faire 4 à 8 chiffres.';return}
+  if(pin!==$('#obPin2').value.trim()){err.textContent='Les deux codes ne sont pas identiques.';return}
+  if(!obCats.length){err.textContent='Choisis au moins une catégorie.';return}
+  if(!OWN&&!obSecure){const b=$('#obNext');b.disabled=true;const ok=await checkCode(code);b.disabled=false;if(!ok){err.textContent='Ce code n’existe pas ou a été supprimé.';return}}
+  if(EXT){const b=$('#obNext');b.disabled=true;const r=await EXT.signup(normUser(nom),pin,OWN?'':code);
+    if(!r.ok){b.disabled=false;err.textContent=r.msg;return}
+    const ok=await initDb();b.disabled=false;if(!ok){err.textContent='Compte créé, mais la base ne répond pas : recharge la page puis connecte-toi.';return}
+    keepFlag(true);SESS={nom:normUser(nom),user:normUser(nom),userN:normUser(nom),cats:CATS.filter(c=>obCats.includes(c)),code:OWN?'':code,at:Date.now()};
+    return showPlayersStep()}
+  const salt=newSalt();
+  SESS={...(SESS||{}),nom,user:nom,userN:normUser(nom),salt,pin:await hashPin(pin,salt),cats:CATS.filter(c=>obCats.includes(c)),code:OWN?'':obSecure?(SESS?.code||''):code,at:SESS?.at||Date.now()};
+  if(obSecure){const b=$('#obNext');b.disabled=true;const ok=await saveSession(SESS);b.disabled=false;if(!ok)return;remember(true);applySession();unlock();toast('Session protégée');return}
+  showPlayersStep();
+};
+function showPlayersStep(){$('#obTabs').hidden=true;$('#ob1').hidden=true;$('#ob2').hidden=false;$('#obT').textContent='Ton effectif';
+  $('#obLists').innerHTML=SESS.cats.map((c,i)=>`<label for="obl${i}" style="margin-top:${i?10:0}px">${esc(c)}</label><textarea id="obl${i}" data-c="${esc(c)}" placeholder="Lucas M.&#10;Inès B."></textarea>`).join('');
+  if(!synced)startSync()}
+async function finishOb(withPlayers){
+  const b=$('#obDone');b.disabled=true;
+  if(!await saveSession(SESS)){b.disabled=false;return}
+  let n=0;if(withPlayers)for(const t of $$('#obLists textarea'))for(const nom of t.value.split('\n').map(s=>s.trim()).filter(Boolean))if(await save('joueurs',uid(),{nom:nom.slice(0,40),groupe:t.dataset.c,poste:'',annee:null}))n++;
+  b.disabled=false;if(!EXT)remember(true);applySession();unlock();toast(n?`Session créée avec ${n} joueur${n>1?'s':''}`:'Session créée');
+}
+$('#obDone').onclick=()=>finishOb(true);$('#obSkip').onclick=()=>finishOb(false);
+$('#obRe').onclick=async()=>{const c=normCode($('#obCode2').value);if(!await checkCode(c)){$('#obErr2').textContent='Ce code n’existe pas.';return}
+  await saveSession({code:c});toast('Session débloquée');if(EXT)unlock();else if(!SESS.pin)openGate('secure');else if(!remembered())openGate('login');else unlock()};
+function blockSession(){$('#ob').hidden=false;$('#obTabs').hidden=true;$('#ob0').hidden=true;$('#ob1').hidden=true;$('#ob2').hidden=true;$('#ob3').hidden=false;$('#obT').textContent='Session bloquée'}
+function renderCodes(){
+  $('#codesBox').hidden=!(OWN&&db);if(!OWN)return;$('#rsBox').hidden=!EXT;
+  $('#cdHelp').textContent=EXT?'Un éducateur a besoin d’un code pour créer sa session. Envoie-lui l’adresse du site et un code (un par personne) ; supprimer le code bloque sa session.':'Un éducateur a besoin d’un code pour créer sa session. Donne un code par personne ; le supprimer bloque sa session. Pour voir qui a utilisé un code, invite la personne comme contributeur dans le partage claude.ai.';
+  const L=CODES.slice().sort((a,b)=>(b.at||0)-(a.at||0));
+  $('#cdList').innerHTML=L.length?L.map(c=>{const us=SESSIONS.filter(s=>s.code===c.id);return`<div class="ev" style="grid-template-columns:auto minmax(0,1fr) auto"><span class="code">${esc(c.id)}</span><div><b>${esc(c.lab||'Sans nom')}</b><span class="mut">${us.length?'Utilisé par '+us.map(s=>esc(s.nom||'un éducateur')+(s.cats?.length?' ('+esc(s.cats.join(', '))+')':'')).join(' ; '):'Pas encore utilisé'}</span></div><div class="acts"><button class="sm" data-cdcopy="${esc(c.id)}">Copier</button><button class="sm danger ghost" data-cddel="${esc(c.id)}">Supprimer</button></div></div>`}).join(''):'<div class="empty" style="margin:14px">Aucun code pour l’instant.</div>';
+}
+$('#cdNew').onclick=async()=>{const lab=$('#cdLab').value.trim();const c=newCode();
+  try{await db.collection('codes').doc(c).set({lab,at:Date.now()});$('#cdLab').value='';toast('Code '+c+' créé')}catch(e){toast('Code non créé ('+(e.code||'erreur')+')')}};
+$('#rsGo').onclick=async()=>{const u=normUser($('#rsUser').value),p=$('#rsPin').value.trim();
+  if(!okUser(u)){toast('Nom d’utilisateur invalide');return}if(!okPin(p)){toast('Le code doit faire 4 à 8 chiffres');return}
+  try{await EXT.adminSetPin(u,p);$('#rsPin').value='';toast('Code de '+u+' changé : transmets-le lui')}catch(e){toast('Changement impossible ('+(e.message||e.code||'erreur')+')')}};
+$('#cdList').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.cdcopy){try{await navigator.clipboard.writeText(b.dataset.cdcopy);toast('Code copié')}catch(err){toast('Copie refusée : recopie le code à la main')}return}
+  if(b.dataset.cddel){if(!b.dataset.armed){b.dataset.armed=1;b.textContent='Confirmer ?';b.classList.add('acc');setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='Supprimer';b.classList.remove('acc')}},3000);return}
+    try{await db.collection('codes').doc(b.dataset.cddel).delete();toast('Code supprimé : la session liée est bloquée')}catch(err){toast('Suppression impossible')}}});
+
+/* ---------- PARTAGE ---------- */
+function shBody(x){
+  const d=x.d||{};
+  if(x.kind==='seances')return`${d.obj?`<p style="margin:0 0 6px">${esc(d.obj)}</p>`:''}<ol style="margin:0;padding-left:20px">${(d.blocs||[]).map(b=>`<li>${esc(b.nom)} <span class="mut">${esc(b.duree)} min${b.notes?' · '+esc(b.notes):''}</span></li>`).join('')}</ol>`;
+  if(x.kind==='exos')return`<p style="margin:0 0 6px">${esc(d.cons)}</p><p class="mut" style="margin:0">${esc(d.cat)} · ${esc(d.eff)} · ${esc(d.esp)}${d.evo?' · Évolution : '+esc(d.evo):''}</p>`+(d.sch?miniBoard(d.sch):'');
+  if(x.kind==='tactiques')return miniBoard(d);
+  return`<p class="mut" style="margin:0">${esc(d.lieu||'')}</p>`;
+}
+async function importShared(id){
+  const x=SH.find(y=>y.id===id);if(!x)return;const d=JSON.parse(JSON.stringify(x.d||{}));
+  if(x.kind==='seances'){d.date=today();d.duree=(d.blocs||[]).reduce((a,b)=>a+(+b.duree||0),0)}
+  if(!SHAREABLE[x.kind])return;
+  if(await save(x.kind,uid(),d))toast('Copié dans ton carnet');
+}
+function renderPartage(){
+  const kinds=Object.keys(SHAREABLE);
+  const L=SH.slice().sort((a,b)=>kinds.indexOf(a.kind)-kinds.indexOf(b.kind)||(b.at||0)-(a.at||0));
+  $('#pT').textContent=OWN?'Ce que tu partages':'Partagé par le coach';
+  $('#pHelp').innerHTML=!db?'<p class="mut" style="margin:0">Le partage demande d’être connecté.</p>':OWN?
+    `<p style="margin:0">${L.length?`${L.length} élément${L.length>1?'s':''} visible${L.length>1?'s':''} par les éducateurs invités.`:'Rien n’est partagé pour l’instant. Utilise le bouton « Partager » sur une séance, un exercice de ta bibliothèque, un schéma ou un événement.'}</p>`:
+    `<p style="margin:0">${L.length?'Ouvre un élément pour le voir, puis copie-le dans ton carnet pour l’utiliser ou le modifier.':'Le coach n’a encore rien partagé.'}</p>`;
+  $('#pList').innerHTML=L.map(x=>`<details class="sh"><summary><span class="tag">${esc(SHAREABLE[x.kind]||x.kind)}</span><b>${esc(x.titre)}</b><span class="mut">${esc(x.sous||'')}</span></summary><div class="body">${shBody(x)}<div class="acts" style="margin-top:10px">${OWN?`<button class="sm danger" data-del="partage|${esc(x.kind)}~${esc(x.src)}">Ne plus partager</button>`:`<button class="sm pri" data-imp="${esc(x.id)}">Copier dans mon carnet</button>`}</div></div></details>`).join('');
+  $('#pHow').innerHTML=OWN?`<p class="note">Joueurs, RPE et tests ne sont jamais partagés : ce sont des données sur des mineurs.</p>
+  <ol style="margin:0;padding-left:20px"><li>Choisis ce que tu partages avec le bouton « Partager » dans Séances, Ma bibliothèque, Ardoise ou Calendrier.</li>${EXT?'<li>Envoie aux éducateurs l’adresse du site : chacun crée son compte avec un code d’invitation.</li>':'<li>Invite les éducateurs avec le bouton Partager de claude.ai, en haut de cette page : c’est là que tu décides <b>qui</b> peut ouvrir l’appli.</li>'}<li>Donne à chacun un code d’invitation (ci-contre) : sans code, impossible de créer sa session. Supprimer le code bloque sa session.</li><li>Chaque éducateur invité voit ce que tu as partagé, et a son propre carnet privé que personne d’autre ne voit, toi compris.</li><li>Une modification d’un élément partagé est envoyée automatiquement. « Ne plus partager » le retire tout de suite.</li></ol>`:
+  `<ol style="margin:0;padding-left:20px"><li>Ton carnet (séances, joueurs, RPE, tests…) est privé : personne d’autre ne le voit, le coach compris.</li><li>Les éléments ci-contre sont partagés par le coach. Tu peux les copier dans ton carnet.</li><li>Une copie t’appartient : les modifications du coach ne la changent pas.</li></ol>`;
+  renderHome();
+}
+$('#pList').addEventListener('click',e=>{const id=e.target.dataset.imp;if(id)importShared(id)});
+
+/* ---------- EXPORT / IMPORT ---------- */
+function exportData(){const lists={};COLS.forEach(c=>lists[c]=S[c]);
+  const s=SESS?{nom:SESS.nom||'',user:SESS.user||'',cats:SESS.cats||[]}:null;
+  return JSON.stringify({app:'controle-oriente',v:1,at:new Date().toISOString(),sess:s,lists})}
+$('#dxExp').onclick=async()=>{const name='controle-oriente-'+today()+'.json';
+  let dl=null;try{dl=!EXT&&window.claude?.use?await window.claude.use('downloads'):null}catch(e){}
+  if(dl){try{await dl.save({filename:name,data:exportData()});toast('Fichier exporté')}catch(e){toast(e?.code==='declined'?'Export annulé':'Téléchargement impossible ici : utilise « Copier le texte »')}return}
+  try{const b=new Blob([exportData()],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Fichier exporté')}catch(e){toast('Téléchargement refusé : utilise « Copier le texte »')}};
+$('#dxCopy').onclick=async()=>{const t=exportData();try{await navigator.clipboard.writeText(t);toast('Texte copié : colle-le dans l’autre version')}catch(e){$('#dxPaste').value=t;$('#dxPaste').select();toast('Copie refusée : le texte est dans la zone ci-dessous, copie-le à la main')}};
+$('#dxImp').onclick=async()=>{let t=$('#dxPaste').value.trim();const f=$('#dxFile').files[0];if(!t&&f)t=await f.text();
+  let o;try{o=JSON.parse(t)}catch(e){toast('Ce n’est pas un export valide');return}
+  if(o?.app!=='controle-oriente'||!o.lists){toast('Ce n’est pas un export de Contrôle orienté');return}
+  const b=$('#dxImp');if(!b.dataset.armed){b.dataset.armed=1;b.textContent='Confirmer l’import ?';b.classList.add('acc');setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='Importer';b.classList.remove('acc')}},4000);return}
+  delete b.dataset.armed;b.classList.remove('acc');b.disabled=true;let n=0;
+  if(o.sess?.cats?.length){const cats=CATS.filter(c=>(SESS?.cats||[]).includes(c)||o.sess.cats.includes(c));await saveSession({cats});applySession()}
+  for(const c of COLS)for(const x of (Array.isArray(o.lists[c])?o.lists[c]:[])){if(!x||typeof x!=='object')continue;const{id,...rest}=x;b.textContent='Import… '+(++n);await save(c,String(id||uid()),rest)}
+  b.disabled=false;b.textContent='Importer';$('#dxPaste').value='';$('#dxFile').value='';toast(n+' élément'+(n>1?'s':'')+' importé'+(n>1?'s':''))};
+
+/* ---------- BUREAU ---------- */
+let mFilt='all',uneI=0;
+const IC={al:'<path d="M12 3l10 18H2zM12 10v5M12 18h.01"/>',se:'<path d="M9 3h6v3H9zM15 5h3v16H6V5h3M9 11h6M9 15h4"/>',ev:'<path d="M4 6h16v15H4zM4 10h16M8 3v5M16 3v5"/>',sh:'<path d="M21 5a3 3 0 1 1-6 0a3 3 0 0 1 6 0M9 12a3 3 0 1 1-6 0a3 3 0 0 1 6 0M21 19a3 3 0 1 1-6 0a3 3 0 0 1 6 0M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>',rp:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',hi:'<path d="M12.5 7.5a3.5 3.5 0 1 1-7 0a3.5 3.5 0 0 1 7 0M2 20c0-4 3-6 7-6s7 2 7 6"/>'};
+const ico=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+const dShort=s=>pd(s).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'numeric'}).replace('.','');
+const rel=s=>{const n=di(s)-di(today());return n===0?'Aujourd’hui':n===1?'Demain':n===-1?'Hier':n>1&&n<7?'Dans '+n+' jours':pd(s).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})};
+const zOf=v=>v==null?'':v<.8?'z-lo':v<=1.3?'z-ok':v<=1.5?'z-w':'z-hi';
+const ZC={'z-lo':'var(--blue)','z-ok':'var(--ok)','z-w':'var(--warn)','z-hi':'var(--red)'};
+const weekStart=()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return d};
+function showUne(i){const S_=$$('#hUne .slide');if(!S_.length)return;uneI=(i+S_.length)%S_.length;
+  S_.forEach((s,k)=>{s.classList.toggle('on',k===uneI);s.toggleAttribute('aria-hidden',k!==uneI);s.tabIndex=k===uneI?0:-1});
+  $$('#hDots button').forEach((b,k)=>b.setAttribute('aria-current',k===uneI))}
+function renderHome(){
+  const td=di(today());
+  const I=evItems().filter(i=>di(i.date)>=td).sort((a,b)=>(a.date+(a.heure||'')).localeCompare(b.date+(b.heure||'')));
+  const rows=GROUPES.flatMap(g=>loadRows(g).map(r=>({...r,g})));
+  const al=[];rows.forEach(r=>{if(r.acwr!=null&&r.acwr>1.5)al.push([r,`ACWR ${fr(r.acwr,2)}`]);if(r.mono!=null&&r.mono>2)al.push([r,`monotonie ${fr(r.mono,2)}`])});
+  // messages
+  const M=[];
+  al.forEach(([r,t])=>M.push({k:'al',ic:'al',from:'Préparation physique · '+r.g,t:`${r.j.nom} : ${t}`,w:'Alerte',h:'#rpe',nw:1}));
+  if(!S.joueurs.length&&GROUPES.length)M.push({k:'al',ic:'hi',from:'Effectif',t:'Ajoute tes joueurs pour suivre leur charge',w:'',h:'#effectif',nw:1});
+  I.filter(i=>di(i.date)<td+7).forEach(i=>M.push({k:'ev',ic:i.k==='se'?'se':'ev',from:i.type+(i.groupe?' · '+i.groupe:''),t:i.titre,w:rel(i.date)+(i.heure?' · '+i.heure.replace(':','h'):''),h:i.k==='se'?'#seances':'#calendrier',nw:di(i.date)===td}));
+  S.rpe.filter(r=>di(r.date)<=td&&di(r.date)>td-10).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5).forEach(r=>{const es=Object.values(r.entries||{}),m=es.length?es.reduce((a,e)=>a+e.rpe,0)/es.length:0;M.push({k:'se',ic:'rp',from:'RPE · '+r.groupe,t:`${r.type||'Entraînement'} : ${es.length} réponse${es.length>1?'s':''}, RPE moyen ${fr(m)}`,w:rel(r.date),h:'#rpe'})});
+  S.seances.filter(s=>di(s.date)<td&&di(s.date)>td-14).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4).forEach(s=>M.push({k:'se',ic:'se',from:'Séance · '+s.groupe,t:s.titre,w:rel(s.date),h:'#seances'}));
+  SH.slice().sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,6).forEach(x=>M.push({k:'sh',ic:'sh',from:(OWN?'Tu partages · ':'Partagé par le coach · ')+(SHAREABLE[x.kind]||''),t:x.titre,w:'',h:'#partage',nw:!OWN}));
+  M.push({k:'hi',ic:'hi',from:'Contrôle orienté',t:`Bienvenue${SESS?.user?' @'+SESS.user:''} : ton bureau résume la semaine`,w:'',h:'#accueil'});
+  const cnt=k=>M.filter(m=>m.k===k).length;
+  $$('#mF button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.f===mFilt);const c=b.querySelector('.c');if(c)c.textContent=cnt(b.dataset.f)?'('+cnt(b.dataset.f)+')':''});
+  const F=M.filter(m=>mFilt==='all'||m.k===mFilt);
+  $('#hMsg').innerHTML=F.length?F.map(m=>`<a class="msg m-${m.k}" href="${m.h}"><span class="${m.nw?'nw':''}"></span><span class="ic">${ico(m.ic)}</span><span><small>${esc(m.from)}</small><b>${esc(m.t)}</b></span><time>${esc(m.w)}</time></a>`).join(''):'<div class="empty" style="margin:12px">Rien dans cette rubrique.</div>';
+  // à la une
+  const SL=[],n=I[0],ns=S.seances.filter(s=>di(s.date)>=td).sort((a,b)=>a.date.localeCompare(b.date))[0];
+  if(!S.joueurs.length&&GROUPES.length)SL.push({k:'Pour commencer',t:'Ajoute ton effectif',p:'Une ligne par joueur, avec une photo si tu veux. Le suivi de charge démarre dès la première saisie RPE.',b:0,s:'joueur',h:'#effectif'});
+  if(n)SL.push({k:'Prochain rendez-vous · '+n.type+(n.groupe?' · '+n.groupe:''),t:n.titre,p:pd(n.date).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+(n.heure?' à '+n.heure.replace(':','h'):'')+(n.lieu?' · '+n.lieu:''),b:pd(n.date).getDate(),s:pd(n.date).toLocaleDateString('fr-FR',{month:'long'}),h:n.k==='se'?'#seances':'#calendrier'});
+  if(ns&&ns.id!==n?.id)SL.push({k:'Prochaine séance · '+ns.groupe,t:ns.titre,p:(ns.obj?ns.obj+' · ':'')+(ns.blocs||[]).length+' exercice'+((ns.blocs||[]).length>1?'s':'')+' · '+rel(ns.date),b:(ns.duree||0)+'′',s:'minutes',h:'#seances'});
+  const wkL=S.rpe.filter(r=>di(r.date)>td-7&&di(r.date)<=td);
+  SL.push({k:'Charge de la semaine',t:al.length?`${al.length} alerte${al.length>1?'s':''} de charge à regarder`:'Aucune alerte de charge',p:`${wkL.length} saisie${wkL.length>1?'s':''} RPE ces 7 derniers jours. Repères : ACWR entre 0,8 et 1,3, monotonie sous 2.`,b:al.length,s:al.length>1?'alertes':'alerte',h:'#rpe'});
+  if(!n)SL.push({k:'Calendrier',t:'Rien de prévu pour l’instant',p:'Ajoute un match, un plateau ou un entraînement : il apparaîtra ici et dans le programme.',b:'+',s:'événement',h:'#calendrier'});
+  uneI%=SL.length;
+  $('#hUne').innerHTML=SL.map((s,i)=>`<a class="slide" href="${s.h}"><div><span class="k">${esc(s.k)}</span><h2>${esc(s.t)}</h2><p>${esc(s.p)}</p></div><div class="big"><b class="num">${esc(s.b)}</b><span>${esc(s.s)}</span></div></a>`).join('');
+  $('#hDots').innerHTML=SL.map((s,i)=>`<button type="button" data-i="${i}" aria-label="Info ${i+1} sur ${SL.length}"></button>`).join('');
+  showUne(uneI);
+  // prochain match
+  const nm=I.find(i=>['Match','Plateau','Tournoi'].includes(i.type));
+  if(nm){const R=S.rpe.filter(r=>(!nm.groupe||r.groupe===nm.groupe)&&di(r.date)<=td).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5).reverse();
+    const fm=R.map(r=>{const es=Object.values(r.entries||{}),m=es.length?es.reduce((a,e)=>a+e.rpe,0)/es.length:0;return`<i style="background:${RPEC[Math.round(m)]}" title="${esc(fmtD(r.date))} : RPE ${fr(m)}"></i>`}).join('');
+    $('#hMatch').innerHTML=`<div class="nm"><span class="crest">${esc(nm.groupe||'—')}</span><div><b>${esc(nm.titre)}</b><span class="mut">${esc(rel(nm.date))}${nm.heure?' · '+esc(nm.heure.replace(':','h')):''}</span></div></div><div class="nm2"><small>Type</small><small>Lieu</small><b>${esc(nm.type)}</b><span>${esc(nm.lieu||'—')}</span><small style="grid-column:1/-1;margin-top:6px">Forme du groupe (RPE moyen des dernières séances)</small><div class="form" style="grid-column:1/-1">${fm||'<span class="mut">Pas encore de RPE saisi.</span>'}</div></div>`}
+  else $('#hMatch').innerHTML='<p class="mut" style="margin:0">Aucun match, plateau ou tournoi à venir. <a href="#calendrier">En ajouter un</a></p>';
+  // catégories
+  const w0=di(ymd(weekStart()));
+  $('#hKpi').innerHTML=GROUPES.length?`<table class="mini-t"><thead><tr><th>Catégorie</th><th class="r">Joueurs</th><th class="r">Séances</th><th class="r">Charge 7 j</th></tr></thead><tbody>${GROUPES.map(g=>{const rs=rows.filter(r=>r.g===g),ch=rs.length?rs.reduce((a,r)=>a+r.acute,0)/rs.length:0,se=S.seances.filter(s=>s.groupe===g&&di(s.date)>=w0&&di(s.date)<w0+7).length;return`<tr><td><b>${esc(g)}</b></td><td class="r num">${players(g).length}</td><td class="r num">${se}</td><td class="r num">${ch?fr(ch,0)+' UA':'—'}</td></tr>`}).join('')}</tbody></table><p class="mut" style="margin:8px 0 0">Séances de cette semaine · charge moyenne par joueur.</p>`:'<p class="mut" style="margin:0">Aucune catégorie.</p>';
+  // calendrier sur deux semaines
+  const ws=weekStart(),allI=evItems(),tds=today();
+  let ch=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'].map(d=>`<span class="wd">${d}</span>`).join('');
+  for(let k=0;k<14;k++){const d=new Date(ws.getFullYear(),ws.getMonth(),ws.getDate()+k),s=ymd(d),its=allI.filter(i=>i.date===s).sort((a,b)=>String(a.heure).localeCompare(String(b.heure)));
+    ch+=`<a href="#calendrier" data-day="${s}" class="${s===tds?'td':di(s)<td?'past':''}" aria-label="${esc(pd(s).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}))}${its.length?', '+its.length+' élément'+(its.length>1?'s':''):''}"><span class="d">${d.getDate()}${k===0||d.getDate()===1?' '+esc(d.toLocaleDateString('fr-FR',{month:'short'})):''}</span>${its.slice(0,2).map(i=>`<span class="chip t-${esc(i.type)}">${esc(i.heure?i.heure.replace(':','h')+' ':'')}${esc(i.titre)}</span>`).join('')}${its.length>2?`<span class="mut">+${its.length-2}</span>`:''}</a>`}
+  $('#hCal').innerHTML=ch;
+  // programme
+  $('#hProg').innerHTML=I.length?I.slice(0,8).map(i=>`<a class="prg" href="${i.k==='se'?'#seances':'#calendrier'}"><span class="dte">${esc(dShort(i.date))}</span><span class="tag"><span class="dot t-${esc(i.type)}"></span>${esc(i.type)}</span><span class="tt">${esc(i.titre)}${i.groupe?` <span class="mut">· ${esc(i.groupe)}</span>`:''}</span><span class="num">${esc(i.heure?i.heure.replace(':','h'):'—')}</span></a>`).join(''):'<div class="empty" style="margin:0 14px 14px">Aucun rendez-vous à venir.</div>';
+  // classement de charge
+  const g=$('#hG').value,T=(g?rows.filter(r=>r.g===g):rows).slice().sort((a,b)=>b.acute-a.acute||a.j.nom.localeCompare(b.j.nom,'fr'));
+  $('#hTab').innerHTML=T.length?`<div class="lgt"><table><thead><tr><th></th><th>#</th><th>Joueur</th><th>Cat.</th><th class="r">7 j (UA)</th><th class="r">ACWR</th><th class="r">Mono.</th></tr></thead><tbody>${T.map((r,i)=>`<tr><td class="zb" style="--zc:${ZC[zOf(r.acwr)]||'transparent'}"></td><td class="num">${i+1}</td><td>${av(r.j,'s')}${esc(r.j.nom)}</td><td>${esc(r.g)}</td><td class="r num">${fr(r.acute,0)}</td><td class="r">${r.acwr==null?'—':`<span class="pill ${zOf(r.acwr)}">${fr(r.acwr,2)}</span>`}</td><td class="r">${r.mono==null?'—':fr(r.mono,1)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty" style="margin:0 14px 6px">Ajoute des joueurs et saisis le RPE pour voir le classement.</div>';
+}
+$('#mF').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mFilt=b.dataset.f;renderHome()});
+$('#hDots').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showUne(+b.dataset.i)});
+$('#hG').addEventListener('change',renderHome);
+$('#hCal').addEventListener('click',e=>{const a=e.target.closest('[data-day]');if(!a)return;calSel=a.dataset.day;const d=pd(calSel);calM=new Date(d.getFullYear(),d.getMonth(),1);if(!eEdit)$('#eDate').value=calSel;renderCal()});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if($('#v-accueil.on')&&!document.hidden&&!$('#hUne:hover')&&!$('#hUne').contains(document.activeElement))showUne(uneI+1)},8000);
+
+/* ---------- RENDU + NAVIGATION ---------- */
+function rerender(c){
+  if(!c||c==='seances'){renderSeances();renderCal()}
+  if(!c||c==='exos'){renderLib();renderPerso()}
+  if(!c||c==='tactiques')fillSch();
+  if(!c||c==='events')renderCal();
+  if(!c||c==='tactiques')renderTac();
+  if(!c||c==='joueurs'){renderJ();if(!rDirty)buildRpeTable();if(!tDirty)buildTestTable();renderRpe();renderTests()}
+  if(c==='rpe'){if(!rDirty)buildRpeTable();renderRpe()}
+  if(c==='tests'){if(!tDirty)buildTestTable();renderTests()}
+  if(!c||c==='partage'){renderSeances();renderPerso();renderTac();renderCal();renderPartage()}
+  if(!c||c==='codes')renderCodes();
+  renderHome();
+}
+const TITLES={accueil:'Vue d’ensemble',calendrier:'Calendrier',effectif:'Joueurs',rpe:'RPE & charge',tests:'Tests',seances:'Séances',bibliotheque:'Bibliothèque',mabiblio:'Ma bibliothèque',ardoise:'Ardoise tactique',partage:'Partage & codes'};
+const GRPS=[['Portail',['accueil','calendrier']],['Effectif',['effectif','rpe','tests']],['Entraînement',['seances','bibliotheque','mabiblio']],['Tactique',['ardoise']],['Club',['partage']]];
+const VIEWS=Object.keys(TITLES);
+const CAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+$('#groups').innerHTML=GRPS.map(([n,vs])=>`<div class="grp" data-v="${vs.join(' ')}"><a class="gl" href="#${vs[0]}">${n}${vs.length>1?CAR:''}</a>${vs.length>1?`<div class="dd">${vs.map(v=>`<a href="#${v}">${TITLES[v]}</a>`).join('')}</div>`:''}</div>`).join('');
+function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='accueil';
+  const G=GRPS.find(g=>g[1].includes(v));
+  $$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  $$('.grp').forEach(e=>e.classList.toggle('on',e.dataset.v.split(' ').includes(v)));
+  $$('.gl').forEach(a=>a.toggleAttribute('aria-current',a.closest('.grp').classList.contains('on')));
+  $('#nav').innerHTML=G[1].map(x=>`<a href="#${x}"${x===v?' class="on" aria-current="page"':''}>${TITLES[x]}</a>`).join('');
+  $$('.dd a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
+  if(document.activeElement?.closest?.('.dd'))document.activeElement.blur();
+  $('#vt').textContent=TITLES[v];$('#quick').style.display=v==='seances'?'none':'';
+  try{localStorage.setItem('carnet-tab',v)}catch(e){}
+  $('.grp.on')?.scrollIntoView({block:'nearest',inline:'nearest'});
+  if(v==='ardoise')drawBoard();}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+if(!location.hash){try{const t=localStorage.getItem('carnet-tab');if(t&&VIEWS.includes(t))history.replaceState(null,'','#'+t)}catch(e){}}
+loadDraftForm();rerender();route();drawBoard();
+
+/* ---------- APPLI DE BUREAU ---------- */
+function drawIcon(){return new Promise((ok,ko)=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.drawImage(im,8,8,240,240);ok(c.toDataURL('image/png'))};im.onerror=ko;im.src='logo.webp'})}
+(async()=>{
+  let d=null;try{d=window.claude?.use?await window.claude.use('desktop'):null}catch(e){}
+  if(!d)return;
+  if(d.app?.dock){drawIcon().then(i=>d.app.dock.setIcon(i)).catch(()=>{});return}   // déjà dans l'appli installée
+  const b=$('#inst');
+  const offer=st=>{
+    if(st==='opened'||st==='cancelled')return;
+    const open=st==='installed'&&d.install.open;
+    if(open||st==='available'){b.hidden=false;b.textContent=open?'Ouvrir l’appli de bureau':'Installer sur l’ordinateur';
+      b.onclick=()=>d.install[open?'open':'request']().then(offer,()=>toast('Installation impossible'))}
+    else b.hidden=true;
+  };
+  try{offer(await d.install.state())}catch(e){}
+})();
+
+/* ---------- SYNCHRONISATION ---------- */
+const setSync=(cls,t)=>{const s=$('#sync');s.className=cls;s.textContent=t;$('#syncM').textContent=cls==='ok'?'':t};
+const offline=()=>setSync('off','Hors connexion : rien n’est sauvegardé');
+const timer=setTimeout(()=>{if($('#sync').className!=='ok')setSync('','Connexion lente… données peut-être pas à jour')},10000);
+let synced=false;
+async function initDb(){
+  let d=null,u=null;
+  try{[d,u]=await Promise.all([window.claude?.use?window.claude.use('db'):null,window.claude?.use?window.claude.use('user'):null])}catch(e){}
+  if(!d||!u)return false;
+  try{me=await u.id();OWN=(await u.isOwner())??false}catch(e){}
+  if(!me)return false;
+  db=d;$('#role').textContent=OWN?(EXT?'Responsable':'Propriétaire'):(EXT?'Éducateur':'Éducateur invité');return true;
+}
+async function boot(){
+  if(EXT){
+    if(!EXT.configured){clearTimeout(timer);setSync('off','Base non configurée');openGate('login');$('#lgErr').textContent='Le fichier config.js n’est pas encore rempli : suis le guide LISEZMOI.';return}
+    try{if(localStorage.getItem('co-nokeep')&&!sessionStorage.getItem('co-alive'))await EXT.logout()}catch(e){}
+  }
+  if(!await initDb()){clearTimeout(timer);
+    if(EXT){setSync('','Non connecté');OWN=!(await EXT.adminExists());openGate(OWN?'new':'login');if(OWN)$('#obIntro').textContent='Premier compte du site : tu en seras le responsable. Choisis ton nom d’utilisateur, ton code personnel et tes catégories.'}
+    else offline();
+    return}
+  // Session (catégories, code d'invitation) : document privé meta
+  try{const m=await metaRef().get();META=m.data?.()||{};SESS=META.sess||null}catch(e){}
+  applySession();
+  if(!SESS?.cats?.length)openGate(EXT?'cats':'new');
+  else if(!OWN&&!(await checkCode(SESS.code)))blockSession();
+  else if(!EXT&&!SESS.pin)openGate('secure');
+  else if(!EXT&&!remembered())openGate('login');
+  else $('#logout').hidden=false;
+  startSync();
+}
+function startSync(){if(synced)return;synced=true;
+  if(OWN){
+    db.collection('codes').onSnapshot(s=>{CODES=s.docs.map(x=>({id:x.id,...x.data()}));renderCodes()},()=>{});
+    db.collection('sessions').onSnapshot(s=>{SESSIONS=s.docs.map(x=>({id:x.id,...x.data()}));renderCodes()},()=>{});
+  }
+  let got=0;const need=COLS.length+1;
+  const done=snap=>{if(!snap.metadata?.fromCache&&$('#sync').className!=='ok'&&++got>=need){clearTimeout(timer);setSync('ok','Synchronisé')}};
+  const fail=err=>{clearTimeout(timer);setSync('off','Synchronisation interrompue ('+(err?.code||'erreur')+')')};
+  COLS.forEach(c=>col(c).onSnapshot(snap=>{S[c]=snap.docs.map(x=>({id:x.id,...x.data()}));rerender(c);done(snap)},fail));
+  db.collection('partage').onSnapshot(snap=>{SH=snap.docs.map(x=>({id:x.id,...x.data()}));rerender('partage');done(snap)},fail);
+}
+boot();
+}
+</script>
+</body>
+</html>
