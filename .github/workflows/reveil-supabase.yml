@@ -1,0 +1,21 @@
+# Réveil de la base Supabase (offre gratuite) : une petite requête deux fois par semaine
+# pour éviter la mise en pause après 7 jours sans connexion (vacances scolaires).
+# Utilise seulement la clé publique déjà présente dans config.js : aucun secret.
+name: Réveil de la base Supabase
+on:
+  schedule:
+    - cron: '23 5 * * 1,4'   # lundi et jeudi, 5h23 UTC
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  reveil:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Interroger la base
+        run: |
+          URL=$(grep -o 'url: *"[^"]*"' config.js | sed 's/.*"\(.*\)"/\1/')
+          KEY=$(grep -o 'anonKey: *"[^"]*"' config.js | sed 's/.*"\(.*\)"/\1/')
+          curl -fsS --retry 3 -X POST "$URL/rest/v1/rpc/admin_exists" -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}'
+          echo " → base réveillée"
