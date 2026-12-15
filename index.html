@@ -585,6 +585,9 @@ body.kiosk-on{overflow:hidden}
 .bl-evd i.e{background:#eef1f5;color:#9aa4b4}
 @media screen and (max-width:900px){.ev-grid{grid-template-columns:1fr}.bl-ev{grid-template-columns:1fr}.bl-evd{column-count:1}}
 @page{size:A4;margin:10mm}
+.jpan{display:flex;flex-direction:column;height:calc(100dvh - var(--hdr,110px) - 24px);min-height:420px}
+.jpan .ph{flex-wrap:wrap;gap:6px 12px}.jpan #jList{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+@media(min-width:900px){.jpan{position:sticky;top:calc(var(--hdr,110px) + 12px)}}
 #print{display:none}
 @media print{
   body>*:not(#print){display:none!important}
@@ -930,7 +933,7 @@ body.kiosk-on{overflow:hidden}
 <div class="panel"><div class="ph"><h3 aria-level="2">Mes catégories</h3></div><div class="pb"><div class="chips" id="catEdit"></div><div class="row" style="margin-top:12px"><button id="catSave" style="flex:0 1 auto">Enregistrer les catégories</button></div>
 <p class="mut" id="exNote" style="margin:14px 0 0;display:none">Des données d'exemple sont présentes. <button class="sm danger" id="exClear">Effacer les exemples</button></p></div></div>
 </div>
-<div class="panel"><div class="ph"><h3 aria-level="2">Joueurs</h3><span class="mut" id="jCount"></span></div><div class="pb plg" id="jLeg" style="padding-bottom:0"></div><div id="jList" class="pb"></div></div>
+<div class="panel jpan"><div class="ph"><h3 aria-level="2">Joueurs</h3><span class="mut" id="jCount"></span><select id="jCat" aria-label="Catégorie affichée" style="width:auto;margin-left:auto"></select></div><div class="pb plg" id="jLeg" style="padding-bottom:0"></div><div id="jList" class="pb" tabindex="0" role="region" aria-label="Liste des joueurs"></div></div>
 </div>
 </section>
 
@@ -1949,10 +1952,14 @@ let catDraft=[];
 function renderCatEdit(){$('#catEdit').innerHTML=CATS.map(c=>`<button type="button" data-cat="${esc(c)}" aria-pressed="${catDraft.includes(c)}">${esc(c)}</button>`).join('')}
 $('#catEdit').addEventListener('click',e=>{const c=e.target.dataset.cat;if(!c)return;catDraft=catDraft.includes(c)?catDraft.filter(x=>x!==c):[...catDraft,c];renderCatEdit()});
 $('#catSave').onclick=async()=>{if(!catDraft.length){toast('Garde au moins une catégorie');return}await saveSession({cats:CATS.filter(c=>catDraft.includes(c))});toast('Catégories enregistrées')};
-function renderJ(){
+$('#jCat').addEventListener('change',e=>{try{localStorage.setItem('co-jcat',e.target.value)}catch(x){}renderJ();$('#jList').scrollTop=0});
+const setHdr=()=>{const t=$('.top');if(t)document.documentElement.style.setProperty('--hdr',t.offsetHeight+'px')};addEventListener('resize',setHdr);setTimeout(setHdr,0);
+function renderJ(){setHdr();
   $('#jLeg').innerHTML=POSO.map(p=>`<span>${ptag({poste:p})}${p}</span>`).join('')+`<span>${ptag({})}À définir</span>`;
-  const tot=GROUPES.reduce((a,g)=>a+players(g).length,0);$('#jCount').textContent=tot+' joueur'+(tot>1?'s':'');
-  $('#jList').innerHTML=GROUPES.length?GROUPES.map(g=>{const P=players(g);return`<h3 aria-level="2" style="margin:4px 0 8px">${esc(g)} <span class="mut" style="font-family:Rubik;font-size:15px">${P.length} joueur${P.length>1?'s':''}</span></h3>${P.length?`<div class="pcs">${P.slice().sort(byPos).map(j=>`<div class="pc"${pSt(j)}>${av(j)}<div><b style="font-size:17px">${esc(j.nom)}</b>${mutStar(j)}<div class="mut">${ptag(j)}${esc(j.poste||'Poste à définir')}${j.annee?' · '+esc(j.annee):''}</div>${(()=>{const x=prStatus(today(),j.groupe,j.id);return x?.s==='blesse'&&x.until&&x.until>=today()?`<div class="pr-inj">🤕 Indisponible jusqu’au ${esc(fmtShort(x.until))}</div>`:''})()}</div><div class="acts"><button class="sm" data-jedit="${esc(j.id)}">Modifier</button><button class="sm danger ghost" data-del="joueurs|${esc(j.id)}">Retirer</button></div></div>`).join('')}</div>`:'<p class="mut">Aucun joueur.</p>'}`}).join('<div style="height:18px"></div>'):'<div class="empty">Choisis tes catégories pour commencer.</div>';
+  const jc=$('#jCat'),cur=jc.value||localStorage.getItem('co-jcat')||'';jc.innerHTML=`<option value="">Toutes les catégories</option>`+GROUPES.map(g=>`<option value="${esc(g)}">${esc(g)}</option>`).join('');jc.value=GROUPES.includes(cur)?cur:'';jc.hidden=GROUPES.length<2;
+  const GV=jc.value?[jc.value]:GROUPES;
+  const tot=GV.reduce((a,g)=>a+players(g).length,0);$('#jCount').textContent=tot+' joueur'+(tot>1?'s':'');
+  $('#jList').innerHTML=GROUPES.length?GV.map(g=>{const P=players(g);return`<h3 aria-level="2" style="margin:4px 0 8px">${esc(g)} <span class="mut" style="font-family:Rubik;font-size:15px">${P.length} joueur${P.length>1?'s':''}</span></h3>${P.length?`<div class="pcs">${P.slice().sort(byPos).map(j=>`<div class="pc"${pSt(j)}>${av(j)}<div><b style="font-size:17px">${esc(j.nom)}</b>${mutStar(j)}<div class="mut">${ptag(j)}${esc(j.poste||'Poste à définir')}${j.annee?' · '+esc(j.annee):''}</div>${(()=>{const x=prStatus(today(),j.groupe,j.id);return x?.s==='blesse'&&x.until&&x.until>=today()?`<div class="pr-inj">🤕 Indisponible jusqu’au ${esc(fmtShort(x.until))}</div>`:''})()}</div><div class="acts"><button class="sm" data-jedit="${esc(j.id)}">Modifier</button><button class="sm danger ghost" data-del="joueurs|${esc(j.id)}">Retirer</button></div></div>`).join('')}</div>`:'<p class="mut">Aucun joueur.</p>'}`}).join('<div style="height:18px"></div>'):'<div class="empty">Choisis tes catégories pour commencer.</div>';
   $('#exNote').style.display=COLS.some(c=>S[c].some(x=>x.ex))?'block':'none';
 }
 $('#jList').addEventListener('click',e=>{const id=e.target.dataset.jedit;if(!id)return;const j=S.joueurs.find(x=>x.id===id);if(!j)return;jEdit=id;jPhoto=okPhoto(j.photo)?j.photo:null;
