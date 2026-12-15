@@ -460,6 +460,15 @@ body.kiosk-on{overflow:hidden}
 .k-names button:disabled{opacity:.55;cursor:default}.k-names button small{font:600 0.875rem Rubik,sans-serif;color:#7ee2a8}
 .k-note{max-width:900px;margin:0 auto;text-align:center;padding:30px;border:1px dashed #3a5a86;border-radius:12px;color:#c9d3e3}
 .k-foot{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px auto 0;max-width:900px}
+.k-x{position:fixed;top:10px;right:10px;z-index:5;width:46px;height:46px;min-height:46px;padding:0;border-radius:50%;background:#12305a;border:1px solid #3a5a86;color:#fff;font-size:1.375rem;line-height:1;justify-content:center}
+.k-x:hover{background:#b8202a;border-color:#b8202a}
+.kiosk .k-bar,.kiosk .k-atop,.kiosk .k-tabs,.kiosk .k-head{padding-right:56px}
+.k-bar-fix{border-bottom:3px solid #f2b705}.k-bar-fix .k-bar-t b{color:#ffd54a}
+.k-names button.fx{opacity:1;cursor:pointer;border-left:6px solid var(--mc,#264670)}
+.k-names button.fx.done{border-left-color:var(--mc,#1f9d55)}.k-names button.fx small{color:#c9d3e3}.k-names button.fx.done small{color:#fff}
+.k-names button.fx:not(.done){background:#0c2442;border-style:dashed}
+.k-play{font-size:1.25rem;padding:12px 26px}
+.k-del{margin-left:8px;border-color:#7a2a2a!important;color:#ffb3b6!important}
 .k-admin{background:none;border:1px solid #3a5a86;color:#c9d3e3;border-radius:999px;padding:8px 20px}
 .k-adm{display:grid;gap:14px;max-width:900px;margin:0 auto}.k-adm section{background:#0f2442;border:1px solid #264670;border-radius:12px;padding:14px 16px}.k-adm h3{color:#fff;margin:0 0 10px;font-size:1.375rem}.k-adm label{color:#9aa4b4}.k-adm p{margin:4px 0}
 .k-row{display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,2fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #1b3558}.k-row span{color:#c9d3e3;font-size:1rem}
@@ -1576,10 +1585,11 @@ function kOpen(){
 $('#moKiosk').onclick=kOpen;
 function kClose(){KS=null;$('#kiosk').hidden=true;document.body.classList.remove('kiosk-on');try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}moRender(true);renderHome()}
 const kW=q=>moWork(q,moId(KS.d,KS.g),moDef(q));
-function kRender(){
+function kRender(){kRender0();if(KS)$('#kiosk').insertAdjacentHTML('afterbegin','<button class="k-x" data-k="quit" aria-label="Quitter le mode joueur et revenir au site" title="Revenir au site">✕</button>')}
+function kRender0(){
   const k=$('#kiosk'),q=KS.q,w=kW(q),P=players(KS.g).sort((a,b)=>kFirst(a,players(KS.g)).localeCompare(kFirst(b,players(KS.g)),'fr')),j=S.joueurs.find(x=>x.id===KS.jid);
   const nm=j?kFirst(j,P):'';
-  const sk=KS.step+KS.q+(KS.admin?1:0);if(KS.sk!==sk){KS.sk=sk;k.scrollTop=0}
+  const sk=KS.step+KS.q+(KS.admin?1:0)+(KS.fix?1:0);if(KS.sk!==sk){KS.sk=sk;k.scrollTop=0}
   const tabs=`<div class="k-tabs" role="tablist">${KQ.map(([key,ic,l])=>`<button role="tab" data-k="tab:${key}" aria-selected="${key===q}">${ic} ${l}</button>`).join('')}</div>`;
   const chip=q==='meteo'?'Avant séance':q==='rpe'?'Après séance':(w.ctx==='Entraînement'?'Avant l’entraînement':'Avant match');
   const head=`${tabs}<div class="k-head"><span class="k-chip">${esc(chip)} · ${esc(KS.g)}</span><h2>${esc(KQ.find(x=>x[0]===q)[2])}</h2><p>${esc(pd(KS.d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}))}</p></div>`;
@@ -1587,13 +1597,17 @@ function kRender(){
   const back=`<button class="k-back" data-k="back">← Ce n’est pas moi</button>`;
   k.classList.toggle('k-fit',['meteo','why','hq','rpe'].includes(KS.step));
   const qi=KQ.find(x=>x[0]===q);
-  if(KS.step==='grid'){
-    k.innerHTML=`<div class="k-bar"><div class="k-bar-t"><b>${qi[1]} ${esc(qi[2])}</b><span>${esc(chip)} · ${esc(KS.g)} · ${esc(pd(KS.d).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'}))}</span></div><strong aria-label="${n} joueurs sur ${P.length} ont répondu">${n}/${P.length}</strong><i><b style="width:${P.length?n/P.length*100:0}%"></b></i></div>
-      <p class="k-tip">Touche ton prénom</p>
-      <div class="k-names">${P.map(p=>{const dn=kDone(q,w.entries[p.id]);return`<button data-k="who:${esc(p.id)}" class="${dn?'done':''}"${dn?' disabled aria-disabled="true"':''}>${esc(kFirst(p,P))}${dn?'<small>✓ Répondu</small>':''}</button>`}).join('')}</div>
-      <div class="k-foot"><button class="k-admin" data-k="admin">🔒 Mode admin</button></div>`;return}
+  if(KS.step==='grid'){const fx=KS.fix;
+    const sum=e=>{if(!kDone(q,e))return'';if(q==='meteo'){const m=METc(e.c);return m?m[2]+' '+m[1]:''}if(q==='rpe')return'RPE '+e.rpe;return'Indice '+hoIdx(e)+'/20'};
+    const col=e=>q==='meteo'&&kDone(q,e)?METc(e.c)?.[3]:'';
+    k.innerHTML=(fx?tabs:'')+`<div class="k-bar${fx?' k-bar-fix':''}"><div class="k-bar-t"><b>${fx?'✏️ Mode correction · ':''}${qi[1]} ${esc(qi[2])}</b><span>${esc(chip)} · ${esc(KS.g)} · ${esc(pd(KS.d).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'}))}</span></div><strong aria-label="${n} joueurs sur ${P.length} ont répondu">${n}/${P.length}</strong><i><b style="width:${P.length?n/P.length*100:0}%"></b></i></div>
+      <p class="k-tip">${fx?'Touche un prénom pour corriger ou ajouter sa réponse':'Touche ton prénom'}</p>
+      <div class="k-names">${P.map(p=>{const e=w.entries[p.id],dn=kDone(q,e);
+        if(fx)return`<button data-k="fix:${esc(p.id)}" class="${dn?'done fx':'fx'}" style="${col(e)?'--mc:'+col(e):''}">${esc(kFirst(p,P))}<small>${dn?esc(sum(e)):'Pas répondu'}</small></button>`;
+        return`<button data-k="who:${esc(p.id)}" class="${dn?'done':''}"${dn?' disabled aria-disabled="true"':''}>${esc(kFirst(p,P))}${dn?'<small>✓ Répondu</small>':''}</button>`}).join('')}</div>
+      <div class="k-foot">${fx?`<button class="pri k-play" data-k="play">↩ Revenir au mode joueur</button><button class="ghost" data-k="set">⚙️ Réglages et alertes</button>`:`<button class="k-admin" data-k="admin">✏️ Corriger une réponse</button>`}</div>`;return}
   const prevQ=KS.step==='hq'&&KS.i>0;
-  const atop=`<div class="k-atop"><button class="k-back2" data-k="${prevQ?'prev':'back'}">← ${prevQ?'Question précédente':'Ce n’est pas moi'}</button><span>${esc(nm)}</span></div>`;
+  const atop=`<div class="k-atop"><button class="k-back2" data-k="${prevQ?'prev':'back'}">← ${prevQ?'Question précédente':KS.admin?'Retour':'Ce n’est pas moi'}</button>${KS.admin&&w.entries[KS.jid]&&!prevQ?`<button class="k-back2 k-del" data-k="del:${esc(KS.jid)}">🗑 Effacer sa réponse</button>`:''}<span>${esc(nm)}</span></div>`;
   if(KS.step==='meteo')k.innerHTML=atop+`<h2 class="k-q">Comment te sens-tu aujourd’hui ?</h2><div class="k-met k-opts">${MET.map(m=>`<button data-k="mc:${m[0]}" style="--c:${m[3]}"><b>${m[2]} ${m[1]}</b><span>${m[4]}</span></button>`).join('')}</div>`;
   if(KS.step==='why')k.innerHTML=atop+`<h2 class="k-q">Pourquoi ? <span class="k-sub">(facultatif)</span></h2><div class="k-why k-opts">${METR.map(r=>`<button data-k="why:${r[0]}" aria-pressed="${(KS.ans.why||[]).includes(r[0])}"><span>${r[1]}</span>${r[2]}</button>`).join('')}</div><div class="k-act"><button class="pri" data-k="ok">Valider</button></div>`;
   if(KS.step==='hq'){const[key,ic,qq,L]=HOQ[KS.i];k.innerHTML=atop+`<div class="k-dots" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="${KS.i+1}" aria-label="Question ${KS.i+1} sur 5">${HOQ.map((_,x)=>`<i class="${x<KS.i?'ok':x===KS.i?'on':''}"></i>`).join('')}</div><p class="k-sub k-hint">Question ${KS.i+1} sur 5 · il n’y a pas de bonne ou de mauvaise réponse</p><h2 class="k-q">${ic} ${esc(qq)}</h2><div class="k-ho k-opts">${L.map((l,x)=>`<button data-k="ho:${x+1}" style="--c:${HOC[x]}" aria-pressed="${KS.ans[key]===x+1}"><span>${HOE[x]}</span><b>${l}</b></button>`).join('')}</div>`}
@@ -1616,22 +1630,24 @@ function kRender(){
       `<div class="k-adm"><section><h3 aria-level="2">Réglages</h3><div class="row"><div><label for="kaDate">Date</label><input id="kaDate" type="date" value="${esc(KS.d)}"></div></div>${set}</section>
       <section><h3 aria-level="2">Alertes ${AL.length?`(${AL.length})`:''}</h3>${AL.length?AL.map(([p,t])=>`<p><b>${esc(p.nom)}</b> · ${esc(t)}</p>`).join(''):'<p class="mut">Aucune alerte pour ce questionnaire.</p>'}</section>
       <section><h3 aria-level="2">Réponses</h3>${P.map(p=>{const e=w.entries[p.id];return`<div class="k-row"><b>${esc(p.nom)}</b><span>${ans(e)}</span><div class="acts"><button class="sm" data-k="fix:${esc(p.id)}">${kDone(q,e)?'Modifier':'Répondre'}</button>${e?`<button class="sm danger ghost" data-k="del:${esc(p.id)}">Effacer</button>`:''}</div></div>`}).join('')}</section></div>
-      <div class="k-foot"><button class="pri" data-k="play">↩ Revenir au mode joueur</button><button class="ghost" data-k="quit">Quitter le mode joueur</button></div>`;
+      <div class="k-foot"><button class="pri" data-k="fixg">← Retour à la correction</button><button class="ghost" data-k="play">↩ Revenir au mode joueur</button></div>`;
   }
 }
-async function kAnswer(entry){const w=kW(KS.q);w.entries[KS.jid]={...(KS.q==='rpe'?w.entries[KS.jid]:{}),...entry};await moSave(KS.q,moId(KS.d,KS.g),true);KS.step='merci';kRender();clearTimeout(KS.t);KS.t=setTimeout(()=>{if(KS&&KS.step==='merci'){KS.step=KS.admin?'adm':'grid';KS.jid=null;kRender()}},KS.admin?900:1600)}
+async function kAnswer(entry){const w=kW(KS.q);w.entries[KS.jid]={...(KS.q==='rpe'?w.entries[KS.jid]:{}),...entry};await moSave(KS.q,moId(KS.d,KS.g),true);KS.step='merci';kRender();clearTimeout(KS.t);KS.t=setTimeout(()=>{if(KS&&KS.step==='merci'){KS.step=KS.from||'grid';KS.jid=null;kRender()}},KS.admin?900:1600)}
 $('#kiosk').addEventListener('click',async e=>{const b=e.target.closest('[data-k]');if(!b||!KS||b.disabled)return;const[a,v]=b.dataset.k.split(':');
-  if(a==='tab'){KS.q=v;KS.step=KS.admin?'adm':'grid';kRender();return}
-  if(a==='admin'){KS.step='pin';kRender();return}
+  if(a==='tab'){KS.q=v;KS.step=KS.step==='adm'?'adm':'grid';kRender();return}
+  if(a==='admin'){if(KS.admin){KS.fix=true;KS.step='grid'}else KS.step='pin';kRender();return}
+  if(a==='set'){KS.step='adm';kRender();return}
+  if(a==='fixg'){KS.fix=true;KS.step='grid';kRender();return}
   if(a==='pinno'){KS.step='grid';kRender();return}
   if(a==='pinok'){if(Date.now()<kLockUntil)return;const pin=$('#kExit').value.trim();b.disabled=true;const ok=await verifySessCode(pin);
-    if(ok){kFails=0;KS.admin=true;KS.step='adm';kRender()}else{kFails++;if(kFails>=5){kFails=0;kLockUntil=Date.now()+30000;setTimeout(()=>{if(KS?.step==='pin')kRender()},30100)}kRender();const m=$('#kExitE');if(m&&!m.textContent)m.textContent='Code incorrect'}return}
-  if(a==='play'){KS.admin=false;KS.step='grid';kRender();return}
+    if(ok){kFails=0;KS.admin=true;KS.fix=true;KS.step='grid';kRender()}else{kFails++;if(kFails>=5){kFails=0;kLockUntil=Date.now()+30000;setTimeout(()=>{if(KS?.step==='pin')kRender()},30100)}kRender();const m=$('#kExitE');if(m&&!m.textContent)m.textContent='Code incorrect'}return}
+  if(a==='play'){KS.admin=false;KS.fix=false;KS.step='grid';kRender();return}
   if(a==='quit'){kClose();return}
-  if(a==='back'){KS.step=KS.admin?'adm':'grid';KS.jid=null;kRender();return}
-  if(a==='who'||a==='fix'){KS.jid=v;KS.ans=a==='fix'&&KS.q==='hooper'?{...(kW('hooper').entries[v]||{})}:{};KS.i=0;KS.step=KS.q==='meteo'?'meteo':KS.q==='hooper'?'hq':'rpe';kRender();return}
+  if(a==='back'){KS.step=KS.from||'grid';KS.jid=null;kRender();return}
+  if(a==='who'||a==='fix'){if(a==='fix'&&!KS.admin)return;KS.from=KS.step==='adm'?'adm':'grid';KS.jid=v;KS.ans=a==='fix'&&KS.q==='hooper'?{...(kW('hooper').entries[v]||{})}:{};KS.i=0;KS.step=KS.q==='meteo'?'meteo':KS.q==='hooper'?'hq':'rpe';kRender();return}
   if(a==='del'){if(!b.dataset.armed){b.dataset.armed=1;b.textContent='Confirmer ?';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='Effacer'}},3000);return}
-    const w=kW(KS.q);if(KS.q==='rpe'){const x=w.entries[v];if(x){delete x.rpe;if(!Object.keys(x).length)delete w.entries[v]}}else delete w.entries[v];await moSave(KS.q,moId(KS.d,KS.g),true);kRender();return}
+    const w=kW(KS.q);if(KS.q==='rpe'){const x=w.entries[v];if(x){delete x.rpe;if(!Object.keys(x).length)delete w.entries[v]}}else delete w.entries[v];await moSave(KS.q,moId(KS.d,KS.g),true);if(KS.step!=='adm'){KS.step=KS.from||'grid';KS.jid=null}kRender();return}
   if(a==='mc'){if(['orange','rouge','noir'].includes(v)){KS.ans={c:v,why:[]};KS.step='why';kRender()}else kAnswer({c:v});return}
   if(a==='why'){const W=KS.ans.why;W.includes(v)?W.splice(W.indexOf(v),1):W.push(v);kRender();return}
   if(a==='ok'){kAnswer(KS.ans.why.length?KS.ans:{c:KS.ans.c});return}
