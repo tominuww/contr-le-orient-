@@ -487,6 +487,11 @@ body.kiosk-on{overflow:hidden}
 .vac-leg{display:inline-block;padding:1px 8px;border-radius:3px;background:color-mix(in srgb,#f2b705 20%,transparent);border:1px solid color-mix(in srgb,#f2b705 45%,transparent)}
 .mo-warn{margin:10px 14px 0;padding:10px 12px;border:1px solid var(--warn);border-radius:6px;background:color-mix(in srgb,var(--warn) 12%,transparent);display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
 @media(max-width:600px){.vacl{display:none}}
+.pr-seg{display:flex;flex-wrap:wrap;gap:4px}
+.pr-seg button{min-height:36px;padding:4px 9px;font-size:13px;border-left:4px solid var(--c)}
+.pr-seg button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.chip.cx,.ev.cx b{text-decoration:line-through;opacity:.55}
+@media(max-width:600px){.pr-seg button{flex:1 1 30%;padding:4px 4px;font-size:12px}#prTab .stack td::before{display:none}#prTab .stack td{display:block;padding:3px 0}#prTab .stack tr{padding-block:8px}}
 #print{display:none}
 @media print{
   body>*:not(#print){display:none!important}
@@ -717,6 +722,28 @@ body.kiosk-on{overflow:hidden}
 </section>
 
 <!-- ============ TESTS ============ -->
+<section class="view" id="v-presences">
+<div class="panel"><div class="pb row">
+<div><label for="prG">Catégorie</label><select id="prG" class="gsel"></select></div>
+<div><label for="prD">Date de l'appel</label><input type="date" id="prD"></div>
+</div>
+<div class="pb" style="padding-top:0"><div class="seg mo-tabs" role="tablist" aria-label="Présences"><button role="tab" data-prt="appel">Appel</button><button role="tab" data-prt="stats">Statistiques</button></div></div></div>
+<div data-prp="appel">
+<div class="panel"><div class="ph"><h3 id="prT">Appel</h3><span class="save-st" id="prSt"></span></div>
+<div class="pb" style="padding-bottom:0"><p class="mut" id="prInfo" style="margin:0 0 10px"></p><div class="acts"><button class="sm" id="prAll">Tous les « sans statut » présents</button><button class="sm danger ghost" id="prCx">Séance annulée</button></div></div>
+<div id="prTab"></div>
+<p class="mut" style="padding:0 14px 12px;margin:8px 0 0">Un joueur qui a répondu à un questionnaire ce jour-là (Météo, RPE ou Avant-séance) est noté présent automatiquement. Ton choix passe toujours avant.</p></div>
+</div>
+<div data-prp="stats" hidden>
+<div class="panel"><div class="ph"><h3>Statistiques de présence</h3></div><div class="pb row">
+<div><label for="prA">Du</label><input type="date" id="prA"></div>
+<div><label for="prB">Au</label><input type="date" id="prB"></div>
+</div><div class="pb" style="padding-top:0"><div class="kpis" id="prK"></div></div>
+<div id="prSTab"></div>
+<p class="mut" style="padding:0 14px 12px;margin:8px 0 0">Séances faites = entraînements où l'appel a été fait (séances annulées et matchs exclus). Un retard compte comme une présence. Pour un joueur arrivé en cours de saison, le calcul part de sa première séance notée. « Hors justifiés » retire les absences excusées et les blessures.</p></div>
+<div class="panel"><div class="ph"><h3>Séances de la période</h3></div><div id="prDays"></div></div>
+</div>
+</section>
 <section class="view" id="v-tests">
 <div class="grid2">
 <div class="panel"><div class="ph"><h3>Saisir un test</h3></div><div class="pb">
@@ -999,7 +1026,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const CATS=['U6','U7','U8','U9','U10','U11','U12','U13','U14','U15','U16','U17','U18','Séniors'];
 let GROUPES=[...CATS];   // remplacé par les catégories de la session
 let META={},SESS=null,CODES=[],SESSIONS=[];
-const COLS=['joueurs','seances','exos','rpe','meteo','hooper','events','tactiques','tests','matchs','identite','plans'];
+const COLS=['joueurs','seances','exos','rpe','meteo','hooper','presences','events','tactiques','tests','matchs','identite','plans'];
 const SHAREABLE={identite:'Identité de jeu',seances:'Séance',exos:'Exercice',tactiques:'Schéma tactique',events:'Événement'};
 const S={};COLS.forEach(c=>S[c]=[]);
 let SH=[];               // documents de la collection « partage »
@@ -1226,7 +1253,7 @@ const moDef=c=>()=>({date:$('#moD').value,groupe:$('#moG').value,entries:{},...(
 /* copies de travail (on n'écrase pas ce qui est en cours de saisie) */
 const MOW={},MOT={};let moEditAt=0;
 function moWork(c,id,def){const src=S[c].find(x=>x.id===id),busy=MOT[c+id]||Date.now()-moEditAt<3000;if(!MOW[c+id]||(!busy&&src))MOW[c+id]=src?JSON.parse(JSON.stringify(src)):def();MOW[c+id].entries=MOW[c+id].entries||{};return MOW[c+id]}
-const MOST={meteo:'#moMSt',hooper:'#moHSt',rpe:'#moRSt'};
+const MOST={meteo:'#moMSt',hooper:'#moHSt',rpe:'#moRSt',presences:'#prSt'};
 function moSave(c,id,now){
   moEditAt=Date.now();$(MOST[c]).textContent='Modifications…';clearTimeout(MOT[c+id]);
   const go=async()=>{MOT[c+id]=null;const{id:_,maj,...o}=MOW[c+id];const ok=await save(c,id,o);$(MOST[c]).textContent=ok?'Enregistré':'Non enregistré';return ok};
@@ -1342,8 +1369,8 @@ function moFiche(jid,d){
   const mean=H.length?H.reduce((a,h)=>a+h.i,0)/H.length:null;
   const R=moAll('rpe').filter(r=>r.groupe===j.groupe),load=days.map(x=>R.filter(r=>di(r.date)===x).reduce((a,r)=>a+rpeLoad(r,r.entries?.[jid]),0)),lm=Math.max(1,...load);
   const old=S.rpe.filter(r=>['fat','som','cou','str'].every(k=>r.entries?.[jid]?.[k])).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
-  const st=moPlayerState(j,d);
-  $('#moFiche').innerHTML=`<div class="mo-fh">${av(j)}<div><b style="font-size:19px">${esc(j.nom)}</b><div class="mut">${ptag(j)}${esc(j.poste||'Poste à définir')} · ${esc(j.groupe)}</div><div style="margin-top:4px">${st.lvl==='g'?'🟢 RAS':(st.lvl==='r'?'🔴 ':'🟠 ')+esc(st.why.join(', '))}</div></div></div>
+  const st=moPlayerState(j,d),prs=prSeason(j);
+  $('#moFiche').innerHTML=`<div class="mo-fh">${av(j)}<div><b style="font-size:19px">${esc(j.nom)}</b><div class="mut">${ptag(j)}${esc(j.poste||'Poste à définir')} · ${esc(j.groupe)}</div><div style="margin-top:4px">${st.lvl==='g'?'🟢 RAS':(st.lvl==='r'?'🔴 ':'🟠 ')+esc(st.why.join(', '))}</div>${prs?`<div class="mut" style="margin-top:2px">Présence (saison) : ${esc(prs)}</div>`:''}</div></div>
   <h4 class="ak-h" style="margin-top:14px">Météo · 28 jours</h4><div class="mo-strip">${strip}</div><div class="bax"><span>${esc(lab(days[0]))}</span><span>${esc(lab(t))}</span></div>
   <h4 class="ak-h" style="margin-top:14px">Hooper · derniers questionnaires ${mean!=null?`<span class="mut" style="font:400 14px Rubik">moyenne ${fr(mean,1)}/20 (plus c'est bas, mieux c'est)</span>`:''}</h4>${H.length?`<div class="mo-hb">${hb}</div>`:'<p class="mut" style="margin:0">Aucun questionnaire.</p>'}
   <h4 class="ak-h" style="margin-top:14px">Charge RPE · 28 jours <span class="mut" style="font:400 14px Rubik">7 j : ${fr(st.lr.acute||0,0)} UA${st.lr.acwr!=null?' · ACWR '+fr(st.lr.acwr,2):''}</span></h4><div class="bars mo-lb">${load.map((v,k)=>`<div style="height:${v?Math.max(2,v/lm*100):0}%" title="${esc(lab(days[k]))} · ${fr(v,0)} UA"></div>`).join('')}</div>
@@ -1459,6 +1486,88 @@ $('#kiosk').addEventListener('change',e=>{if(!KS?.admin)return;const t=e.target;
 });
 $('#kiosk').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='kExit')$('#kiosk [data-k="pinok"]').click()});
 
+/* ---------- PRÉSENCES (Effectif → Présences) ---------- */
+const PRS={present:['Présent','#1f9d55'],retard:['En retard','#d9a400'],absent:['Absent','#d7322e'],excuse:['Excusé','#2f7bea'],blesse:['Blessé ou malade','#9b6cf0']};
+const PRK=Object.keys(PRS);
+let prTab=localStorage.getItem('co-pr-tab')||'appel';
+const prDef=()=>({date:$('#prD').value,groupe:$('#prG').value,entries:{}});
+const seasonStart=d=>{const x=pd(d||today());return(x.getMonth()>=7?x.getFullYear():x.getFullYear()-1)+'-09-01'};
+/* source de la présence automatique : une réponse à un questionnaire d'entraînement ce jour-là */
+function prAuto(d,g,jid){const id=moId(d,g);
+  if(moAll('meteo').find(x=>x.id===id)?.entries?.[jid]?.c)return'Météo';
+  const h=moAll('hooper').find(x=>x.id===id);if(h&&h.ctx==='Entraînement'&&h.entries?.[jid]&&Object.keys(h.entries[jid]).length)return'Avant-séance';
+  const r=moAll('rpe').find(x=>x.id===id);if(r&&r.type!=='Match'&&r.entries?.[jid]?.rpe!=null)return'RPE';
+  return null}
+const prDoc=(d,g)=>moAll('presences').find(x=>x.id===moId(d,g));
+const prCancelled=(d,g)=>!!prDoc(d,g)?.annule;
+function prStatus(d,g,jid){const e=prDoc(d,g)?.entries?.[jid];if(e?.s)return{s:e.s,note:e.note||'',src:''};const a=prAuto(d,g,jid);return a?{s:'present',note:'',src:a}:null}
+/* entraînements « faits » : au moins un joueur a un statut ce jour-là, séance non annulée */
+function prHeld(g,a,b){
+  const D=new Set();
+  moAll('presences').forEach(x=>{if(x.groupe===g)D.add(x.date)});moAll('meteo').forEach(x=>{if(x.groupe===g)D.add(x.date)});
+  moAll('hooper').forEach(x=>{if(x.groupe===g&&x.ctx==='Entraînement')D.add(x.date)});moAll('rpe').forEach(x=>{if(x.groupe===g&&x.type!=='Match')D.add(x.date)});
+  const P=players(g);return[...D].filter(d=>(!a||d>=a)&&(!b||d<=b)&&!prCancelled(d,g)&&P.some(j=>prStatus(d,g,j.id))).sort();
+}
+function prStats(g,a,b){
+  const held=prHeld(g,a,b),all=prHeld(g,null,b);
+  return players(g).map(j=>{
+    const first=all.find(d=>prStatus(d,g,j.id));const ds=first?held.filter(d=>d>=first):[];
+    const c={present:0,retard:0,absent:0,excuse:0,blesse:0,nr:0};ds.forEach(d=>{const st=prStatus(d,g,j.id);st?c[st.s]++:c.nr++});
+    const pres=c.present+c.retard,den=ds.length-c.nr,denJ=den-c.excuse-c.blesse;
+    return{j,first,n:ds.length,pres,den,brut:den?pres/den:null,just:denJ>0?pres/denJ:null,...c};
+  });
+}
+function prRender(){
+  $$('[data-prt]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.prt===prTab)));$$('[data-prp]').forEach(x=>x.hidden=x.dataset.prp!==prTab);
+  const g=$('#prG').value,d=$('#prD').value||today(),P=players(g).sort(byPos);
+  if(prTab==='appel'){
+    const doc=prDoc(d,g),cx=!!doc?.annule,ev=S.events.find(e=>e.date===d&&e.groupe===g&&e.type==='Entraînement');
+    $('#prT').textContent='Appel · '+g+' · '+fmtD(d);
+    const st=P.map(j=>prStatus(d,g,j.id)),cnt=k=>st.filter(x=>x?.s===k).length,nr=st.filter(x=>!x).length;
+    $('#prInfo').innerHTML=cx?'<b class="dn">Séance annulée</b> : elle ne compte pas dans les statistiques.':`${ev?`Entraînement prévu${ev.heure?' à '+esc(ev.heure.replace(':','h')):''}${ev.duree?' · '+esc(durTxt(ev.duree)):''}. `:''}${PRK.map(k=>cnt(k)?`${cnt(k)} ${cnt(k)>1?{present:'présents',retard:'en retard',absent:'absents',excuse:'excusés',blesse:'blessés ou malades'}[k]:PRS[k][0].toLowerCase()}`:'').filter(Boolean).join(' · ')||'Aucun statut pour l’instant.'}${nr?` · <b>${nr} sans statut</b>`:''}`;
+    $('#prCx').textContent=cx?'Rétablir la séance':'Séance annulée';$('#prAll').hidden=cx||!nr;
+    if(moBusy2())return;
+    $('#prTab').innerHTML=cx?'':P.length?`<div class="scroll"><table class="stack"><thead><tr><th>Joueur</th><th>Statut</th><th>Motif / note</th></tr></thead><tbody>${P.map((j,i)=>{const x=st[i];
+      return`<tr><td style="white-space:nowrap">${ptag(j)}<b>${esc(j.nom)}</b>${x?.src?`<br><span class="mut">auto · ${esc(x.src)}</span>`:''}</td><td><div class="pr-seg" role="group" aria-label="Statut de ${esc(j.nom)}">${PRK.map(k=>`<button data-prs="${esc(j.id)}|${k}" aria-pressed="${x?.s===k}" style="--c:${PRS[k][1]}">${PRS[k][0]}</button>`).join('')}</div></td><td><input data-prn="${esc(j.id)}" value="${esc(x?.note||'')}" placeholder="Motif (facultatif)" maxlength="120"></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty" style="margin:14px">Aucun joueur dans cette catégorie.</div>';
+  }
+  if(prTab==='stats'){
+    if(!$('#prA').value)$('#prA').value=seasonStart();if(!$('#prB').value)$('#prB').value=today();
+    const a=$('#prA').value,b=$('#prB').value,R=prStats(g,a,b),held=prHeld(g,a,b);
+    const pct=v=>v==null?'—':Math.round(v*100)+' %';const cl=v=>v==null?'':v>=.85?'z-ok':v>=.7?'z-w':'z-hi';
+    const B=R.filter(r=>r.brut!=null),avg=B.length?B.reduce((x,r)=>x+r.brut,0)/B.length:null;
+    const cxN=moAll('presences').filter(x=>x.groupe===g&&x.annule&&x.date>=a&&x.date<=b).length;
+    $('#prK').innerHTML=[['Séances faites',held.length],['Taux moyen',pct(avg)],['Séances annulées',cxN],['Retards',R.reduce((x,r)=>x+r.retard,0)]].map(([l,v])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
+    $('#prSTab').innerHTML=R.length?`<div class="scroll"><table class="stack"><thead><tr><th>Joueur</th><th class="r">Réalisées / faites</th><th class="r">Taux</th><th class="r">Hors justifiés</th><th class="r">Retards</th><th class="r">Absences</th><th class="r">Excusé</th><th class="r">Blessé</th><th class="r">Non renseigné</th></tr></thead><tbody>${R.sort((x,y)=>(x.brut??2)-(y.brut??2)||x.j.nom.localeCompare(y.j.nom,'fr')).map(r=>`<tr><td style="white-space:nowrap">${ptag(r.j)}<b>${esc(r.j.nom)}</b></td><td class="r num">${r.den?r.pres+' / '+r.den:'—'}</td><td class="r"><span class="pill ${cl(r.brut)}">${pct(r.brut)}</span></td><td class="r"><span class="pill ${cl(r.just)}">${pct(r.just)}</span></td><td class="r">${r.retard||''}</td><td class="r">${r.absent||''}</td><td class="r">${r.excuse||''}</td><td class="r">${r.blesse||''}</td><td class="r">${r.nr?`<span class="dn">${r.nr}</span>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty" style="margin:14px">Aucun joueur dans cette catégorie.</div>';
+    const P2=players(g);
+    $('#prDays').innerHTML=held.length?held.slice().reverse().map(d=>{const S2=P2.map(j=>prStatus(d,g,j.id)),p=S2.filter(x=>x&&(x.s==='present'||x.s==='retard')).length,nr=S2.filter(x=>!x).length;return`<div class="ev"><div class="h">${esc(pd(d).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}))}</div><div><b>${p} présent${p>1?'s':''} sur ${P2.length}</b><span class="mut">${nr?nr+' sans statut':'appel complet'}</span></div><div><button class="sm" data-prgo="${esc(d)}">Ouvrir</button></div></div>`}).join(''):'<div class="empty" style="margin:14px">Aucune séance avec appel sur cette période.</div>';
+  }
+}
+const moBusy2=()=>{const a=document.activeElement;return a&&a.closest&&a.closest('#prTab')&&a.matches('input')};
+$('#prD').value=today();
+$('#v-presences .mo-tabs').addEventListener('click',e=>{const t=e.target.closest('[data-prt]')?.dataset.prt;if(!t)return;prTab=t;localStorage.setItem('co-pr-tab',t);prRender()});
+['prG','prD','prA','prB'].forEach(id=>$('#'+id).addEventListener('change',prRender));
+$('#v-presences').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=$('#prG').value,d=$('#prD').value,id=moId(d,g);
+  if(b.dataset.prs){const[jid,k]=b.dataset.prs.split('|'),w=moWork('presences',id,prDef),cur=w.entries[jid];
+    if(cur?.s===k)delete w.entries[jid];else w.entries[jid]={...(cur||{}),s:k};moSave('presences',id);prRender();return}
+  if(b.id==='prAll'){const w=moWork('presences',id,prDef);players(g).forEach(j=>{if(!prStatus(d,g,j.id))w.entries[j.id]={s:'present'}});moSave('presences',id);prRender();return}
+  if(b.id==='prCx'){const w=moWork('presences',id,prDef);if(w.annule)delete w.annule;else w.annule=true;moSave('presences',id);prRender();renderCal();return}
+  if(b.dataset.prgo){$('#prD').value=b.dataset.prgo;prTab='appel';prRender();window.scrollTo({top:0,behavior:'smooth'})}});
+$('#v-presences').addEventListener('input',e=>{const t=e.target;if(!t.dataset.prn)return;const g=$('#prG').value,d=$('#prD').value,id=moId(d,g),w=moWork('presences',id,prDef),jid=t.dataset.prn;
+  const cur=w.entries[jid]||(prStatus(d,g,jid)?{s:'present'}:null);if(!cur){if(t.value)toast('Choisis d’abord le statut du joueur');return}
+  w.entries[jid]={...cur,note:t.value.slice(0,120)};if(!w.entries[jid].note)delete w.entries[jid].note;moSave('presences',id)});
+/* rappels du bureau : appel incomplet après une séance, appel non fait pour un entraînement prévu */
+function prReminders(){
+  const td=today(),from=ymd(new Date(pd(td).getTime()-14*864e5)),out=[];
+  GROUPES.forEach(g=>{
+    const all=prHeld(g,null,td),P=players(g),first={};P.forEach(j=>{first[j.id]=all.find(d=>prStatus(d,g,j.id))||null});
+    all.filter(d=>d>=from).forEach(d=>{const n=P.filter(j=>!prStatus(d,g,j.id)&&(!first[j.id]||first[j.id]<=d)).length;if(n)out.push({g,d,t:`Présences à compléter · ${g} · ${fmtD(d)} : ${n} joueur${n>1?'s':''} sans statut`})});
+    S.events.filter(e=>e.type==='Entraînement'&&e.groupe===g&&e.date>=from&&e.date<td&&!all.includes(e.date)&&!prCancelled(e.date,g)).forEach(e=>out.push({g,d:e.date,t:`Appel non fait · ${g} · ${fmtD(e.date)}`}));
+  });
+  return out.sort((x,y)=>y.d.localeCompare(x.d)).slice(0,5);
+}
+/* taux de présence de la saison pour la fiche joueur */
+function prSeason(j){const r=prStats(j.groupe,seasonStart(),today()).find(x=>x.j.id===j.id);return r&&r.den?`${Math.round(r.brut*100)} % (${r.pres}/${r.den} séances)${r.just!=null&&r.just!==r.brut?` · hors justifiés ${Math.round(r.just*100)} %`:''}`:null}
+
 /* ---------- CALENDRIER ---------- */
 /* Vacances scolaires zone A (académie de Limoges), jours de vacances inclus.
    Source : calendrier officiel de l'Éducation nationale (copie du paquet open source vacances-scolaires-france 0.12). */
@@ -1478,14 +1587,14 @@ function renderCal(){
     if(k>=35&&d.getMonth()!==calM.getMonth())break;
     const its=I.filter(i=>i.date===s).sort((a,b)=>String(a.heure).localeCompare(String(b.heure)));
     const vc=vacOf(s),vs=vc&&(k%7===0||!vacOf(ymd(new Date(d.getFullYear(),d.getMonth(),d.getDate()-1))));
-    h+=`<div data-day="${s}" class="${d.getMonth()!==calM.getMonth()?'out':''} ${s===td?'td':''} ${s===calSel?'sel':''} ${vc?'vac':''}"${vc?` title="${esc(vc)}"`:''}><span class="d">${d.getDate()}</span>${vs?`<span class="vacl">${esc(vc)}</span>`:''}${its.slice(0,3).map(i=>`<span class="chip t-${esc(i.type)}">${esc(i.heure?i.heure.replace(':','h')+' ':'')}${esc(i.titre)}</span>`).join('')}${its.length>3?`<span class="mut">+${its.length-3}</span>`:''}</div>`}
+    h+=`<div data-day="${s}" class="${d.getMonth()!==calM.getMonth()?'out':''} ${s===td?'td':''} ${s===calSel?'sel':''} ${vc?'vac':''}"${vc?` title="${esc(vc)}"`:''}><span class="d">${d.getDate()}</span>${vs?`<span class="vacl">${esc(vc)}</span>`:''}${its.slice(0,3).map(i=>`<span class="chip t-${esc(i.type)}${i.type==='Entraînement'&&i.groupe&&prCancelled(i.date,i.groupe)?' cx':''}">${esc(i.heure?i.heure.replace(':','h')+' ':'')}${esc(i.titre)}</span>`).join('')}${its.length>3?`<span class="mut">+${its.length-3}</span>`:''}</div>`}
   $('#cGrid').innerHTML=h;
   const L=calSel?I.filter(i=>i.date===calSel):I.filter(i=>di(i.date)>=di(td)).sort((a,b)=>(a.date+a.heure).localeCompare(b.date+b.heure)).slice(0,10);
   $('#cDayT').textContent=calSel?pd(calSel).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}):'À venir';
   const vsel=calSel&&vacOf(calSel);
   $('#cList').innerHTML=(vsel?`<p class="vacl" style="margin:12px 14px 0;font-size:14px">🏖️ ${esc(vsel)} (zone A)</p>`:'')+(L.length?L.map(i=>evRow(i,calSel,true)).join(''):`<div class="empty" style="margin:14px">${calSel?'Rien ce jour-là.':'Aucun événement à venir.'}</div>`);
 }
-const evRow=(i,dayMode,ctl)=>`<div class="ev"><div class="h">${dayMode?esc(i.heure?.replace(':','h')||''):esc(pd(i.date).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}))}<div class="mut" style="font-family:Rubik;font-size:13px">${dayMode?'':esc(i.heure?.replace(':','h')||'')}</div></div><div><b><span class="dot t-${esc(i.type)}"></span>${esc(i.titre)}</b><span class="mut">${esc(i.type)}${i.groupe?' · '+esc(i.groupe):''}${i.duree?' · '+esc(durTxt(i.duree)):''}${i.lieu?' · '+esc(i.lieu):''}${i.serie?' · série':''}</span></div><div class="acts">${!ctl?'':i.k==='ev'?`<button class="sm" data-eedit="${esc(i.id)}">Modifier</button>${shareBtn('events',i.id)}<button class="sm danger ghost" data-del="events|${esc(i.id)}">✕</button>${i.serie?`<button class="sm danger ghost" data-eser="${esc(i.serie)}|${esc(i.date)}" title="Supprimer la série à partir de cette date" aria-label="Supprimer la série à partir de cette date">✕ Série</button>`:''}`:'<a href="#seances" class="mut">séance</a>'}</div></div>`;
+const evRow=(i,dayMode,ctl)=>`<div class="ev${i.type==='Entraînement'&&i.groupe&&prCancelled(i.date,i.groupe)?' cx':''}"><div class="h">${dayMode?esc(i.heure?.replace(':','h')||''):esc(pd(i.date).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}))}<div class="mut" style="font-family:Rubik;font-size:13px">${dayMode?'':esc(i.heure?.replace(':','h')||'')}</div></div><div><b><span class="dot t-${esc(i.type)}"></span>${esc(i.titre)}</b><span class="mut">${esc(i.type)}${i.groupe?' · '+esc(i.groupe):''}${i.duree?' · '+esc(durTxt(i.duree)):''}${i.lieu?' · '+esc(i.lieu):''}${i.serie?' · série':''}</span></div><div class="acts">${!ctl?'':i.k==='ev'?`<button class="sm" data-eedit="${esc(i.id)}">Modifier</button>${shareBtn('events',i.id)}<button class="sm danger ghost" data-del="events|${esc(i.id)}">✕</button>${i.serie?`<button class="sm danger ghost" data-eser="${esc(i.serie)}|${esc(i.date)}" title="Supprimer la série à partir de cette date" aria-label="Supprimer la série à partir de cette date">✕ Série</button>`:''}`:'<a href="#seances" class="mut">séance</a>'}</div></div>`;
 $('#cGrid').addEventListener('click',e=>{const c=e.target.closest('[data-day]');if(!c)return;calSel=calSel===c.dataset.day?null:c.dataset.day;if(calSel&&!eEdit)$('#eDate').value=calSel;renderCal()});
 $('#cPrev').onclick=()=>{calM.setMonth(calM.getMonth()-1);renderCal()};
 $('#cNext').onclick=()=>{calM.setMonth(calM.getMonth()+1);renderCal()};
@@ -1829,7 +1938,8 @@ function renderHome(){
     if(s.hev&&s.hev.al==='r'&&di(s.hh.date)>td-3)M.push({k:'al',ic:'al',from:'Monitoring · '+g,t:`${j.nom} : Hooper, parler au joueur`,w:rel(s.hh.date),h:'#rpe',nw:1});
     else if(s.hev&&s.hev.al==='o'&&di(s.hh.date)>td-3)M.push({k:'al',ic:'al',from:'Monitoring · '+g,t:`${j.nom} : Hooper à surveiller`,w:rel(s.hh.date),h:'#rpe'});
     if((s.mc==='rouge'||s.mc==='noir')&&di(s.mt.date)>td-2)M.push({k:'al',ic:'al',from:'Monitoring · '+g,t:`${j.nom} : météo ${s.mc}${s.mc==='noir'?' (blessé ou malade)':''}`,w:rel(s.mt.date),h:'#rpe',nw:1});}));
-  rpeMissing().filter(r=>di(r.date)>td-30).slice(0,4).forEach(r=>M.push({k:'al',ic:'rp',from:'Monitoring · '+r.groupe,t:`Durée de séance à noter pour le RPE du ${fmtD(r.date)}`,w:rel(r.date),h:'#rpe',nw:1}));
+  rpeMissing().filter(r=>di(r.date)>td-30).slice(0,4).forEach(r=>M.push({k:'al',ic:'rp',from:'Monitoring · '+r.groupe,t:`Durée de séance à noter pour le RPE du ${fmtD(r.date)}`,w:rel(r.date),h:`#rpe?d=${r.date}&g=${encodeURIComponent(r.groupe)}`,nw:1}));
+  prReminders().forEach(x=>M.push({k:'al',ic:'se',from:'Présences · '+x.g,t:x.t,w:rel(x.d),h:`#presences?d=${x.d}&g=${encodeURIComponent(x.g)}`,nw:1}));
   if(!S.joueurs.length&&GROUPES.length)M.push({k:'al',ic:'hi',from:'Effectif',t:'Ajoute tes joueurs pour suivre leur charge',w:'',h:'#effectif',nw:1});
   I.filter(i=>di(i.date)<td+7).forEach(i=>M.push({k:'ev',ic:i.k==='se'?'se':'ev',from:i.type+(i.groupe?' · '+i.groupe:''),t:i.titre,w:rel(i.date)+(i.heure?' · '+i.heure.replace(':','h'):''),h:i.k==='se'?'#seances':'#calendrier',nw:di(i.date)===td}));
   S.rpe.filter(r=>di(r.date)<=td&&di(r.date)>td-10).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5).forEach(r=>{const es=Object.values(r.entries||{}).filter(e=>e.rpe!=null),m=es.length?es.reduce((a,e)=>a+e.rpe,0)/es.length:0;M.push({k:'se',ic:'rp',from:'RPE · '+r.groupe,t:`${r.type||'Entraînement'} : ${es.length} réponse${es.length>1?'s':''}, RPE moyen ${fr(m)}`,w:rel(r.date),h:'#rpe'})});
@@ -2133,6 +2243,8 @@ function rerender(c){
   if(!c||c==='tactiques')renderTac();
   if(!c||c==='joueurs'){renderJ();if(!tDirty)buildTestTable();moRender();renderTests()}
   if(c==='rpe'||c==='meteo'||c==='hooper')moRender();
+  if(!c||['presences','meteo','hooper','rpe','joueurs','events'].includes(c))prRender();
+  if(c==='presences')renderCal();
   if(c==='tests'){if(!tDirty)buildTestTable();renderTests()}
   if(!c||c==='partage'){renderSeances();renderPerso();renderTac();renderCal();renderPartage()}
   if(!c||c==='codes')renderCodes();
@@ -2142,12 +2254,13 @@ function rerender(c){
   if(!c||c==='plans'||c==='matchs'||c==='identite'||c==='tactiques')renderPlan();
   renderHome();
 }
-const TITLES={accueil:'Vue d’ensemble',calendrier:'Calendrier',effectif:'Joueurs',rpe:'Monitoring',tests:'Tests',seances:'Séances',mabiblio:'Ma bibliothèque',conception:'Ardoise d’entraînement',ardoise:'Ardoise tactique',philosophie:'Philosophie',projet:'Projet de jeu',plan:'Plan de jeu',causerie:'Causerie',rotations:'Gestion des rotations',stats:'Stats',partage:'Partage & codes'};
-const GRPS=[['Portail',['accueil','calendrier']],['Identité de jeu',['philosophie','projet','plan']],['Effectif',['effectif','rpe','tests']],['Entraînement',['seances','mabiblio','conception']],['Tactique',['ardoise']],['Jour de match',['causerie','rotations','stats']],['Paramètres',['partage']]];
+const TITLES={accueil:'Vue d’ensemble',calendrier:'Calendrier',effectif:'Joueurs',rpe:'Monitoring',presences:'Présences',tests:'Tests',seances:'Séances',mabiblio:'Ma bibliothèque',conception:'Ardoise d’entraînement',ardoise:'Ardoise tactique',philosophie:'Philosophie',projet:'Projet de jeu',plan:'Plan de jeu',causerie:'Causerie',rotations:'Gestion des rotations',stats:'Stats',partage:'Partage & codes'};
+const GRPS=[['Portail',['accueil','calendrier']],['Identité de jeu',['philosophie','projet','plan']],['Effectif',['effectif','presences','rpe','tests']],['Entraînement',['seances','mabiblio','conception']],['Tactique',['ardoise']],['Jour de match',['causerie','rotations','stats']],['Paramètres',['partage']]];
 const VIEWS=Object.keys(TITLES);
 const CAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 $('#groups').innerHTML=GRPS.map(([n,vs])=>`<div class="grp" data-v="${vs.join(' ')}"><a class="gl" href="#${vs[0]}">${n}${vs.length>1?CAR:''}</a>${vs.length>1?`<div class="dd">${vs.map(v=>`<a href="#${v}">${TITLES[v]}</a>`).join('')}</div>`:''}</div>`).join('');
-function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='accueil';
+function route(){const[v0,qs]=location.hash.slice(1).split('?');let v=v0;if(!VIEWS.includes(v))v='accueil';
+  if(qs){const q=new URLSearchParams(qs),qd=q.get('d'),qg=q.get('g');if(v==='presences'){if(qd)$('#prD').value=qd;if(qg&&GROUPES.includes(qg))$('#prG').value=qg;prTab='appel';prRender()}if(v==='rpe'){if(qd)$('#moD').value=qd;if(qg&&GROUPES.includes(qg))$('#moG').value=qg;moTabSet('rpe')}}
   const G=GRPS.find(g=>g[1].includes(v));
   $$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+(v==='conception'?'ardoise':v)));
   if(v==='ardoise'||v==='conception')akProfile(v==='conception'?'ent':'tac');
