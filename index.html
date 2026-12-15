@@ -27,13 +27,13 @@
 [hidden]{display:none!important}
 html{scroll-padding-top:140px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
 .bgimg{position:fixed;inset:0;background:linear-gradient(var(--veil),var(--veil)),var(--img) var(--bgpos)/cover no-repeat;z-index:-1}
 h1,h2,h3{font-family:"Bebas Neue",Rubik,sans-serif;line-height:1.05;margin:0;font-weight:400;letter-spacing:.02em}
 *{font-synthesis-weight:none;font-synthesis:none}
-h3{font-size:21px}
+h3{font-size:1.3125rem}
 a{color:var(--acct)}
-input,select,textarea,button{font:inherit;font-size:16px;color:inherit}
+input,select,textarea,button{font:inherit;font-size:1rem;color:inherit}
 input,select,textarea{background:light-dark(#fff,#11151b);border:1px solid var(--line);border-radius:4px;padding:9px 10px;min-height:44px;width:100%}
 textarea{min-height:70px;resize:vertical}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -41,43 +41,43 @@ button,.btn{cursor:pointer;border-radius:4px;min-height:44px;padding:8px 14px;fo
 button:hover,.btn:hover{border-color:var(--acc)}
 .pri,.acc{background:var(--acc);color:#fff;border-color:var(--acc)}
 .pri:hover,.acc:hover{background:#951419}
-.sm{min-height:36px;padding:4px 10px;font-size:14px}
+.sm{min-height:36px;padding:4px 10px;font-size:0.875rem}
 .ghost{background:none}
 .danger{color:var(--red)}
 .on-share{color:var(--ok);border-color:var(--ok)}
-label{display:block;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px}
+label{display:block;font-size:0.875rem;font-weight:600;color:var(--mut);margin-bottom:4px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
 .row>*{flex:1 1 140px}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
 @media(min-width:1100px){.grid2{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
 .panel{background:var(--pan);border:1px solid var(--line);border-radius:10px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);margin-bottom:18px}
 .ph{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:12px 16px 8px;border-radius:10px 10px 0 0}
-.ph h3{font-size:21px;color:var(--head)}
+.ph h3{font-size:1.3125rem;color:var(--head)}
 .ph h3 a{color:inherit;text-decoration:none}
 .ph+.pb{padding-top:6px}
 .pb{padding:14px}
-.mut{color:var(--mut);font-size:14px}
-.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:3px;padding:1px 7px;background:var(--pan2);border:1px solid var(--line);white-space:nowrap}
+.mut{color:var(--mut);font-size:0.875rem}
+.tag{display:inline-block;font-size:0.8125rem;font-weight:600;border-radius:3px;padding:1px 7px;background:var(--pan2);border:1px solid var(--line);white-space:nowrap}
 .num{font-family:"Bebas Neue",sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
 .scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:0.9375rem}
 th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
 tbody tr:nth-child(even){background:color-mix(in srgb,var(--pan2) 60%,transparent)}
-th{font-size:13px;color:var(--mut);font-weight:600}
+th{font-size:0.8125rem;color:var(--mut);font-weight:600}
 td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .empty{padding:20px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:6px}
-@media(max-width:600px){table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut);font-size:13px;font-weight:600;flex:none}.stack td select{max-width:60%}}
+@media(max-width:600px){table{font-size:0.875rem}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut);font-size:0.8125rem;font-weight:600;flex:none}.stack td select{max-width:60%}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* shell : en-tête façon bureau de jeu de gestion */
 .top{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:22px;align-items:center;padding:8px max(2vw,14px) 4px max(2vw,22px);background:light-dark(rgba(255,255,255,.92),rgba(7,22,46,.92));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .top::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(#ffffff 0 33%,#0d2a4c 33% 66%,#a8191a 66%)}
 .idn{grid-row:1/3;display:flex;gap:10px;align-items:center;color:inherit;text-decoration:none}
-.idn b{font-family:"Bebas Neue";font-size:22px;line-height:1;display:block;white-space:nowrap}
-.idn span{font-size:12px;color:var(--mut);white-space:nowrap;display:block;max-width:180px;overflow:hidden;text-overflow:ellipsis}
+.idn b{font-family:"Bebas Neue";font-size:1.375rem;line-height:1;display:block;white-space:nowrap}
+.idn span{font-size:0.8125rem;color:var(--mut);white-space:nowrap;display:block;max-width:180px;overflow:hidden;text-overflow:ellipsis}
 #groups{grid-column:2;grid-row:1;display:flex;gap:2px;align-items:center}
 .grp{position:relative;flex:none}
-.gl{display:flex;align-items:center;gap:3px;font-family:"Bebas Neue";font-weight:700;font-size:27px;line-height:1.2;color:var(--ink);text-decoration:none;padding:2px 9px;border-radius:6px;white-space:nowrap}
+.gl{display:flex;align-items:center;gap:3px;font-family:"Bebas Neue";font-weight:700;font-size:1.6875rem;line-height:1.2;color:var(--ink);text-decoration:none;padding:2px 9px;border-radius:6px;white-space:nowrap}
 .gl svg{width:15px;height:15px;opacity:.55;flex:none}
 .gl:hover{background:var(--pan2)}
 .grp.on .gl{color:var(--acct)}
@@ -86,17 +86,17 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .dd a:hover,.dd a.on{background:color-mix(in srgb,var(--acc) 24%,transparent)}
 @media(hover:hover) and (min-width:900px){.grp:hover .dd,.grp:focus-within .dd{display:block}}
 #nav{grid-column:2;grid-row:2;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-left:4px}
-#nav a{flex:none;padding:6px 6px 7px;color:var(--ink);text-decoration:none;font-size:15.5px;font-weight:500;border-bottom:3px solid transparent;white-space:nowrap}
+#nav a{flex:none;padding:6px 6px 7px;color:var(--ink);text-decoration:none;font-size:0.9688rem;font-weight:500;border-bottom:3px solid transparent;white-space:nowrap}
 #nav a:hover{color:var(--acct)}
 #nav a.on{border-bottom-color:var(--acc);color:var(--acct);font-weight:700}
 .t1r{grid-column:3;grid-row:1;display:flex;align-items:center;gap:10px;justify-content:flex-end}
 .datebox{border:1px solid var(--line);border-radius:8px;padding:4px 12px;line-height:1.1;background:var(--pan2);text-align:center}
-.datebox b{font-family:"Bebas Neue";font-size:20px;display:block}
-.datebox span{font-size:12px;color:var(--mut)}
-.go{display:flex;align-items:center;justify-content:space-between;gap:18px;min-width:230px;min-height:48px;padding:6px 14px;border-radius:8px;color:#fff;text-decoration:none;font-family:"Bebas Neue";font-weight:700;font-size:21px;background:linear-gradient(90deg,#0d2a4c,#a8191a);border:2px solid #ff5a5f;box-shadow:0 0 16px rgba(220,40,50,.35)}
+.datebox b{font-family:"Bebas Neue";font-size:1.25rem;display:block}
+.datebox span{font-size:0.8125rem;color:var(--mut)}
+.go{display:flex;align-items:center;justify-content:space-between;gap:18px;min-width:230px;min-height:48px;padding:6px 14px;border-radius:8px;color:#fff;text-decoration:none;font-family:"Bebas Neue";font-weight:700;font-size:1.3125rem;background:linear-gradient(90deg,#0d2a4c,#a8191a);border:2px solid #ff5a5f;box-shadow:0 0 16px rgba(220,40,50,.35)}
 .go svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .go:hover{filter:brightness(1.12)}
-.t2r{grid-column:3;grid-row:2;display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:flex-end;align-items:center;font-size:13px;color:var(--mut)}
+.t2r{grid-column:3;grid-row:2;display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:flex-end;align-items:center;font-size:0.8125rem;color:var(--mut)}
 #who{font-weight:700;color:var(--ink)}
 #sync::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#ffd23a;margin-right:6px}
 #sync.ok::before{background:#4fd08a}#sync.off::before{background:var(--red)}
@@ -106,22 +106,22 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .view.on{display:block}
 .intro{margin:0 0 16px;color:var(--mut)}
 #toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:6px;font-weight:600;display:none;z-index:40;max-width:90vw}
-@media(max-width:1800px) and (min-width:900px){.gl{font-size:23px;padding:2px 5px}}
-@media(max-width:1640px) and (min-width:900px){.gl{font-size:21px;padding:2px 4px}.go{min-width:0}.datebox{display:none}}
-@media(max-width:1440px) and (min-width:900px){.gl{font-size:19px;padding:2px 3px}.gl svg{display:none}.top{column-gap:12px}}
-@media(max-width:1280px) and (min-width:900px){.gl{font-size:17px}}
-@media(max-width:1120px) and (min-width:900px){.gl{font-size:15.5px;padding:2px 2px}}
+@media(max-width:1800px) and (min-width:900px){.gl{font-size:1.4375rem;padding:2px 5px}}
+@media(max-width:1640px) and (min-width:900px){.gl{font-size:1.3125rem;padding:2px 4px}.go{min-width:0}.datebox{display:none}}
+@media(max-width:1440px) and (min-width:900px){.gl{font-size:1.1875rem;padding:2px 3px}.gl svg{display:none}.top{column-gap:12px}}
+@media(max-width:1280px) and (min-width:900px){.gl{font-size:1.0625rem}}
+@media(max-width:1120px) and (min-width:900px){.gl{font-size:0.9688rem;padding:2px 2px}}
 @media(max-width:1180px) and (min-width:900px){#role,#inst{display:none!important}#sync{font-size:0}}
 @media(max-width:899px){
  .top{grid-template-columns:minmax(0,1fr) auto;column-gap:10px;padding:8px 12px 2px 16px}
  .idn{grid-row:1;grid-column:1}
  .t1r{grid-column:2;grid-row:1}.datebox{display:none}
- .go{min-width:0;font-size:17px;min-height:42px;gap:8px;padding:4px 10px}.go .l2{display:none}
+ .go{min-width:0;font-size:1.0625rem;min-height:42px;gap:8px;padding:4px 10px}.go .l2{display:none}
  #groups{grid-column:1/-1;grid-row:2;overflow-x:auto;scrollbar-width:none;margin:6px -12px 0 -6px}
- .gl{font-size:21px;padding:2px 8px}.gl svg{display:none}
+ .gl{font-size:1.3125rem;padding:2px 8px}.gl svg{display:none}
  #nav{grid-column:1/-1;grid-row:3}
  .t2r{grid-column:1/-1;grid-row:4;justify-content:flex-start;flex-wrap:nowrap;padding:0 0 4px;gap:10px}#role,#inst{display:none!important}
- #logout{min-height:30px;padding:2px 8px;font-size:13px;margin-left:auto}
+ #logout{min-height:30px;padding:2px 8px;font-size:0.8125rem;margin-left:auto}
  .brand-h{height:36px!important}
 }
 @media(min-width:1281px){.go .l1{display:none}}
@@ -139,7 +139,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(max-width:899px){.msgs{max-height:430px}}
 .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
 .seg{display:flex;flex-wrap:wrap;gap:4px}
-.seg button{min-height:36px;padding:4px 11px;font-size:14px}
+.seg button{min-height:36px;padding:4px 11px;font-size:0.875rem}
 .seg button[aria-pressed=true],.seg button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 .seg .c{font-family:"Bebas Neue";font-weight:700}
 .msgs{margin:10px 12px 12px;border:1px solid var(--line);border-radius:8px;overflow-y:auto;max-height:780px;background:color-mix(in srgb,var(--pan2) 40%,transparent)}
@@ -150,90 +150,90 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .msg .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--pan2);border:1px solid var(--line)}
 .msg.m-al .ic{border-color:var(--red);color:var(--red)}
 .ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.msg small{display:block;font-size:13px;color:var(--mut)}
+.msg small{display:block;font-size:0.8125rem;color:var(--mut)}
 .msg b{display:block;font-weight:600;line-height:1.25}
-.msg time{font-size:13px;color:var(--mut);align-self:start;white-space:nowrap}
-.mhd{padding:5px 12px;font-size:13px;font-weight:700;background:var(--pan2);border-bottom:1px solid var(--line)}
+.msg time{font-size:0.8125rem;color:var(--mut);align-self:start;white-space:nowrap}
+.mhd{padding:5px 12px;font-size:0.8125rem;font-weight:700;background:var(--pan2);border-bottom:1px solid var(--line)}
 .une-b{display:grid;margin:4px 12px 0;border-radius:8px;overflow:hidden;color:#fff;background:linear-gradient(90deg,rgba(7,21,43,.94) 30%,rgba(7,21,43,.45)),var(--img) right 40%/cover}
 .slide{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:center;padding:24px 26px;min-height:240px;color:inherit;text-decoration:none;opacity:0;visibility:hidden;transition:opacity .45s}
 .slide.on{opacity:1;visibility:visible}
-.slide .k{font-size:14px;font-weight:600;color:#ffb3b6}
+.slide .k{font-size:0.875rem;font-weight:600;color:#ffb3b6}
 .slide h2{font-family:Rubik,sans-serif;font-weight:700;font-size:clamp(24px,2.3vw,32px);line-height:1.15;margin:6px 0 10px}
-.slide p{margin:0;color:#d3deee;font-size:15px}
+.slide p{margin:0;color:#d3deee;font-size:0.9375rem}
 .slide .big{text-align:center}
 .slide .big b{font-size:clamp(48px,5vw,68px);line-height:1;display:block}
-.slide .big span{font-size:14px;color:#d3deee;text-transform:capitalize}
+.slide .big span{font-size:0.875rem;color:#d3deee;text-transform:capitalize}
 .dots{display:flex;gap:6px;padding:10px 12px 12px}
 .dots button{flex:1;min-height:18px;padding:0;border:0;background:none}
 .dots button::after{content:"";display:block;height:6px;border-radius:3px;background:var(--line)}
 .dots button[aria-current=true]::after{background:var(--acc)}
 @media(max-width:600px){.slide{grid-template-columns:minmax(0,1fr);padding:18px}.slide .big{text-align:left}}
 .nm{display:flex;gap:12px;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--line)}
-.crest{width:52px;height:52px;flex:none;border-radius:50%;display:grid;place-items:center;font-family:"Bebas Neue";font-weight:800;font-size:17px;color:#fff;background:linear-gradient(135deg,#a8191a,#0d2a4c);border:2px solid var(--line)}
-.nm b{display:block;font-size:19px;line-height:1.2}
-.nm2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 20px;margin-top:10px;font-size:14px}
-.nm2 small{color:var(--mut);font-size:13px}
+.crest{width:52px;height:52px;flex:none;border-radius:50%;display:grid;place-items:center;font-family:"Bebas Neue";font-weight:800;font-size:1.0625rem;color:#fff;background:linear-gradient(135deg,#a8191a,#0d2a4c);border:2px solid var(--line)}
+.nm b{display:block;font-size:1.1875rem;line-height:1.2}
+.nm2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 20px;margin-top:10px;font-size:0.875rem}
+.nm2 small{color:var(--mut);font-size:0.8125rem}
 .form{display:flex;gap:3px;margin-top:3px}
 .form i{width:16px;height:16px;border-radius:3px}
 .mini-t th,.mini-t td{padding:6px 4px}
 .wk2{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-.wk2 .wd{font-size:13px;font-weight:700;color:var(--mut);padding:0 4px}
-.wk2 a{min-height:92px;background:var(--pan2);border:1px solid var(--line);border-radius:6px;padding:5px;text-decoration:none;color:inherit;font-size:13px;display:flex;flex-direction:column;gap:3px;overflow:hidden}
+.wk2 .wd{font-size:0.8125rem;font-weight:700;color:var(--mut);padding:0 4px}
+.wk2 a{min-height:92px;background:var(--pan2);border:1px solid var(--line);border-radius:6px;padding:5px;text-decoration:none;color:inherit;font-size:0.8125rem;display:flex;flex-direction:column;gap:3px;overflow:hidden}
 .wk2 a:hover{border-color:var(--acc)}
-.wk2 a.past{opacity:.6}
+.wk2 a.past{opacity:.8}
 .wk2 a.td{background:color-mix(in srgb,var(--acc) 34%,var(--pan2));border-color:var(--acc);opacity:1}
-.wk2 .d{font-weight:700;font-family:"Bebas Neue";font-size:17px;line-height:1.1}
-.wk2 .chip{font-size:12px;margin:0}
+.wk2 .d{font-weight:700;font-family:"Bebas Neue";font-size:1.0625rem;line-height:1.1}
+.wk2 .chip{font-size:0.8125rem;margin:0}
 @media(max-width:600px){.wk2 a{min-height:58px}}
-.prg{display:grid;grid-template-columns:84px auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 16px;border-top:1px solid var(--line);font-size:15px;text-decoration:none;color:inherit}
+.prg{display:grid;grid-template-columns:84px auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 16px;border-top:1px solid var(--line);font-size:0.9375rem;text-decoration:none;color:inherit}
 .prg:nth-child(even){background:color-mix(in srgb,var(--pan2) 60%,transparent)}
 .prg:hover{background:var(--pan2)}
 .prg .dte{font-weight:700;text-transform:capitalize}
 .prg .tt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:600px){.prg{grid-template-columns:72px minmax(0,1fr) auto}.prg .tag{display:none}}
 .lgt{max-height:520px;overflow:auto}
-.lgt table{font-size:14px}
+.lgt table{font-size:0.875rem}
 .lgt th{position:sticky;top:0;background:var(--pan2)}
 .lgt td.zb{width:4px;padding:0;background:var(--zc,transparent)}
-.lgd{display:flex;flex-wrap:wrap;gap:4px 14px;padding:10px 16px 12px;font-size:13px;color:var(--mut)}
+.lgd{display:flex;flex-wrap:wrap;gap:4px 14px;padding:10px 16px 12px;font-size:0.8125rem;color:var(--mut)}
 .lgd i{display:inline-block;width:4px;height:12px;margin-right:6px;vertical-align:-1px}
-.ph select{width:auto;min-height:36px;padding:4px 8px;font-size:14px}
+.ph select{width:auto;min-height:36px;padding:4px 8px;font-size:0.875rem}
 
 /* séances */
 .blk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;background:var(--pan2);border:1px solid var(--line);border-radius:4px;padding:12px;margin-bottom:8px}
-.blk .n{font-family:"Bebas Neue";font-weight:800;font-size:26px;color:var(--acct);width:28px;text-align:center}
+.blk .n{font-family:"Bebas Neue";font-weight:800;font-size:1.625rem;color:var(--acct);width:28px;text-align:center}
 .blk .ctl{display:flex;flex-direction:column;gap:4px}
 .blk .meta{display:grid;grid-template-columns:90px minmax(0,1fr);gap:8px;margin-top:8px}
 .total{display:flex;justify-content:space-between;align-items:baseline;border-top:3px solid var(--acc);padding-top:10px;margin-top:6px}
-.total .num{font-size:34px}
+.total .num{font-size:2.125rem}
 .sc{border-bottom:1px solid var(--line);padding:12px 14px}
 .sc:last-child{border-bottom:0}
-.sc ol{margin:8px 0 10px;padding-left:20px;font-size:15px}
+.sc ol{margin:8px 0 10px;padding-left:20px;font-size:0.9375rem}
 .acts{display:flex;flex-wrap:wrap;gap:6px}
 
 /* bibliothèque */
 .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
 .ex{border:1px solid var(--line);border-radius:6px;padding:14px;background:var(--pan);display:flex;flex-direction:column;gap:8px;border-top:5px solid var(--c,var(--acc))}
-.ex h3{font-size:22px}
+.ex h3{font-size:1.375rem}
 .ex .tags{display:flex;flex-wrap:wrap;gap:5px}
-.ex p{margin:0;font-size:15px}
-.ex .evo{font-size:14px;color:var(--mut)}
+.ex p{margin:0;font-size:0.9375rem}
+.ex .evo{font-size:0.875rem;color:var(--mut)}
 .ex .ft{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:auto;padding-top:6px}
 .ph-att{--c:#1f5fd6}.ph-def{--c:#c4262e}.ph-ta{--c:#ff6a13}.ph-td{--c:#8a4bd1}.ph-hp{--c:#0e8a4a}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:5px}
 
 /* rpe */
 .borg{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:2px;margin:4px 0}
-.borg div{height:40px;display:grid;place-items:center;color:#fff;font-family:"Bebas Neue";font-weight:800;font-size:20px;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.borg div{height:40px;display:grid;place-items:center;color:#fff;font-family:"Bebas Neue";font-weight:800;font-size:1.25rem;text-shadow:0 1px 2px rgba(0,0,0,.35)}
 .borg div:first-child{border-radius:4px 0 0 4px}.borg div:last-child{border-radius:0 4px 4px 0}
 @media(max-width:600px){.scl span:nth-child(2),.scl span:nth-child(3),.scl span:nth-child(5){visibility:hidden}}
-.scl{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:2px;font-size:13px;color:var(--mut);text-align:center;line-height:1.15}
+.scl{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:2px;font-size:0.8125rem;color:var(--mut);text-align:center;line-height:1.15}
 .bars{display:flex;align-items:end;gap:3px;height:170px;border-bottom:2px solid var(--ink);padding-top:22px}
 .bars div{flex:1;background:var(--pitch);border-radius:2px 2px 0 0;position:relative;min-height:2px}
 .bars div.m{background:var(--acc)}
-.bars div span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:13px;white-space:nowrap;color:var(--mut)}
-.bax{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:4px}
+.bars div span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:0.8125rem;white-space:nowrap;color:var(--mut)}
+.bax{display:flex;justify-content:space-between;font-size:0.8125rem;color:var(--mut);margin-top:4px}
 .pill{font-weight:700;border-radius:3px;padding:2px 7px;white-space:nowrap}
 .z-lo{background:color-mix(in srgb,var(--blue) 22%,transparent)}
 .z-ok{background:color-mix(in srgb,var(--ok) 24%,transparent)}
@@ -242,20 +242,20 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 
 /* calendrier */
 .calh{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-.calh h3{flex:1;text-transform:capitalize;font-size:26px}
+.calh h3{flex:1;text-transform:capitalize;font-size:1.625rem}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
-.cal>div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:92px;padding:4px;font-size:13px;cursor:pointer}
+.cal>div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:92px;padding:4px;font-size:0.8125rem;cursor:pointer}
 .cal .wd{min-height:0;font-weight:700;color:var(--mut);text-align:center;cursor:default;padding:6px 0;background:var(--pan2)}
-.cal .out{opacity:.4}
+.cal .out{background:color-mix(in srgb,var(--pan2) 55%,transparent)}.cal .out .d{color:var(--mut);font-weight:500}
 .cal .td .d{background:var(--acc);color:#fff;border-radius:50%}
 .cal .sel{outline:3px solid var(--acc);outline-offset:-3px}
 .cal .d{display:inline-grid;place-items:center;width:26px;height:26px;font-weight:700}
 .chip{display:block;border-radius:3px;padding:1px 5px;margin-top:2px;color:#fff;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background:var(--c)}
-.t-Entraînement{--c:#0e6b3a}.t-Match{--c:#e0443c}.t-Plateau{--c:#1f5fd6}.t-Tournoi{--c:#ff6a13}.t-Réunion{--c:#5a6372}.t-Tests{--c:#8a4bd1}.t-Séance{--c:#0a5530}
+.t-Entraînement{--c:#0e6b3a}.t-Match{--c:#d23f38}.t-Plateau{--c:#1f5fd6}.t-Tournoi{--c:#c2510c}.t-Réunion{--c:#5a6372}.t-Tests{--c:#8a4bd1}.t-Séance{--c:#0a5530}
 @media(max-width:600px){.cal>div{min-height:58px}.chip{display:inline-block;width:9px;height:9px;padding:0;margin:1px;border-radius:50%;text-indent:-99px}}
 .ev{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
 .ev:last-child{border-bottom:0}
-.ev .h{font-family:"Bebas Neue";font-weight:700;font-size:20px;line-height:1.1}
+.ev .h{font-family:"Bebas Neue";font-weight:700;font-size:1.25rem;line-height:1.1}
 .ev b{display:block}
 
 /* ardoise */
@@ -269,7 +269,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .mini{display:block;width:100%;max-width:420px;border-radius:4px;margin-top:8px}
 
 /* tests */
-.proto{font-size:15px;background:var(--pan2);border-left:4px solid var(--acc);padding:10px 12px;border-radius:0 4px 4px 0;margin:10px 0}
+.proto{font-size:0.9375rem;background:var(--pan2);border-left:4px solid var(--acc);padding:10px 12px;border-radius:0 4px 4px 0;margin:10px 0}
 .hbar{height:10px;border-radius:2px;background:var(--acc);display:block}
 .up{color:var(--ok);font-weight:700}.dn{color:var(--red);font-weight:700}
 .zt td,.zt th{text-align:right;font-variant-numeric:tabular-nums}.zt td:first-child,.zt th:first-child{text-align:left}
@@ -279,44 +279,44 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ob[hidden]{display:none}
 .obox{width:min(640px,100%);background:var(--pan);border:1px solid var(--line);border-radius:12px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .obox h2{font-size:clamp(30px,5vw,42px);font-weight:800}
-.obbrand{display:flex;gap:10px;align-items:center}.obbrand b{font-family:"Bebas Neue";font-size:26px}
+.obbrand{display:flex;gap:10px;align-items:center}.obbrand b{font-family:"Bebas Neue";font-size:1.625rem}
 .obtabs{padding:4px 16px 0}.obtabs button{flex:1}
-.chk{display:flex;gap:8px;align-items:center;font-weight:500;color:var(--ink);margin-top:12px;font-size:15px}.chk input{width:22px;min-height:22px;height:22px;flex:none}
-.pin{font-family:"Bebas Neue";font-size:24px;letter-spacing:.3em}
+.chk{display:flex;gap:8px;align-items:center;font-weight:500;color:var(--ink);margin-top:12px;font-size:0.9375rem}.chk input{width:22px;min-height:22px;height:22px;flex:none}
+.pin{font-family:"Bebas Neue";font-size:1.5rem;letter-spacing:.3em}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 12px}
 .steps{display:flex;gap:6px;margin-bottom:12px}.steps span{flex:1;height:4px;border-radius:2px;background:var(--line)}.steps span.on{background:var(--acc)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips button{min-height:40px;min-width:58px;padding:6px 10px}
 .chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
-.av{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;background:var(--pan2);border:2px solid var(--line);display:inline-grid;place-items:center;font-family:"Bebas Neue";font-weight:800;font-size:18px;color:var(--mut)}
-.av.s{width:30px;height:30px;font-size:14px;border-width:1px;vertical-align:middle;margin-right:6px}
+.av{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;background:var(--pan2);border:2px solid var(--line);display:inline-grid;place-items:center;font-family:"Bebas Neue";font-weight:800;font-size:1.125rem;color:var(--mut)}
+.av.s{width:30px;height:30px;font-size:0.875rem;border-width:1px;vertical-align:middle;margin-right:6px}
 .pcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
 .pc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;background:var(--pan2);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:4px;padding:10px}
-.pc .av{width:64px;height:64px;font-size:24px}
+.pc .av{width:64px;height:64px;font-size:1.5rem}
 .pc .acts{grid-column:1/-1}
 .ph-pick{display:flex;gap:12px;align-items:center}
-.code{font-family:"Bebas Neue";font-weight:800;font-size:24px;letter-spacing:.06em}
+.code{font-family:"Bebas Neue";font-weight:800;font-size:1.5rem;letter-spacing:.06em}
 .blocked{text-align:center}
 
 /* partage */
 .sh{padding:12px 14px;border-bottom:1px solid var(--line)}
 .sh:last-child{border-bottom:0}
 .sh summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
-.sh summary b{font-size:17px}
-.sh .body{margin-top:8px;font-size:15px}
-.note{border-left:4px solid var(--blue);background:var(--pan2);padding:10px 12px;border-radius:0 4px 4px 0;font-size:15px;margin:0 0 12px}
+.sh summary b{font-size:1.0625rem}
+.sh .body{margin-top:8px;font-size:0.9375rem}
+.note{border-left:4px solid var(--blue);background:var(--pan2);padding:10px 12px;border-radius:0 4px 4px 0;font-size:0.9375rem;margin:0 0 12px}
 /* postes */
 .av{border-color:var(--pc,var(--line))}
 .av[style*="--pc"]{border-width:3px}
-.pos{display:inline-grid;place-items:center;min-width:34px;height:20px;padding:0 5px;margin-right:6px;border-radius:3px;background:var(--pc);color:var(--pt,#fff);font:700 12px/1 "Bebas Neue",sans-serif;letter-spacing:.03em;vertical-align:middle;flex:none}
+.pos{display:inline-grid;place-items:center;min-width:34px;height:20px;padding:0 5px;margin-right:6px;border-radius:3px;background:var(--pc);color:var(--pt,#fff);font:700 0.8125rem/1 "Bebas Neue",sans-serif;letter-spacing:.03em;vertical-align:middle;flex:none}
 .pc{border-left-color:var(--pc,var(--acc))}
-.plg{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:14px}
+.plg{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:0.875rem}
 /* jour de match */
 .mbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 14px}
 .mbar select{flex:1 1 260px;width:auto}
 .mbar .msum{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
-.mbar .msum b{font-family:"Bebas Neue";font-size:24px;color:var(--head)}
-.res{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:4px;font:800 16px "Bebas Neue";color:#fff;background:var(--mut)}
+.mbar .msum b{font-family:"Bebas Neue";font-size:1.5rem;color:var(--head)}
+.res{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:4px;font:800 1rem "Bebas Neue";color:#fff;background:var(--mut)}
 .res.V{background:#14904a}.res.N{background:#a36d00}.res.D{background:#c4262e}
 dialog{border:1px solid var(--line);border-radius:10px;background:var(--pan2);color:var(--ink);padding:0;width:min(560px,94vw)}
 dialog::backdrop{background:rgba(5,16,34,.6)}
@@ -324,17 +324,17 @@ dialog::backdrop{background:rgba(5,16,34,.6)}
 .terrain::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px solid rgba(255,255,255,.55)}
 .terrain::after{content:"";position:absolute;left:50%;top:50%;width:90px;height:90px;margin:-45px 0 0 -45px;border:2px solid rgba(255,255,255,.55);border-radius:50%}
 .tl{display:flex;justify-content:space-around;gap:6px;position:relative;z-index:1}
-.tj{display:grid;justify-items:center;gap:3px;color:#fff;font-weight:700;font-size:14px;text-align:center;max-width:96px;text-shadow:0 1px 2px #000}
-.tj .av{width:48px;height:48px;font-size:19px;background:#fff;color:#0d2a4c}
+.tj{display:grid;justify-items:center;gap:3px;color:#fff;font-weight:700;font-size:0.875rem;text-align:center;max-width:96px;text-shadow:0 1px 2px #000}
+.tj .av{width:48px;height:48px;font-size:1.1875rem;background:#fff;color:#0d2a4c}
 .bench{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.bench>span{display:inline-flex;align-items:center;background:var(--pan2);border:1px solid var(--line);border-radius:4px;padding:3px 8px 3px 4px;font-size:14px;font-weight:600}
+.bench>span{display:inline-flex;align-items:center;background:var(--pan2);border:1px solid var(--line);border-radius:4px;padding:3px 8px 3px 4px;font-size:0.875rem;font-weight:600}
 .convc button{justify-content:flex-start;border-left:4px solid var(--pc,var(--line));min-width:0}
 .convc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,145px),1fr));gap:6px}
-@media(max-width:600px){.mbarw{width:auto}.mbarw .hbar{display:none}.rot button.t{min-width:36px}.convc button{padding:6px 8px;font-size:15px}}
+@media(max-width:600px){.mbarw{width:auto}.mbarw .hbar{display:none}.rot button.t{min-width:36px}.convc button{padding:6px 8px;font-size:0.9375rem}}
 .convc button[aria-pressed=true]{background:color-mix(in srgb,var(--pc,var(--acc)) 30%,var(--pan2));border-color:var(--pc,var(--acc))}
 .convc button[aria-pressed=true]::after{content:"✓";margin-left:auto;font-weight:800}
 .rot td.c{text-align:center;padding:3px}
-.rot button.t{min-height:38px;width:100%;min-width:44px;padding:0;font-size:13px}
+.rot button.t{min-height:38px;width:100%;min-width:44px;padding:0;font-size:0.8125rem}
 .rot button.t[aria-pressed=true]{background:var(--pc,var(--pitch));border-color:var(--pc,var(--pitch));color:var(--pt,#fff)}
 .rot th.c{text-align:center}
 .rot .ko{color:var(--red)}.rot .okc{color:var(--ok)}
@@ -342,26 +342,26 @@ dialog::backdrop{background:rgba(5,16,34,.6)}
 .mbarw .hbar{flex:none;max-width:120px}
 .st input{min-height:38px;padding:4px 6px;width:64px;text-align:center}
 .score{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
-.score input{width:84px;font:800 34px "Bebas Neue";text-align:center;min-height:58px}
-.score .vs{font:800 30px "Bebas Neue";padding-bottom:8px}
+.score input{width:84px;font:800 2.125rem "Bebas Neue";text-align:center;min-height:58px}
+.score .vs{font:800 1.875rem "Bebas Neue";padding-bottom:8px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px}
 .kpis div{background:var(--pan2);border:1px solid var(--line);border-radius:6px;padding:8px;text-align:center}
-.kpis b{display:block;font:800 28px/1 "Bebas Neue"}
-.kpis span{font-size:13px;color:var(--mut)}
+.kpis b{display:block;font:800 1.75rem/1 "Bebas Neue"}
+.kpis span{font-size:0.8125rem;color:var(--mut)}
 .pres{position:fixed;inset:0;z-index:40;background:#07152b;color:#fff;overflow:auto;padding:28px clamp(16px,4vw,60px)}
 .pres h2{font-size:clamp(34px,5vw,60px);color:#fff}
 .pres .pg{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:1000px){.pres .pg{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
-.pres h3{font-size:26px;color:#ff7a7f;margin:18px 0 4px}
+.pres h3{font-size:1.625rem;color:#ff7a7f;margin:18px 0 4px}
 .pres p{font-size:clamp(19px,2vw,26px);margin:0;white-space:pre-line}
-.save-st{font-size:13px;color:var(--mut)}
+.save-st{font-size:0.8125rem;color:var(--mut)}
 .sh{display:none}
-@media(max-width:600px){.lg{display:none}.sh{display:inline}.st input{width:42px;padding:4px 2px}.st td,.st th,.st2 td,.st2 th{padding:5px 3px}.st td:first-child,.st2 td:first-child{white-space:normal!important;font-size:14px}.st .pos,.st2 .pos{min-width:28px;margin-right:4px}}
+@media(max-width:600px){.lg{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.sh{display:inline}.st input{width:42px;padding:4px 2px}.st td,.st th,.st2 td,.st2 th{padding:5px 3px}.st td:first-child,.st2 td:first-child{white-space:normal!important;font-size:0.875rem}.st .pos,.st2 .pos{min-width:28px;margin-right:4px}}
 /* ardoise tactique */
 .ak{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
 @media(min-width:1100px){.ak{grid-template-columns:minmax(0,1fr) 370px}}
 .ak-bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:var(--pan);border:1px solid var(--line);border-radius:10px 10px 0 0;padding:8px 10px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.ak-bar select{width:auto;min-height:36px;padding:4px 8px;font-size:14px}
+.ak-bar select{width:auto;min-height:36px;padding:4px 8px;font-size:0.875rem}
 .ak-bar button:disabled{opacity:.4;cursor:default}
 .ak-seqs{display:flex;align-items:center;gap:6px}
 .ak-seqs button{min-width:36px}
@@ -371,16 +371,16 @@ dialog::backdrop{background:rgba(5,16,34,.6)}
 .ak-board svg.ak-add{cursor:crosshair}
 .ak-board .ak-o{cursor:grab}
 .ak-ctx{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;min-height:54px;background:var(--pan);border:1px solid var(--line);border-radius:0 0 10px 10px;padding:8px 10px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.ak-ctx b{margin-right:4px;font-size:15px}
+.ak-ctx b{margin-right:4px;font-size:0.9375rem}
 .ak-ctx .mut{flex:1 1 220px}
 .ak-tabs{padding:10px 10px 0}
 .ak-tabs button{flex:1 1 auto}
 .ak-pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
-.ak-pal button{flex-direction:column;gap:2px;min-height:62px;padding:6px 4px;font-size:13px;font-weight:600;line-height:1.15}
+.ak-pal button{flex-direction:column;gap:2px;min-height:62px;padding:6px 4px;font-size:0.8125rem;font-weight:600;line-height:1.15}
 .ak-pal svg{width:26px;height:26px;flex:none}
 .ak-pal button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 .seg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
-.ak-h{font:700 19px "Bebas Neue",sans-serif;color:var(--head);margin:0 0 10px}
+.ak-h{font:700 1.1875rem "Bebas Neue",sans-serif;color:var(--head);margin:0 0 10px}
 .ak-sw{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
 .ak-sw button{width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;border:2px solid var(--line)}
 .ak-sw button[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:2px}
@@ -388,16 +388,16 @@ dialog::backdrop{background:rgba(5,16,34,.6)}
 #phVals button span{opacity:.6;margin-left:4px}
 .ak-sw-s{margin:0;gap:6px}.ak-sw-s button{width:30px;height:30px;min-height:30px}
 .ak-tlr,.ak-tlrow{display:grid;grid-template-columns:118px minmax(0,1fr);align-items:center}
-.ak-tlr{font-size:11px;color:var(--mut)}.ak-tlr div{position:relative;height:14px}.ak-tlr i{position:absolute;transform:translateX(-50%);font-style:normal}
-.ak-tlrow{margin-top:6px;font-size:13px}.ak-tlrow>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:6px}
+.ak-tlr{font-size:0.8125rem;color:var(--mut)}.ak-tlr div{position:relative;height:17px}.ak-tlr i{position:absolute;transform:translateX(-50%);font-style:normal}
+.ak-tlrow{margin-top:6px;font-size:0.8125rem}.ak-tlrow>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:6px}
 .ak-tltr{position:relative;height:28px;background:var(--pan2);border:1px solid var(--line);border-radius:4px}
-.ak-tltr b{position:absolute;top:2px;bottom:2px;border-radius:3px;font-size:11px;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;overflow:hidden;white-space:nowrap;min-width:14px}
+.ak-tltr b{position:absolute;top:2px;bottom:2px;border-radius:3px;font-size:0.8125rem;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;overflow:hidden;white-space:nowrap;min-width:14px}
 .ak-tltr b i{position:absolute;right:0;top:0;bottom:0;width:12px;cursor:ew-resize;background:rgba(0,0,0,.28)}
 .ak-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
 .ak-col{display:flex;align-items:center;gap:8px;margin:0;color:var(--ink);font-weight:600}
 .ak-col input{width:46px;min-height:36px;padding:2px;flex:none}
 .ak-list{margin-top:12px;display:grid;gap:8px}
-.ak-dos summary{cursor:pointer;font:700 18px "Bebas Neue",sans-serif;color:var(--head);padding:4px 0}
+.ak-dos summary{cursor:pointer;font:700 1.125rem "Bebas Neue",sans-serif;color:var(--head);padding:4px 0}
 .ak-item{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;align-items:start;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--pan2);margin-top:6px}
 .ak-item.on{border-color:var(--acc)}
 .ak-item .acts{margin-top:6px}
@@ -415,164 +415,164 @@ dialog::backdrop{background:rgba(5,16,34,.6)}
 .mo-col button{width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;background:var(--c);border:2px solid rgba(255,255,255,.4);opacity:.3}
 .mo-col button[aria-pressed=true]{opacity:1;outline:3px solid var(--ink);outline-offset:1px}
 .mo-dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:-1px;border:1px solid rgba(255,255,255,.45)}
-.mo-notes{margin:12px 0 0;padding-left:18px;font-size:14px;color:var(--mut)}
+.mo-notes{margin:12px 0 0;padding-left:18px;font-size:0.875rem;color:var(--mut)}
 .mo-rpe{display:grid;gap:3px}.mo-rpe div{display:grid;grid-template-columns:36px 1fr;align-items:center;background:var(--c);color:#fff;border-radius:3px;padding:3px 8px;font-weight:600;text-shadow:0 1px 1px rgba(0,0,0,.45)}
 .mo-bt tbody tr{cursor:pointer}.mo-bt tbody tr:hover td{background:color-mix(in srgb,var(--acc) 12%,transparent)}
 .mo-fh{display:flex;gap:12px;align-items:center}.mo-fh .av{width:60px;height:60px}
 .mo-strip{display:grid;grid-template-columns:repeat(28,1fr);gap:2px}.mo-strip i{height:22px;border-radius:2px;border:1px solid var(--line)}
-.mo-hb{display:flex;gap:6px;align-items:flex-end;height:130px}.mo-hb div{flex:1;max-width:40px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}.mo-hb span{width:100%;border-radius:3px 3px 0 0;min-height:2px}.mo-hb b{font-size:12px}
+.mo-hb{display:flex;gap:6px;align-items:flex-end;height:130px}.mo-hb div{flex:1;max-width:40px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}.mo-hb span{width:100%;border-radius:3px 3px 0 0;min-height:2px}.mo-hb b{font-size:0.8125rem}
 .mo-lb div{background:var(--pitch)}
 th.c,td.c{text-align:center}
 body.kiosk-on{overflow:hidden}
-.kiosk{position:fixed;inset:0;z-index:60;background:#07152b;color:#fff;overflow:auto;padding:16px clamp(14px,4vw,48px) 40px;font-size:18px}
-.k-top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #264670;padding-bottom:10px;margin-bottom:14px}.k-top b{font:700 22px "Bebas Neue",sans-serif}.k-top span{color:#9aa4b4;flex:1}.k-top button{color:#c9d3e3;border-color:#264670}
+.kiosk{position:fixed;inset:0;z-index:60;background:#07152b;color:#fff;overflow:auto;padding:16px clamp(14px,4vw,48px) 40px;font-size:1.125rem}
+.k-top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #264670;padding-bottom:10px;margin-bottom:14px}.k-top b{font:700 1.375rem "Bebas Neue",sans-serif}.k-top span{color:#9aa4b4;flex:1}.k-top button{color:#c9d3e3;border-color:#264670}
 .k-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:900px;margin:0 auto 18px}
-.k-tabs button{min-height:56px;font-size:18px;font-weight:700;background:#0f2442;border:2px solid #264670;color:#c9d3e3;border-radius:12px}
+.k-tabs button{min-height:56px;font-size:1.125rem;font-weight:700;background:#0f2442;border:2px solid #264670;color:#c9d3e3;border-radius:12px}
 .k-tabs button[aria-selected=true]{background:#13325e;border-color:#4d8bf0;color:#fff}
 .k-head{text-align:center;max-width:900px;margin:0 auto 14px}.k-head h2{font-size:clamp(28px,4vw,40px);color:#fff;margin:8px 0 2px}.k-head p{margin:0;color:#9aa4b4;text-transform:capitalize}
-.k-chip{display:inline-block;border:1px solid #3a5a86;border-radius:999px;padding:3px 14px;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:#c9d3e3}
+.k-chip{display:inline-block;border:1px solid #3a5a86;border-radius:999px;padding:3px 14px;font-size:0.875rem;letter-spacing:.12em;text-transform:uppercase;color:#c9d3e3}
 .k-chip-a{border-color:#ff7a7f;color:#ff9da1;margin-right:6px}
 .k-prog{display:flex;align-items:center;gap:16px;max-width:900px;margin:0 auto 16px;background:#0f2442;border:1px solid #264670;border-radius:12px;padding:14px 18px}.k-prog span{color:#c9d3e3;white-space:nowrap}
-.k-prog i{flex:1;height:8px;border-radius:4px;background:#1b3558;overflow:hidden}.k-prog i b{display:block;height:100%;background:#1f9d55;border-radius:4px}.k-prog strong{font:700 22px Rubik,sans-serif;white-space:nowrap}
+.k-prog i{flex:1;height:8px;border-radius:4px;background:#1b3558;overflow:hidden}.k-prog i b{display:block;height:100%;background:#1f9d55;border-radius:4px}.k-prog strong{font:700 1.375rem Rubik,sans-serif;white-space:nowrap}
 .kiosk .k-names{max-width:900px;margin:0 auto;grid-template-columns:repeat(auto-fill,minmax(min(100%,130px),1fr));gap:8px}
-.kiosk .k-names button{min-height:54px;font-size:20px;padding:6px}
-@media(max-width:600px){.kiosk .k-names{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.kiosk .k-names button{min-height:46px;font-size:17px;padding:4px 2px}.kiosk .k-names button small{font-size:11px}}
+.kiosk .k-names button{min-height:54px;font-size:1.25rem;padding:6px}
+@media(max-width:600px){.kiosk .k-names{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.kiosk .k-names button{min-height:46px;font-size:1.0625rem;padding:4px 2px}.kiosk .k-names button small{font-size:0.8125rem}}
 .k-bar{position:sticky;top:-16px;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;background:#07152b;padding:6px 0 10px;max-width:900px;margin:0 auto}
-.k-bar-t b{display:block;font:700 23px "Bebas Neue",sans-serif;color:#fff;line-height:1.1}.k-bar-t span{font-size:14px;color:#9aa4b4}
-.k-bar strong{font:700 24px Rubik,sans-serif;color:#fff}
+.k-bar-t b{display:block;font:700 1.4375rem "Bebas Neue",sans-serif;color:#fff;line-height:1.1}.k-bar-t span{font-size:0.875rem;color:#9aa4b4}
+.k-bar strong{font:700 1.5rem Rubik,sans-serif;color:#fff}
 .k-bar i{grid-column:1/-1;height:6px;border-radius:3px;background:#1b3558;overflow:hidden}.k-bar i b{display:block;height:100%;background:#1f9d55}
-.k-tip{max-width:900px;margin:2px auto 10px;color:#c9d3e3;font-size:16px;font-weight:600}
-.k-atop{display:flex;align-items:center;gap:10px;margin-bottom:6px}.k-atop span{margin-left:auto;color:#c9d3e3;font:700 20px "Bebas Neue",sans-serif}
-.k-back2{background:none;border:1px solid #264670;color:#c9d3e3;min-height:40px;padding:4px 12px;font-size:15px}
+.k-tip{max-width:900px;margin:2px auto 10px;color:#c9d3e3;font-size:1rem;font-weight:600}
+.k-atop{display:flex;align-items:center;gap:10px;margin-bottom:6px}.k-atop span{margin-left:auto;color:#c9d3e3;font:700 1.25rem "Bebas Neue",sans-serif}
+.k-back2{background:none;border:1px solid #264670;color:#c9d3e3;min-height:40px;padding:4px 12px;font-size:0.9375rem}
 .k-dots{display:flex;gap:6px;margin:6px 0 2px}.k-dots i{flex:1;height:7px;border-radius:4px;background:#1b3558}.k-dots i.ok{background:#1f9d55}.k-dots i.on{background:#4d8bf0}
 @media(max-width:700px){
  .kiosk.k-fit{display:flex;flex-direction:column;overflow:hidden;height:100vh;height:100dvh;padding:10px 12px 12px}
- .k-fit .k-q{font-size:24px;margin:4px 0 8px;line-height:1.1}
+ .k-fit .k-q{font-size:1.5rem;margin:4px 0 8px;line-height:1.1}
  .k-fit .k-hint{display:none}
  .k-fit .k-opts{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:6px}
  .k-fit .k-opts>button{flex:1 1 0;min-height:0}
- .k-fit .k-met button{padding:4px 12px;justify-content:center}.k-fit .k-met b{font-size:20px}.k-fit .k-met span{font-size:13px;line-height:1.2}
- .k-fit .k-rpe{gap:4px}.k-fit .k-rpe button{font-size:16px;padding:0 12px}.k-fit .k-rpe b{font-size:22px}
- .k-fit .k-ho button{flex-direction:row;justify-content:flex-start;gap:12px}.k-fit .k-ho span{font-size:30px}.k-fit .k-ho b{font-size:18px}
- .k-fit .k-why button{font-size:17px}.k-fit .k-why button span{font-size:24px}
+ .k-fit .k-met button{padding:4px 12px;justify-content:center}.k-fit .k-met b{font-size:1.25rem}.k-fit .k-met span{font-size:0.8125rem;line-height:1.2}
+ .k-fit .k-rpe{gap:4px}.k-fit .k-rpe button{font-size:1rem;padding:0 12px}.k-fit .k-rpe b{font-size:1.375rem}
+ .k-fit .k-ho button{flex-direction:row;justify-content:flex-start;gap:12px}.k-fit .k-ho span{font-size:1.875rem}.k-fit .k-ho b{font-size:1.125rem}
+ .k-fit .k-why button{font-size:1.0625rem}.k-fit .k-why button span{font-size:1.5rem}
  .k-fit .k-act{margin-top:8px}.k-fit .k-act button{width:100%;min-height:52px}
 }.k-names button{flex-direction:column;gap:2px;border-radius:12px}
-.k-names button:disabled{opacity:.55;cursor:default}.k-names button small{font:600 14px Rubik,sans-serif;color:#7ee2a8}
+.k-names button:disabled{opacity:.55;cursor:default}.k-names button small{font:600 0.875rem Rubik,sans-serif;color:#7ee2a8}
 .k-note{max-width:900px;margin:0 auto;text-align:center;padding:30px;border:1px dashed #3a5a86;border-radius:12px;color:#c9d3e3}
 .k-foot{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px auto 0;max-width:900px}
 .k-admin{background:none;border:1px solid #3a5a86;color:#c9d3e3;border-radius:999px;padding:8px 20px}
-.k-adm{display:grid;gap:14px;max-width:900px;margin:0 auto}.k-adm section{background:#0f2442;border:1px solid #264670;border-radius:12px;padding:14px 16px}.k-adm h3{color:#fff;margin:0 0 10px;font-size:22px}.k-adm label{color:#9aa4b4}.k-adm p{margin:4px 0}
-.k-row{display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,2fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #1b3558}.k-row span{color:#c9d3e3;font-size:16px}
-@media(max-width:600px){.k-tabs button{font-size:14px;min-height:50px;padding:4px}.k-row{grid-template-columns:1fr}.k-prog{flex-wrap:wrap}}
+.k-adm{display:grid;gap:14px;max-width:900px;margin:0 auto}.k-adm section{background:#0f2442;border:1px solid #264670;border-radius:12px;padding:14px 16px}.k-adm h3{color:#fff;margin:0 0 10px;font-size:1.375rem}.k-adm label{color:#9aa4b4}.k-adm p{margin:4px 0}
+.k-row{display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,2fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #1b3558}.k-row span{color:#c9d3e3;font-size:1rem}
+@media(max-width:600px){.k-tabs button{font-size:0.875rem;min-height:50px;padding:4px}.k-row{grid-template-columns:1fr}.k-prog{flex-wrap:wrap}}
 .k-top span{min-width:120px}@media(max-width:600px){.k-top span{order:3;flex-basis:100%}}
 .k-q{font-size:clamp(28px,4.5vw,44px);margin:10px 0 8px;color:#fff}
-.k-sub{color:#9aa4b4;margin:0 0 14px;font-size:17px}
+.k-sub{color:#9aa4b4;margin:0 0 14px;font-size:1.0625rem}
 .k-names{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:10px}
-.k-names button{min-height:76px;font:700 24px "Bebas Neue",sans-serif;background:#12305a;border-color:#264670;color:#fff}
+.k-names button{min-height:76px;font:700 1.5rem "Bebas Neue",sans-serif;background:#12305a;border-color:#264670;color:#fff}
 .k-names button.done{background:#0e3d2a;border-color:#1f9d55}
 .k-met{display:grid;gap:10px}.k-met button{flex-direction:column;align-items:flex-start;text-align:left;min-height:84px;background:var(--c);border:0;color:#fff;padding:12px 18px;text-shadow:0 1px 2px rgba(0,0,0,.5)}
-.k-met b{font:700 26px "Bebas Neue",sans-serif}.k-met span{font-weight:500}
+.k-met b{font:700 1.625rem "Bebas Neue",sans-serif}.k-met span{font-weight:500}
 .k-met [data-k="mc:jaune"]{color:#1b1300;text-shadow:none}
-.k-why{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px}.k-why button{min-height:70px;font-size:20px;background:#12305a;color:#fff;justify-content:flex-start;gap:10px}.k-why button span{font-size:30px}.k-why button[aria-pressed=true]{background:var(--acc);border-color:#fff}
-.k-ho{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.k-ho button{flex-direction:column;min-height:150px;background:#12305a;border:3px solid var(--c);color:#fff;gap:8px}.k-ho span{font-size:54px;line-height:1}.k-ho b{font-size:19px}
+.k-why{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px}.k-why button{min-height:70px;font-size:1.25rem;background:#12305a;color:#fff;justify-content:flex-start;gap:10px}.k-why button span{font-size:1.875rem}.k-why button[aria-pressed=true]{background:var(--acc);border-color:#fff}
+.k-ho{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.k-ho button{flex-direction:column;min-height:150px;background:#12305a;border:3px solid var(--c);color:#fff;gap:8px}.k-ho span{font-size:3.375rem;line-height:1}.k-ho b{font-size:1.1875rem}
 .k-ho button[aria-pressed=true]{background:var(--c)}
-@media(max-width:700px){.k-ho{grid-template-columns:1fr}.k-ho button{flex-direction:row;min-height:70px;justify-content:flex-start}.k-ho span{font-size:36px}}
-.k-rpe{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px}.k-rpe button{justify-content:flex-start;gap:14px;min-height:58px;background:var(--c);border:0;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45);font-size:20px}.k-rpe b{font:800 30px "Bebas Neue",sans-serif;min-width:34px}
+@media(max-width:700px){.k-ho{grid-template-columns:1fr}.k-ho button{flex-direction:row;min-height:70px;justify-content:flex-start}.k-ho span{font-size:2.25rem}}
+.k-rpe{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px}.k-rpe button{justify-content:flex-start;gap:14px;min-height:58px;background:var(--c);border:0;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45);font-size:1.25rem}.k-rpe b{font:800 1.875rem "Bebas Neue",sans-serif;min-width:34px}
 .k-back{margin-top:18px;background:none;color:#c9d3e3;border-color:#264670}
-.k-act{margin-top:14px}.k-act button{min-width:200px;min-height:60px;font-size:22px}
-.k-merci{text-align:center;padding-top:10vh}.k-merci div{font-size:90px}.k-merci h2{font-size:44px;color:#fff}
-.k-pin{display:flex;gap:10px;flex-wrap:wrap;max-width:520px}.k-pin input{flex:1 1 200px;font-size:28px;min-height:60px;text-align:center;letter-spacing:.3em}
+.k-act{margin-top:14px}.k-act button{min-width:200px;min-height:60px;font-size:1.375rem}
+.k-merci{text-align:center;padding-top:10vh}.k-merci div{font-size:5.625rem}.k-merci h2{font-size:2.75rem;color:#fff}
+.k-pin{display:flex;gap:10px;flex-wrap:wrap;max-width:520px}.k-pin input{flex:1 1 200px;font-size:1.75rem;min-height:60px;text-align:center;letter-spacing:.3em}
 .cal .vac{background:color-mix(in srgb,#f2b705 13%,transparent)}
-.vacl{display:block;font-size:11px;line-height:1.15;font-weight:700;color:var(--warn);margin:1px 0 2px}
+.vacl{display:block;font-size:0.8125rem;line-height:1.15;font-weight:700;color:var(--warn);margin:1px 0 2px}
 .vac-leg{display:inline-block;padding:1px 8px;border-radius:3px;background:color-mix(in srgb,#f2b705 20%,transparent);border:1px solid color-mix(in srgb,#f2b705 45%,transparent)}
 .mo-warn{margin:10px 14px 0;padding:10px 12px;border:1px solid var(--warn);border-radius:6px;background:color-mix(in srgb,var(--warn) 12%,transparent);display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
 @media(max-width:600px){.vacl{display:none}}
 .pr-seg{display:flex;flex-wrap:wrap;gap:4px}
-.pr-seg button{min-height:36px;padding:4px 9px;font-size:13px;border-left:4px solid var(--c)}
+.pr-seg button{min-height:36px;padding:4px 9px;font-size:0.8125rem;border-left:4px solid var(--c)}
 .pr-seg button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
 .chip.cx,.ev.cx b{text-decoration:line-through;opacity:.55}
-@media(max-width:600px){.pr-seg button{flex:1 1 30%;padding:4px 4px;font-size:12px}#prTab .stack td::before{display:none}#prTab .stack td{display:block;padding:3px 0}#prTab .stack tr{padding-block:8px}}
-.pr-inj{display:inline-block;font-size:13px;font-weight:600;color:#c9b2ff}
-.pr-dur{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}.pr-dur label{margin:0}.pr-dur select{width:auto;min-height:36px;padding:4px 8px;font-size:14px}.pr-dur input{width:auto;min-height:36px;padding:4px 8px;font-size:14px}
+@media(max-width:600px){.pr-seg button{flex:1 1 30%;padding:4px 4px;font-size:0.8125rem}#prTab .stack td::before{display:none}#prTab .stack td{display:block;padding:3px 0}#prTab .stack tr{padding-block:8px}}
+.pr-inj{display:inline-block;font-size:0.8125rem;font-weight:600;color:#c9b2ff}
+.pr-dur{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}.pr-dur label{margin:0}.pr-dur select{width:auto;min-height:36px;padding:4px 8px;font-size:0.875rem}.pr-dur input{width:auto;min-height:36px;padding:4px 8px;font-size:0.875rem}
 .jr-head h2{font-size:clamp(30px,6vw,44px);color:var(--head);margin:8px 0 4px}
 .jr-chip{color:var(--mut);border-color:var(--line)}
-.jr-obj{font-size:18px;margin:4px 0 0}
-.jr-ex .ph h3{display:flex;align-items:center;gap:10px;font-size:24px}
-.jr-n{display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;font-size:20px}
-.jr-t{font-size:14px;color:var(--mut)}
+.jr-obj{font-size:1.125rem;margin:4px 0 0}
+.jr-ex .ph h3{display:flex;align-items:center;gap:10px;font-size:1.5rem}
+.jr-n{display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;font-size:1.25rem}
+.jr-t{font-size:0.875rem;color:var(--mut)}
 .jr-sch{display:block;width:100%;height:auto;border-radius:6px;margin:4px 0 10px}
-.jr-l{font-size:17px;line-height:1.5;margin:8px 0 0}
+.jr-l{font-size:1.0625rem;line-height:1.5;margin:8px 0 0}
 .jr-note{background:color-mix(in srgb,var(--warn) 12%,transparent);border-left:3px solid var(--warn);padding:6px 10px;border-radius:4px}
 #v-jour{max-width:900px;margin:0 auto}
 .mstar{margin-left:4px;font-size:1.05em;text-shadow:0 0 2px rgba(0,0,0,.6)}
 .cv-img{display:block;width:100%;max-width:420px;height:auto;border-radius:8px;border:1px solid var(--line);margin:0 auto}
-.cv-txt{white-space:pre-wrap;font:15px/1.5 Rubik,sans-serif;background:var(--pan2);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:4px 0 0}
+.cv-txt{white-space:pre-wrap;font:0.9375rem/1.5 Rubik,sans-serif;background:var(--pan2);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:4px 0 0}
 .bl-grid{grid-template-columns:minmax(280px,360px) 1fr}
 .bl-prev{overflow:auto;border-radius:6px}
-.bl{background:#fff;color:#16202e;font:13px/1.45 "DM Sans",Arial,sans-serif;max-width:794px;margin:0 auto;box-shadow:0 4px 24px rgba(0,0,0,.35);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bl{background:#fff;color:#16202e;font:0.8125rem/1.45 "DM Sans",Arial,sans-serif;max-width:794px;margin:0 auto;box-shadow:0 4px 24px rgba(0,0,0,.35);-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .bl *{box-sizing:border-box}
 .bl-hd{background:#0d2a4c;color:#fff;padding:26px 34px 22px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:6px solid #b8202a}
-.bl-hd .t{font:800 40px/0.95 Syne,"Arial Black",sans-serif;letter-spacing:-1px}
-.bl-hd .s{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;opacity:.85;margin-top:8px}
+.bl-hd .t{font:800 2.5rem/0.95 Syne,"Arial Black",sans-serif;letter-spacing:-0.077em}
+.bl-hd .s{font-size:0.75rem;letter-spacing:0.179em;text-transform:uppercase;opacity:.85;margin-top:8px}
 .bl-hd svg{width:54px;height:54px;flex:none}
 .bl-id{display:flex;gap:20px;align-items:center;padding:22px 34px 8px}
-.bl-ph{width:92px;height:92px;border-radius:50%;flex:none;object-fit:cover;border:4px solid var(--pc,#7b8494);background:#e8edf4;display:grid;place-items:center;font:800 32px Syne,sans-serif;color:#0d2a4c}
-.bl-nm{font:800 30px/1.05 Syne,"Arial Black",sans-serif;color:#0d2a4c;letter-spacing:-.5px}
+.bl-ph{width:92px;height:92px;border-radius:50%;flex:none;object-fit:cover;border:4px solid var(--pc,#6d7583);background:#e8edf4;display:grid;place-items:center;font:800 2rem Syne,sans-serif;color:#0d2a4c}
+.bl-nm{font:800 1.875rem/1.05 Syne,"Arial Black",sans-serif;color:#0d2a4c;letter-spacing:-0.038em}
 .bl-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.bl-chips span{font-size:11.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border:1.5px solid #c9d1dc;border-radius:30px;padding:3px 10px;color:#3a4657}
+.bl-chips span{font-size:0.75rem;font-weight:700;letter-spacing:0.077em;text-transform:uppercase;border:1.5px solid #c9d1dc;border-radius:30px;padding:3px 10px;color:#3a4657}
 .bl-chips .pc{background:var(--pc);border-color:var(--pc);color:var(--pt,#fff)}
 .bl-kpi{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:14px 34px 4px;border-top:2px solid #0d2a4c;border-bottom:2px solid #0d2a4c}
 .bl-kpi div{padding:12px 10px;border-left:1px solid #d6dce5}.bl-kpi div:first-child{border-left:0}
-.bl-kpi b{display:block;font:800 26px/1 Syne,sans-serif;color:#0d2a4c;white-space:nowrap}.bl-kpi b small{font:700 14px "DM Sans",sans-serif;margin-left:2px}
-.bl-kpi span{display:block;font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:#6a7484;margin-top:6px;font-weight:700}
+.bl-kpi b{display:block;font:800 1.625rem/1 Syne,sans-serif;color:#0d2a4c;white-space:nowrap}.bl-kpi b small{font:700 0.875rem "DM Sans",sans-serif;margin-left:2px}
+.bl-kpi span{display:block;font-size:0.75rem;letter-spacing:0.115em;text-transform:uppercase;color:#6a7484;margin-top:6px;font-weight:700}
 .bl-sec{padding:14px 34px 0;break-inside:avoid}
-.bl-h{display:flex;align-items:baseline;gap:10px;font:800 17px Syne,sans-serif;color:#0d2a4c;text-transform:uppercase;letter-spacing:.5px;margin:0 0 8px}
+.bl-h{display:flex;align-items:baseline;gap:10px;font:800 1.0625rem Syne,sans-serif;color:#0d2a4c;text-transform:uppercase;letter-spacing:0.038em;margin:0 0 8px}
 .bl-h::before{content:"";width:18px;height:5px;background:#b8202a;align-self:center}
-.bl-h em{font:500 12px "DM Sans",sans-serif;color:#6a7484;font-style:normal;text-transform:none;letter-spacing:0;margin-left:auto}
+.bl-h em{font:500 0.75rem "DM Sans",sans-serif;color:#6a7484;font-style:normal;text-transform:none;letter-spacing:0;margin-left:auto}
 .bl-bar{display:flex;height:16px;border-radius:3px;overflow:hidden;background:#eef1f5}
 .bl-bar i{display:block;height:100%}
-.bl-leg{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:7px;font-size:12px;color:#3a4657}.bl-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
-.bl table{width:100%;border-collapse:collapse;font-size:12px}
-.bl th{font-size:10px;letter-spacing:1.3px;text-transform:uppercase;color:#6a7484;text-align:left;font-weight:700;padding:4px 6px;border-bottom:1.5px solid #0d2a4c}
+.bl-leg{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:7px;font-size:0.75rem;color:#3a4657}.bl-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.bl table{width:100%;border-collapse:collapse;font-size:0.75rem}
+.bl th{font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:#6a7484;text-align:left;font-weight:700;padding:4px 6px;border-bottom:1.5px solid #0d2a4c}
 .bl tr{background:none!important}.bl td{padding:5px 6px;border-bottom:1px solid #e3e7ee}.bl .r{text-align:right}.bl .up{color:#13894a;font-weight:700}.bl .dn{color:#c0262c;font-weight:700}
 .bl .mut{color:#6a7484}
 .bl-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .bl-box{border:1.5px solid #d6dce5;border-radius:6px;padding:10px 12px;min-height:74px;white-space:pre-wrap}
-.bl-box b{display:block;font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:#b8202a;margin-bottom:4px}
-.bl-mot{border-left:5px solid #b8202a;background:#f3f5f9;padding:12px 16px;font-style:italic;font-size:14px;white-space:pre-wrap}
+.bl-box b{display:block;font-size:0.75rem;letter-spacing:0.115em;text-transform:uppercase;color:#b8202a;margin-bottom:4px}
+.bl-mot{border-left:5px solid #b8202a;background:#f3f5f9;padding:12px 16px;font-style:italic;font-size:0.875rem;white-space:pre-wrap}
 .bl-hd2{padding:12px 0 10px;border-bottom-width:4px;margin:0 -34px;padding-left:34px}
-.bl-educ{padding:14px 34px 0;margin:0;font-size:13px;color:#3a4657}
+.bl-educ{padding:14px 34px 0;margin:0;font-size:0.8125rem;color:#3a4657}
 .bl+.bl{margin-top:24px}
-.bl-sig{display:flex;justify-content:space-between;gap:20px;padding:18px 34px 0;font-size:12px;color:#3a4657}
+.bl-sig{display:flex;justify-content:space-between;gap:20px;padding:18px 34px 0;font-size:0.75rem;color:#3a4657}
 .bl-sig div{flex:1;border-top:1px solid #9aa4b4;padding-top:6px}
-.bl-ft{display:flex;justify-content:space-between;padding:16px 34px 20px;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#9aa4b4}
-@media screen and (max-width:900px){.bl-grid{grid-template-columns:1fr}.bl{font-size:12px}.bl-kpi{grid-template-columns:repeat(3,1fr)}.bl-kpi div:nth-child(4){border-left:0}.bl-2{grid-template-columns:1fr}.bl-hd .t{font-size:30px}}
+.bl-ft{display:flex;justify-content:space-between;padding:16px 34px 20px;font-size:0.75rem;color:#5b6576!important;letter-spacing:0.115em;text-transform:uppercase;color:#9aa4b4}
+@media screen and (max-width:900px){.bl-grid{grid-template-columns:1fr}.bl{font-size:0.75rem}.bl-kpi{grid-template-columns:repeat(3,1fr)}.bl-kpi div:nth-child(4){border-left:0}.bl-2{grid-template-columns:1fr}.bl-hd .t{font-size:1.875rem}}
 .ev-grid{grid-template-columns:minmax(320px,1fr) minmax(320px,1fr)}
-.ev-leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;padding-top:8px}.ev-leg span{white-space:nowrap}
-.ev-n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:4px;background:var(--c);color:#fff;font:700 13px Rubik,sans-serif;margin-right:4px}
+.ev-leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:0.8125rem;padding-top:8px}.ev-leg span{white-space:nowrap}
+.ev-n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:4px;background:var(--c);color:#fff;font:700 0.8125rem Rubik,sans-serif;margin-right:4px}
 .ev-names{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;margin-bottom:14px}
-.ev-names button{min-height:40px;padding:4px 8px;font-size:14px;justify-content:space-between;gap:6px;border-left:4px solid var(--pc,#7b8494)}
+.ev-names button{min-height:40px;padding:4px 8px;font-size:0.875rem;justify-content:space-between;gap:6px;border-left:4px solid var(--pc,#6d7583)}
 .ev-names button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
-.ev-names small{font-size:11px;opacity:.75;font-weight:500}
-.ev-dom{margin-top:12px}.ev-dom h4{margin:0 0 6px;display:flex;justify-content:space-between;align-items:baseline;font:700 18px "Bebas Neue";letter-spacing:.5px;color:var(--head)}
+.ev-names small{font-size:0.8125rem;opacity:.75;font-weight:500}
+.ev-dom{margin-top:12px}.ev-dom h4{margin:0 0 6px;display:flex;justify-content:space-between;align-items:baseline;font:700 1.125rem "Bebas Neue";letter-spacing:0.038em;color:var(--head)}
 .ev-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}
-.ev-row span{flex:1;font-size:15px}
-.ev-b{display:flex;gap:4px}.ev-b button{min-height:38px;min-width:38px;padding:0;font:700 16px Rubik,sans-serif}
+.ev-row span{flex:1;font-size:0.9375rem}
+.ev-b{display:flex;gap:4px}.ev-b button{min-height:38px;min-width:38px;padding:0;font:700 1rem Rubik,sans-serif}
 .ev-b button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
 .ev-nav{display:flex;justify-content:space-between;margin-top:14px;gap:8px}
 .ev-rank th[data-evs]{cursor:pointer;white-space:nowrap}.ev-rank th[data-evs]:hover{color:var(--acc)}
 .ev-c{display:inline-block;min-width:38px;text-align:center;border-radius:4px;padding:2px 6px;font-weight:700;color:#fff;background:var(--c)}
 .ev-grps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
 .ev-grps>div{border:1px solid var(--line);border-top:4px solid var(--c,var(--acc));border-radius:6px;padding:8px 10px;background:var(--pan2)}
-.ev-grps b{display:block;font:700 18px "Bebas Neue";margin-bottom:4px}.ev-grps li{font-size:14px;margin:2px 0}.ev-grps ul{margin:0;padding-left:18px}
+.ev-grps b{display:block;font:700 1.125rem "Bebas Neue";margin-bottom:4px}.ev-grps li{font-size:0.875rem;margin:2px 0}.ev-grps ul{margin:0;padding-left:18px}
 .gr-dom{margin-bottom:10px}.gr-dom textarea{min-height:110px}
 .bl-ev{display:grid;grid-template-columns:230px 1fr;gap:16px;align-items:start}
 .bl-ev svg{width:230px;height:auto}
 .bl-evd{column-count:2;column-gap:18px}
 .bl-evd div{break-inside:avoid;margin-bottom:8px}
-.bl-evd b{display:flex;justify-content:space-between;font:800 11.5px Syne,sans-serif;color:#0d2a4c;text-transform:uppercase;border-bottom:1.5px solid #0d2a4c;padding-bottom:2px;margin-bottom:3px}
-.bl-evd p{display:flex;justify-content:space-between;gap:6px;margin:0;font-size:11px;line-height:1.75}
-.bl-evd p>span:last-child{white-space:nowrap}.bl-evd i{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:3px;font:700 10px "DM Sans",sans-serif;font-style:normal;color:#fff;margin-left:2px}
+.bl-evd b{display:flex;justify-content:space-between;font:800 0.75rem Syne,sans-serif;color:#0d2a4c;text-transform:uppercase;border-bottom:1.5px solid #0d2a4c;padding-bottom:2px;margin-bottom:3px}
+.bl-evd p{display:flex;justify-content:space-between;gap:6px;margin:0;font-size:0.75rem;line-height:1.75}
+.bl-evd p>span:last-child{white-space:nowrap}.bl-evd i{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:3px;font:700 0.75rem "DM Sans",sans-serif;font-style:normal;color:#fff;margin-left:2px}
 .bl-evd i.e{background:#eef1f5;color:#9aa4b4}
 @media screen and (max-width:900px){.ev-grid{grid-template-columns:1fr}.bl-ev{grid-template-columns:1fr}.bl-evd{column-count:1}}
 @page{size:A4;margin:10mm}
@@ -601,27 +601,27 @@ body.kiosk-on{overflow:hidden}
 <nav id="nav" aria-label="Sous-menu"></nav>
 <div class="t2r"><span id="sync">Connexion…</span><span id="syncM"></span><span id="who"></span><span id="role"></span><button class="sm ghost" id="inst" hidden></button><button class="sm ghost" id="logout" hidden>Se déconnecter</button></div>
 </header>
-<div class="main">
+<div class="main" role="main">
 <h1 id="vt" class="sr">Vue d’ensemble</h1>
 <div id="toast" role="status"></div>
 
 <!-- ============ BUREAU ============ -->
 <section class="view" id="v-accueil">
 <div class="desk">
-<div class="panel cmsg"><div class="ph"><h3>Messages</h3></div>
+<div class="panel cmsg"><div class="ph"><h3 aria-level="2">Messages</h3></div>
 <div class="pb" style="padding-bottom:0"><div class="seg" id="mF" role="group" aria-label="Filtrer les messages"><button type="button" data-f="all">Tous</button><button type="button" data-f="al">Alertes <span class="c"></span></button><button type="button" data-f="ev">À venir <span class="c"></span></button><button type="button" data-f="se">Séances &amp; RPE</button><button type="button" data-f="sh">Partage</button></div></div>
 <div class="msgs" id="hMsg"></div></div>
 <div class="ccen">
-<div class="panel"><div class="ph"><h3><a href="#calendrier">À la une ›</a></h3></div><div class="une-b" id="hUne"></div><div class="dots" id="hDots"></div></div>
+<div class="panel"><div class="ph"><h3 aria-level="2"><a href="#calendrier">À la une ›</a></h3></div><div class="une-b" id="hUne"></div><div class="dots" id="hDots"></div></div>
 <div class="duo">
-<div class="panel"><div class="ph"><h3>Prochain match</h3><a href="#causerie" class="mut">Jour de match</a></div><div class="pb" id="hMatch"></div></div>
-<div class="panel"><div class="ph"><h3>Mes catégories</h3><a href="#effectif" class="mut">Effectif</a></div><div class="pb" id="hKpi"></div></div>
+<div class="panel"><div class="ph"><h3 aria-level="2">Prochain match</h3><a href="#causerie" class="mut">Jour de match</a></div><div class="pb" id="hMatch"></div></div>
+<div class="panel"><div class="ph"><h3 aria-level="2">Mes catégories</h3><a href="#effectif" class="mut">Effectif</a></div><div class="pb" id="hKpi"></div></div>
 </div>
-<div class="panel"><div class="ph"><h3>Calendrier</h3><a href="#calendrier" class="mut">Mois complet</a></div><div class="pb"><div class="wk2" id="hCal"></div></div></div>
+<div class="panel"><div class="ph"><h3 aria-level="2">Calendrier</h3><a href="#calendrier" class="mut">Mois complet</a></div><div class="pb"><div class="wk2" id="hCal"></div></div></div>
 </div>
 <div class="cright">
-<div class="panel"><div class="ph"><h3>Programme</h3><a href="#calendrier" class="mut">Ajouter</a></div><div id="hProg"></div></div>
-<div class="panel"><div class="ph"><h3>Charge des joueurs</h3><select id="hG" class="gsel all" aria-label="Catégorie"></select></div><div id="hTab"></div>
+<div class="panel"><div class="ph"><h3 aria-level="2">Programme</h3><a href="#calendrier" class="mut">Ajouter</a></div><div id="hProg"></div></div>
+<div class="panel"><div class="ph"><h3 aria-level="2">Charge des joueurs</h3><select id="hG" class="gsel all" aria-label="Catégorie"></select></div><div id="hTab"></div>
 <div class="lgd"><span><i style="background:var(--blue)"></i>Sous-charge (ACWR &lt; 0,8)</span><span><i style="background:var(--ok)"></i>Zone optimale</span><span><i style="background:var(--warn)"></i>Vigilance (1,3 à 1,5)</span><span><i style="background:var(--red)"></i>Risque (&gt; 1,5)</span></div></div>
 </div>
 </div>
@@ -638,7 +638,7 @@ body.kiosk-on{overflow:hidden}
 <section class="view" id="v-seances">
 <p class="intro">Ajoute les exercices depuis <a href="#mabiblio">Ma bibliothèque</a> (bouton « + Séance »), puis ajuste durées et consignes.</p>
 <div class="grid2">
-<div class="panel"><div class="ph"><h3>Concevoir une séance</h3></div><div class="pb">
+<div class="panel"><div class="ph"><h3 aria-level="2">Concevoir une séance</h3></div><div class="pb">
 <div class="row">
 <div><label for="sDate">Date</label><input type="date" id="sDate"></div>
 <div><label for="sGroupe">Groupe</label><select id="sGroupe" class="gsel"></select></div>
@@ -653,7 +653,7 @@ body.kiosk-on{overflow:hidden}
 <div><label for="sRd">Minutes par atelier</label><input id="sRd" type="number" min="1" max="60" inputmode="numeric" placeholder="12"></div>
 </div>
 <div id="sRotT"></div>
-<h3 style="margin:18px 0 10px">Déroulé</h3>
+<h3 aria-level="2" style="margin:18px 0 10px">Déroulé</h3>
 <div id="sBlocs"></div>
 <div class="total"><span class="mut">Durée totale</span><span><span class="num" id="sTot">0</span> min</span></div>
 <div class="row" style="margin-top:14px">
@@ -661,14 +661,14 @@ body.kiosk-on{overflow:hidden}
 <button id="sNew" class="ghost">Nouvelle séance</button>
 </div>
 </div></div>
-<div class="panel"><div class="ph"><h3>Séances enregistrées</h3><select id="sFilt" class="gsel all" style="width:auto"></select></div><div id="sList"></div></div>
+<div class="panel"><div class="ph"><h3 aria-level="2">Séances enregistrées</h3><select id="sFilt" class="gsel all" style="width:auto" aria-label="Filtrer les séances par catégorie"></select></div><div id="sList"></div></div>
 </div>
 </section>
 
 <!-- ============ MA BIBLIOTHÈQUE ============ -->
 <section class="view" id="v-mabiblio">
 <div class="grid2">
-<div class="panel"><div class="ph"><h3 id="xFormT">Nouvel exercice</h3></div><div class="pb">
+<div class="panel"><div class="ph"><h3 aria-level="2" id="xFormT">Nouvel exercice</h3></div><div class="pb">
 <div class="row">
 <div style="flex-basis:100%"><label for="xNom">Nom</label><input id="xNom"></div>
 <div><label for="xPh">Phase</label><select id="xPh"></select></div>
@@ -684,7 +684,7 @@ body.kiosk-on{overflow:hidden}
 </div>
 <div class="row" style="margin-top:12px"><button class="pri" id="xSave">Ajouter à ma bibliothèque</button><button class="ghost" id="xCancel">Annuler</button></div>
 </div></div>
-<div class="panel"><div class="ph"><h3>Mes exercices</h3><input id="mQ" type="search" placeholder="Rechercher" aria-label="Rechercher dans ma bibliothèque" style="width:auto;flex:0 1 220px"></div><div class="pb"><div id="mCards" class="cards" style="grid-template-columns:minmax(0,1fr)"></div></div></div>
+<div class="panel"><div class="ph"><h3 aria-level="2">Mes exercices</h3><input id="mQ" type="search" placeholder="Rechercher" aria-label="Rechercher dans ma bibliothèque" style="width:auto;flex:0 1 220px"></div><div class="pb"><div id="mCards" class="cards" style="grid-template-columns:minmax(0,1fr)"></div></div></div>
 </div>
 </section>
 
@@ -699,35 +699,35 @@ body.kiosk-on{overflow:hidden}
 
 <div data-mop="meteo">
 <div class="grid2">
-<div class="panel"><div class="ph"><h3>Météo du groupe</h3><span class="save-st" id="moMSt"></span></div><div id="moMTab"></div></div>
-<div class="panel"><div class="ph"><h3>« Comment te sens-tu aujourd'hui ? »</h3></div><div class="pb" id="moMLeg"></div></div>
+<div class="panel"><div class="ph"><h3 aria-level="2">Météo du groupe</h3><span class="save-st" id="moMSt"></span></div><div id="moMTab"></div></div>
+<div class="panel"><div class="ph"><h3 aria-level="2">« Comment te sens-tu aujourd'hui ? »</h3></div><div class="pb" id="moMLeg"></div></div>
 </div></div>
 
 <div data-mop="hooper" hidden>
 <div class="grid2">
-<div class="panel"><div class="ph"><h3>Questionnaire de Hooper</h3><span class="save-st" id="moHSt"></span></div>
+<div class="panel"><div class="ph"><h3 aria-level="2">Questionnaire de Hooper</h3><span class="save-st" id="moHSt"></span></div>
 <div class="pb row" style="padding-bottom:0"><div><label for="moHCtx">Avant</label><select id="moHCtx"><option>Match</option><option>Entraînement</option></select></div></div>
 <div id="moHTab"></div></div>
-<div class="panel"><div class="ph"><h3>Les questions</h3></div><div class="pb" id="moHLeg"></div></div>
+<div class="panel"><div class="ph"><h3 aria-level="2">Les questions</h3></div><div class="pb" id="moHLeg"></div></div>
 </div></div>
 
 <div data-mop="rpe" hidden>
 <div class="grid2">
-<div class="panel"><div class="ph"><h3>RPE de la séance</h3><span class="save-st" id="moRSt"></span></div>
+<div class="panel"><div class="ph"><h3 aria-level="2">RPE de la séance</h3><span class="save-st" id="moRSt"></span></div>
 <div class="pb row" style="padding-bottom:0"><div><label for="moRType">Type</label><select id="moRType"><option>Entraînement</option><option>Match</option></select></div><div><label for="moRDur">Durée (min)</label><input id="moRDur" type="number" min="1" max="300" inputmode="numeric" placeholder="75"></div></div>
 <div id="moRMiss"></div><div id="moRTab"></div></div>
 <div>
-<div class="panel"><div class="ph"><h3>Échelle RPE CR10 (Foster)</h3></div><div class="pb" id="moRLeg"></div></div>
-<div class="panel"><div class="ph"><h3>Charge moyenne du groupe · 28 jours</h3></div><div class="pb">
+<div class="panel"><div class="ph"><h3 aria-level="2">Échelle RPE CR10 (Foster)</h3></div><div class="pb" id="moRLeg"></div></div>
+<div class="panel"><div class="ph"><h3 aria-level="2">Charge moyenne du groupe · 28 jours</h3></div><div class="pb">
 <div class="bars" id="rBars"></div><div class="bax" id="rBax"></div>
 <p class="mut" style="margin:8px 0 0"><span class="dot" style="--c:var(--acc)"></span>match · <span class="dot" style="--c:var(--pitch)"></span>entraînement</p></div></div>
 </div>
 </div></div>
 
 <div data-mop="bilan" hidden>
-<div class="panel"><div class="ph"><h3 id="moBT">Bilan du groupe</h3><span class="mut">Touche un joueur pour ouvrir sa fiche</span></div><div id="moBTab"></div>
+<div class="panel"><div class="ph"><h3 aria-level="2" id="moBT">Bilan du groupe</h3><span class="mut">Touche un joueur pour ouvrir sa fiche</span></div><div id="moBTab"></div>
 <p class="mut" style="padding:0 14px 12px;margin:8px 0 0">ACWR = charge 7 j ÷ moyenne hebdo sur 28 j : zone favorable ≈ 0,8–1,3, vigilance au-delà de 1,5. Repères indicatifs, issus surtout d'études adultes : chez les jeunes, suis surtout l'évolution de chaque joueur.</p></div>
-<div class="panel"><div class="ph"><h3>Fiche joueur</h3><select id="moJ" aria-label="Joueur" style="width:auto;flex:0 1 260px"></select></div><div class="pb" id="moFiche"></div></div>
+<div class="panel"><div class="ph"><h3 aria-level="2">Fiche joueur</h3><select id="moJ" aria-label="Joueur" style="width:auto;flex:0 1 260px"></select></div><div class="pb" id="moFiche"></div></div>
 </div>
 </section>
 
@@ -735,12 +735,12 @@ body.kiosk-on{overflow:hidden}
 <section class="view" id="v-calendrier">
 <div class="grid2">
 <div class="panel"><div class="pb">
-<div class="calh"><button class="sm" id="cPrev" aria-label="Mois précédent">‹</button><h3 id="cMonth"></h3><button class="sm" id="cToday">Aujourd'hui</button><button class="sm" id="cNext" aria-label="Mois suivant">›</button></div>
+<div class="calh"><button class="sm" id="cPrev" aria-label="Mois précédent">‹</button><h3 aria-level="2" id="cMonth"></h3><button class="sm" id="cToday">Aujourd'hui</button><button class="sm" id="cNext" aria-label="Mois suivant">›</button></div>
 <div class="cal" id="cGrid"></div>
 <p class="mut"><span class="chip t-Entraînement" style="display:inline-block">Entraînement</span> <span class="chip t-Match" style="display:inline-block">Match</span> <span class="chip t-Plateau" style="display:inline-block">Plateau</span> <span class="chip t-Tournoi" style="display:inline-block">Tournoi</span> <span class="chip t-Séance" style="display:inline-block">Séance prévue</span> <span class="vac-leg">Vacances scolaires (zone A)</span></p>
 </div></div>
 <div>
-<div class="panel"><div class="ph"><h3 id="cFormT">Ajouter un événement</h3><button class="sm pri" id="pOpen">Planifier des séances</button></div><div class="pb">
+<div class="panel"><div class="ph"><h3 aria-level="2" id="cFormT">Ajouter un événement</h3><button class="sm pri" id="pOpen">Planifier des séances</button></div><div class="pb">
 <div class="row">
 <div style="flex-basis:100%"><label for="eTitre">Intitulé</label><input id="eTitre" placeholder="Ex. Match contre …"></div>
 <div><label for="eType">Type</label><select id="eType"><option>Entraînement</option><option>Match</option><option>Plateau</option><option>Tournoi</option><option>Tests</option><option>Réunion</option></select></div>
@@ -752,7 +752,7 @@ body.kiosk-on{overflow:hidden}
 </div>
 <div class="row" style="margin-top:12px"><button class="pri" id="eSave">Enregistrer</button><button class="ghost" id="eCancel">Annuler</button></div>
 </div></div>
-<div class="panel"><div class="ph"><h3 id="cDayT">À venir</h3></div><div id="cList"></div></div>
+<div class="panel"><div class="ph"><h3 aria-level="2" id="cDayT">À venir</h3></div><div id="cList"></div></div>
 </div>
 </div>
 </section>
@@ -821,19 +821,19 @@ body.kiosk-on{overflow:hidden}
 </div>
 <div class="pb" style="padding-top:0"><div class="seg mo-tabs" role="tablist" aria-label="Présences"><button role="tab" data-prt="appel">Appel</button><button role="tab" data-prt="stats">Statistiques</button></div></div></div>
 <div data-prp="appel">
-<div class="panel"><div class="ph"><h3 id="prT">Appel</h3><span class="save-st" id="prSt"></span></div>
+<div class="panel"><div class="ph"><h3 aria-level="2" id="prT">Appel</h3><span class="save-st" id="prSt"></span></div>
 <div class="pb" style="padding-bottom:0"><p class="mut" id="prInfo" style="margin:0 0 10px"></p><div class="acts"><button class="sm" id="prAll">Tous les « sans statut » présents</button><button class="sm danger ghost" id="prCx">Séance annulée</button></div></div>
 <div id="prTab"></div>
 <p class="mut" style="padding:0 14px 12px;margin:8px 0 0">Un joueur qui a répondu à un questionnaire ce jour-là (Météo, RPE ou Avant-séance) est noté présent automatiquement. Ton choix passe toujours avant.</p></div>
 </div>
 <div data-prp="stats" hidden>
-<div class="panel"><div class="ph"><h3>Statistiques de présence</h3></div><div class="pb row">
+<div class="panel"><div class="ph"><h3 aria-level="2">Statistiques de présence</h3></div><div class="pb row">
 <div><label for="prA">Du</label><input type="date" id="prA"></div>
 <div><label for="prB">Au</label><input type="date" id="prB"></div>
 </div><div class="pb" style="padding-top:0"><div class="kpis" id="prK"></div></div>
 <div id="prSTab"></div>
 <p class="mut" style="padding:0 14px 12px;margin:8px 0 0">Séances faites = entraînements où l'appel a été fait (séances annulées et matchs exclus). Un retard compte comme une présence. Pour un joueur arrivé en cours de saison, le calcul part de sa première séance notée. « Hors justifiés » retire les absences excusées et les blessures.</p></div>
-<div class="panel"><div class="ph"><h3>Séances de la période</h3></div><div id="prDays"></div></div>
+<div class="panel"><div class="ph"><h3 aria-level="2">Séances de la période</h3></div><div id="prDays"></div></div>
 </div>
 </section>
 <section class="view" id="v-eval">
@@ -843,13 +843,13 @@ body.kiosk-on{overflow:hidden}
 <div><label>Échelle</label><div class="ev-leg" id="evLeg"></div></div>
 </div></div></div>
 <div class="grid2 ev-grid">
-<div class="panel"><div class="ph"><h3 id="evT">Noter un joueur</h3><span class="save-st" id="evSt"></span></div><div class="pb">
+<div class="panel"><div class="ph"><h3 aria-level="2" id="evT">Noter un joueur</h3><span class="save-st" id="evSt"></span></div><div class="pb">
 <div class="ev-names" id="evNames"></div>
 <div id="evForm"></div>
 </div></div>
 <div>
-<div class="panel"><div class="ph"><h3>Classement de la catégorie</h3><span class="mut" id="evCnt"></span></div><div class="pb"><div class="scroll" id="evRank"></div></div></div>
-<div class="panel"><div class="ph"><h3>Groupes de niveau</h3></div><div class="pb">
+<div class="panel"><div class="ph"><h3 aria-level="2">Classement de la catégorie</h3><span class="mut" id="evCnt"></span></div><div class="pb"><div class="scroll" id="evRank" tabindex="0" role="region" aria-label="Classement de la catégorie (défilable)"></div></div></div>
+<div class="panel"><div class="ph"><h3 aria-level="2">Groupes de niveau</h3></div><div class="pb">
 <div class="row"><div><label for="evNg">Nombre de groupes</label><select id="evNg"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></div>
 <div><label for="evMode">Type de groupes</label><select id="evMode"><option value="niv">Par niveau (homogènes)</option><option value="eq">Équilibrés (pour des équipes)</option></select></div>
 <div><label for="evBy">Selon</label><select id="evBy"></select></div></div>
@@ -861,12 +861,12 @@ body.kiosk-on{overflow:hidden}
 <section class="view" id="v-bilan">
 <div class="grid2 bl-grid">
 <div>
-<div class="panel"><div class="ph"><h3>Bilan joueur</h3><span class="save-st" id="blSt"></span></div><div class="pb">
+<div class="panel"><div class="ph"><h3 aria-level="2">Bilan joueur</h3><span class="save-st" id="blSt"></span></div><div class="pb">
 <label for="blJ">Joueur</label><select id="blJ"></select>
 <div class="row" style="margin-top:10px"><div><label for="blA">Du</label><input id="blA" type="date"></div><div><label for="blB">Au</label><input id="blB" type="date"></div></div>
 <div class="acts" style="margin-top:10px"><button class="sm" id="blSais">Saison en cours</button><button class="pri" id="blPrint">Imprimer / PDF</button><button id="blPrintAll">Imprimer toute la catégorie</button></div>
 </div></div>
-<div class="panel"><div class="ph"><h3>Appréciation de l’éducateur</h3></div><div class="pb">
+<div class="panel"><div class="ph"><h3 aria-level="2">Appréciation de l’éducateur</h3></div><div class="pb">
 <label for="blF">Points forts</label><textarea id="blF" data-bl="forts" maxlength="600" placeholder="Ex. Très bonne lecture du jeu, toujours disponible pour ses partenaires."></textarea>
 <label for="blP" style="margin-top:10px">Axes de progrès</label><textarea id="blP" data-bl="progres" maxlength="600" placeholder="Ex. Utiliser davantage son pied gauche, communiquer avec la défense."></textarea>
 <label for="blO" style="margin-top:10px">Objectifs pour la suite</label><textarea id="blO" data-bl="obj" maxlength="600" placeholder="Ex. Prendre plus de responsabilités dans la conservation."></textarea>
@@ -879,7 +879,7 @@ body.kiosk-on{overflow:hidden}
 </section>
 <section class="view" id="v-tests">
 <div class="grid2">
-<div class="panel"><div class="ph"><h3>Saisir un test</h3></div><div class="pb">
+<div class="panel"><div class="ph"><h3 aria-level="2">Saisir un test</h3></div><div class="pb">
 <div class="row">
 <div style="flex-basis:100%"><label for="tTest">Test</label><select id="tTest"></select></div>
 <div><label for="tGroupe">Groupe</label><select id="tGroupe" class="gsel"></select></div>
@@ -890,8 +890,8 @@ body.kiosk-on{overflow:hidden}
 <div class="row" style="margin-top:12px"><button class="pri" id="tSave">Enregistrer les résultats</button></div>
 </div></div>
 <div>
-<div class="panel"><div class="ph"><h3 id="tResT">Résultats</h3></div><div class="pb"><div id="tRes"></div><div id="tZones"></div></div></div>
-<div class="panel"><div class="ph"><h3>Historique</h3></div><div id="tHist"></div></div>
+<div class="panel"><div class="ph"><h3 aria-level="2" id="tResT">Résultats</h3></div><div class="pb"><div id="tRes"></div><div id="tZones"></div></div></div>
+<div class="panel"><div class="ph"><h3 aria-level="2">Historique</h3></div><div id="tHist"></div></div>
 </div>
 </div>
 </section>
@@ -901,7 +901,7 @@ body.kiosk-on{overflow:hidden}
 <p class="intro">Prénom + initiale suffisent. Les joueurs et leurs photos restent dans ton carnet privé : ils ne sont jamais partagés.</p>
 <div class="grid2">
 <div>
-<div class="panel"><div class="ph"><h3 id="jFormT">Ajouter un joueur</h3></div><div class="pb">
+<div class="panel"><div class="ph"><h3 aria-level="2" id="jFormT">Ajouter un joueur</h3></div><div class="pb">
 <div class="ph-pick" style="margin-bottom:12px"><span class="av" id="jAv" style="width:72px;height:72px;font-size:26px">?</span><div><label for="jPhoto" class="btn sm" style="color:var(--ink);margin:0">Choisir une photo</label><input type="file" id="jPhoto" accept="image/*" hidden> <button class="sm ghost" id="jPhotoX" hidden>Retirer la photo</button><div class="mut">Recadrée et réduite automatiquement.</div></div></div>
 <div class="row">
 <div style="flex-basis:100%"><label for="jNom">Prénom et initiale</label><input id="jNom" placeholder="Ex. Lucas M."></div>
@@ -913,15 +913,15 @@ body.kiosk-on{overflow:hidden}
 </div>
 <div class="row" style="margin-top:12px"><button class="pri" id="jSave">Enregistrer</button><button class="ghost" id="jCancel">Annuler</button></div>
 </div></div>
-<div class="panel"><div class="ph"><h3>Ajouter toute l'équipe</h3></div><div class="pb">
+<div class="panel"><div class="ph"><h3 aria-level="2">Ajouter toute l'équipe</h3></div><div class="pb">
 <div class="row"><div><label for="bkG">Catégorie</label><select id="bkG" class="gsel"></select></div></div>
 <label for="bkL" style="margin-top:10px">Un joueur par ligne</label><textarea id="bkL" style="min-height:140px" placeholder="Lucas M.&#10;Inès B.&#10;Noah K."></textarea>
 <div class="row" style="margin-top:12px"><button class="pri" id="bkSave" style="flex:0 1 auto">Ajouter ces joueurs</button></div>
 </div></div>
-<div class="panel"><div class="ph"><h3>Mes catégories</h3></div><div class="pb"><div class="chips" id="catEdit"></div><div class="row" style="margin-top:12px"><button id="catSave" style="flex:0 1 auto">Enregistrer les catégories</button></div>
+<div class="panel"><div class="ph"><h3 aria-level="2">Mes catégories</h3></div><div class="pb"><div class="chips" id="catEdit"></div><div class="row" style="margin-top:12px"><button id="catSave" style="flex:0 1 auto">Enregistrer les catégories</button></div>
 <p class="mut" id="exNote" style="margin:14px 0 0;display:none">Des données d'exemple sont présentes. <button class="sm danger" id="exClear">Effacer les exemples</button></p></div></div>
 </div>
-<div class="panel"><div class="ph"><h3>Joueurs</h3><span class="mut" id="jCount"></span></div><div class="pb plg" id="jLeg" style="padding-bottom:0"></div><div id="jList" class="pb"></div></div>
+<div class="panel"><div class="ph"><h3 aria-level="2">Joueurs</h3><span class="mut" id="jCount"></span></div><div class="pb plg" id="jLeg" style="padding-bottom:0"></div><div id="jList" class="pb"></div></div>
 </div>
 </section>
 
@@ -930,16 +930,16 @@ body.kiosk-on{overflow:hidden}
 <div class="panel mbar" data-mb></div>
 <div class="grid2" data-mz>
 <div>
-<div class="panel"><div class="ph"><h3>Rendez-vous</h3><span class="save-st" id="cvSt"></span></div><div class="pb">
+<div class="panel"><div class="ph"><h3 aria-level="2">Rendez-vous</h3><span class="save-st" id="cvSt"></span></div><div class="pb">
 <div class="row"><div><label for="cvH">Heure de rendez-vous</label><input id="cvH" type="time" data-cv2="rdvH"></div><div><label for="cvL">Lieu de rendez-vous</label><input id="cvL" data-cv2="rdvL" maxlength="80" placeholder="Ex. parking du stade"></div></div>
 <label for="cvT" style="margin-top:10px">Tenue et matériel</label><input id="cvT" data-cv2="tenue" maxlength="160" placeholder="Ex. maillot blanc, protège-tibias, gourde">
 <label for="cvM" style="margin-top:10px">Message du coach (facultatif, dans le texte seulement, pas sur l’affiche)</label><textarea id="cvM" data-cv2="msg" maxlength="400" placeholder="Ex. Bon match à tous, on joue ensemble !"></textarea>
 </div></div>
-<div class="panel"><div class="ph"><h3>Joueurs convoqués</h3><span class="mut" id="cvN"></span></div><div class="pb"><div class="convc" id="cvList"></div>
+<div class="panel"><div class="ph"><h3 aria-level="2">Joueurs convoqués</h3><span class="mut" id="cvN"></span></div><div class="pb"><div class="convc" id="cvList"></div>
 <div class="acts" style="margin-top:10px"><button class="sm" id="cvAll">Tout le groupe</button><button class="sm ghost" id="cvNone">Personne</button></div>
 <p class="mut" style="margin:10px 0 0"><span class="mstar" style="color:#f2c200">★</span> muté · <span class="mstar" style="color:#ff3b3b">★</span> muté hors période (à régler sur la fiche du joueur). Même liste que dans Gestion des rotations.</p></div></div>
 </div>
-<div class="panel"><div class="ph"><h3>Envoyer aux familles</h3></div><div class="pb">
+<div class="panel"><div class="ph"><h3 aria-level="2">Envoyer aux familles</h3></div><div class="pb">
 <canvas id="cvImg" width="1080" height="1350" class="cv-img" role="img" aria-label="Affiche de convocation"></canvas>
 <div class="acts" style="margin-top:10px"><button class="pri" id="cvShareImg">Partager l’image</button><button id="cvShareTxt">Partager le texte</button><button id="cvCopy">Copier le texte</button></div>
 <label style="margin-top:12px">Texte du message</label><pre id="cvTxt" class="cv-txt"></pre>
@@ -949,12 +949,12 @@ body.kiosk-on{overflow:hidden}
 <section class="view" id="v-causerie">
 <div class="panel mbar" data-mb></div>
 <div class="grid2" data-mz>
-<div class="panel"><div class="ph"><h3>Composition de départ</h3><span class="mut" id="czSysL"></span></div><div class="pb">
+<div class="panel"><div class="ph"><h3 aria-level="2">Composition de départ</h3><span class="mut" id="czSysL"></span></div><div class="pb">
 <div class="row" style="margin-bottom:12px"><div><label for="czSys">Système de jeu</label><input id="czSys" data-cz="sys" placeholder="Ex. 1-3-3-1"></div></div>
 <div id="czPitch"></div>
 <p class="mut" style="margin:10px 0 0">Les titulaires sont ceux de la 1re tranche dans <a href="#rotations">Gestion des rotations</a>.</p>
 </div></div>
-<div class="panel"><div class="ph"><h3>Ma causerie</h3><span class="save-st" id="czSt"></span></div><div class="pb">
+<div class="panel"><div class="ph"><h3 aria-level="2">Ma causerie</h3><span class="save-st" id="czSt"></span></div><div class="pb">
 <label for="czObj">Objectifs du match</label><textarea id="czObj" data-cz="obj" placeholder="Ce qu'on veut voir aujourd'hui"></textarea>
 <label for="czAtt" style="margin-top:10px">Avec le ballon</label><textarea id="czAtt" data-cz="att"></textarea>
 <label for="czDef" style="margin-top:10px">Sans le ballon</label><textarea id="czDef" data-cz="def"></textarea>
@@ -969,16 +969,16 @@ body.kiosk-on{overflow:hidden}
 <div class="panel mbar" data-mb></div>
 <div data-mz>
 <div class="grid2">
-<div class="panel"><div class="ph"><h3>Convocation</h3><span class="mut" id="rcN"></span></div><div class="pb"><div class="convc" id="rcList"></div>
+<div class="panel"><div class="ph"><h3 aria-level="2">Convocation</h3><span class="mut" id="rcN"></span></div><div class="pb"><div class="convc" id="rcList"></div>
 <div class="acts" style="margin-top:10px"><button class="sm" id="rcAll">Tout le groupe</button><button class="sm ghost" id="rcNone">Personne</button></div></div></div>
-<div class="panel"><div class="ph"><h3>Format</h3><span class="save-st" id="roSt"></span></div><div class="pb">
+<div class="panel"><div class="ph"><h3 aria-level="2">Format</h3><span class="save-st" id="roSt"></span></div><div class="pb">
 <div class="row"><div><label for="roNj">Joueurs sur le terrain</label><input id="roNj" type="number" min="1" max="11" inputmode="numeric"></div>
 <div><label for="roNp">Nombre de tranches</label><input id="roNp" type="number" min="1" max="12" inputmode="numeric"></div>
 <div><label for="roDp">Durée d'une tranche (min)</label><input id="roDp" type="number" min="1" max="60" inputmode="numeric"></div></div>
 <p class="mut" style="margin:10px 0 0" id="roTot"></p>
 </div></div>
 </div>
-<div class="panel"><div class="ph"><h3>Plan de rotation</h3><div class="acts"><button class="sm pri" id="roAuto">Répartir automatiquement</button><button class="sm ghost" id="roClr">Vider</button></div></div>
+<div class="panel"><div class="ph"><h3 aria-level="2">Plan de rotation</h3><div class="acts"><button class="sm pri" id="roAuto">Répartir automatiquement</button><button class="sm ghost" id="roClr">Vider</button></div></div>
 <div class="pb" style="padding-top:0"><p class="mut" style="margin:0 0 8px">Touche une case pour mettre le joueur sur le terrain pendant cette tranche. La 1re tranche = les titulaires de la causerie.</p><div id="roGrid"></div><p class="mut" id="roEq" style="margin:10px 0 0"></p></div></div>
 </div>
 </section>
@@ -987,13 +987,13 @@ body.kiosk-on{overflow:hidden}
 <div class="panel mbar" data-mb></div>
 <div class="grid2" data-mz>
 <div>
-<div class="panel"><div class="ph"><h3>Score final</h3><span class="save-st" id="stSt"></span></div><div class="pb">
+<div class="panel"><div class="ph"><h3 aria-level="2">Score final</h3><span class="save-st" id="stSt"></span></div><div class="pb">
 <div class="score"><div><label for="stN" id="stNL">Nous</label><input id="stN" type="number" min="0" inputmode="numeric"></div><span class="vs">–</span><div><label for="stE" id="stEL">Adversaire</label><input id="stE" type="number" min="0" inputmode="numeric"></div><span id="stRes"></span></div>
 <p class="mut" id="stChk" style="margin:10px 0 0"></p></div></div>
-<div class="panel"><div class="ph"><h3>Feuille de stats</h3><button class="sm" id="stFill">Reprendre le temps de jeu des rotations</button></div><div id="stTab"></div>
+<div class="panel"><div class="ph"><h3 aria-level="2">Feuille de stats</h3><button class="sm" id="stFill">Reprendre le temps de jeu des rotations</button></div><div id="stTab"></div>
 <div class="pb"><label for="stCom">Commentaire</label><textarea id="stCom" placeholder="Ce qui a marché, ce qu'on travaille cette semaine"></textarea></div></div>
 </div>
-<div class="panel"><div class="ph"><h3 id="ssT">Bilan de la saison</h3></div><div class="pb"><div class="kpis" id="ssK"></div></div><div id="ssTab"></div></div>
+<div class="panel"><div class="ph"><h3 aria-level="2" id="ssT">Bilan de la saison</h3></div><div class="pb"><div class="kpis" id="ssK"></div></div><div id="ssTab"></div></div>
 </div>
 </section>
 
@@ -1002,23 +1002,23 @@ body.kiosk-on{overflow:hidden}
 <p class="intro">La philosophie, c'est ce que nous voulons être : nos valeurs et nos attitudes, quel que soit le résultat.</p>
 <div class="grid2">
 <div>
-<div class="panel"><div class="ph"><h3>Notre identité</h3><span class="save-st" id="phSt"></span></div><div class="pb">
+<div class="panel"><div class="ph"><h3 aria-level="2">Notre identité</h3><span class="save-st" id="phSt"></span></div><div class="pb">
 <label for="phDev">Notre devise</label><input id="phDev" data-ph="devise" maxlength="120" placeholder="Ex. Jouer ensemble, progresser chaque jour">
 <label for="phTxt" style="margin-top:10px">Ce que nous voulons être</label><textarea id="phTxt" data-ph="texte" style="min-height:150px" placeholder="Le joueur au centre, le plaisir de jouer, un jeu tourné vers l'avant…"></textarea>
 </div></div>
-<div class="panel"><div class="ph"><h3>Attitudes attendues</h3></div><div class="pb">
+<div class="panel"><div class="ph"><h3 aria-level="2">Attitudes attendues</h3></div><div class="pb">
 <label for="phJ">Des joueurs</label><textarea id="phJ" data-ph="joueurs" placeholder="Ponctualité, écoute, s'encourager…"></textarea>
 <label for="phE" style="margin-top:10px">Des éducateurs</label><textarea id="phE" data-ph="educs" placeholder="Exemplarité, bienveillance, exigence…"></textarea>
 <label for="phP" style="margin-top:10px">Des parents</label><textarea id="phP" data-ph="parents" placeholder="Encourager sans coacher, respecter l'arbitre…"></textarea>
 </div></div>
 </div>
 <div>
-<div class="panel"><div class="ph"><h3>Nos valeurs</h3></div><div class="pb">
+<div class="panel"><div class="ph"><h3 aria-level="2">Nos valeurs</h3></div><div class="pb">
 <div class="chips" id="phVals"></div>
 <div class="row" style="margin-top:12px"><div><label for="phNew">Ajouter une valeur</label><input id="phNew" maxlength="30" placeholder="Ex. Respect"></div><button id="phAdd" style="flex:0 1 auto">Ajouter</button></div>
 <p class="mut" style="margin:12px 0 6px">Suggestions :</p><div class="chips" id="phSug"></div>
 </div></div>
-<div class="panel" id="phShareP" hidden><div class="ph"><h3>Partager avec les éducateurs</h3></div><div class="pb"><p style="margin:0 0 10px">Les éducateurs invités pourront lire la philosophie du club dans « Partage & codes ».</p><div id="phShare"></div></div></div>
+<div class="panel" id="phShareP" hidden><div class="ph"><h3 aria-level="2">Partager avec les éducateurs</h3></div><div class="pb"><p style="margin:0 0 10px">Les éducateurs invités pourront lire la philosophie du club dans « Partage & codes ».</p><div id="phShare"></div></div></div>
 </div>
 </div>
 </section>
@@ -1038,15 +1038,15 @@ body.kiosk-on{overflow:hidden}
 <div class="panel mbar"><select id="plSel" aria-label="Choisir le match"></select><a class="btn sm" href="#causerie">Créer un match</a><span class="save-st" id="plSt"></span><div class="msum" id="plSum"></div></div>
 <div class="grid2" id="plZ">
 <div>
-<div class="panel"><div class="ph"><h3>L'adversaire</h3></div><div class="pb">
+<div class="panel"><div class="ph"><h3 aria-level="2">L'adversaire</h3></div><div class="pb">
 <label for="plAs">Son système</label><input id="plAs" data-pl="a.sys" maxlength="40" placeholder="Ex. 1-2-3-2">
 <label for="plAf" style="margin-top:10px">Ses forces</label><textarea id="plAf" data-pl="a.forces"></textarea>
 <label for="plAw" style="margin-top:10px">Ses faiblesses</label><textarea id="plAw" data-pl="a.faib"></textarea>
 <label for="plAk" style="margin-top:10px">Points à surveiller</label><textarea id="plAk" data-pl="a.cles" placeholder="Ex. le n° 9 rapide dans la profondeur, les touches longues…"></textarea>
 </div></div>
-<div class="panel"><div class="ph"><h3>Rappel du projet de jeu</h3><a href="#projet" class="mut">Modifier</a></div><div class="pb" id="plRap"></div></div>
+<div class="panel"><div class="ph"><h3 aria-level="2">Rappel du projet de jeu</h3><a href="#projet" class="mut">Modifier</a></div><div class="pb" id="plRap"></div></div>
 </div>
-<div class="panel"><div class="ph"><h3>Notre plan</h3></div><div class="pb">
+<div class="panel"><div class="ph"><h3 aria-level="2">Notre plan</h3></div><div class="pb">
 <label for="plNs">Notre système pour ce match</label><input id="plNs" data-pl="n.sys" maxlength="40">
 <label for="plNa" style="margin-top:10px">Avec le ballon</label><textarea id="plNa" data-pl="n.att"></textarea>
 <label for="plNd" style="margin-top:10px">Sans le ballon</label><textarea id="plNd" data-pl="n.def"></textarea>
@@ -1063,21 +1063,21 @@ body.kiosk-on{overflow:hidden}
 <section class="view" id="v-partage">
 <div class="grid2">
 <div>
-<div class="panel"><div class="ph"><h3 id="pT">Ce que tu partages</h3></div><div class="pb" id="pHelp"></div><div id="pList"></div></div>
-<div class="panel"><div class="ph"><h3>Grille d’évaluation</h3><span class="save-st" id="grSt"></span></div><div class="pb">
+<div class="panel"><div class="ph"><h3 aria-level="2" id="pT">Ce que tu partages</h3></div><div class="pb" id="pHelp"></div><div id="pList"></div></div>
+<div class="panel"><div class="ph"><h3 aria-level="2">Grille d’évaluation</h3><span class="save-st" id="grSt"></span></div><div class="pb">
 <p class="mut" style="margin:0 0 10px">Un critère par ligne. Notes de 1 (non acquis) à 4 (maîtrisé). Renommer un critère efface ses notes ; ajouter ou retirer une ligne ne touche pas aux autres.</p>
 <div id="grForm"></div>
 <div class="acts" style="margin-top:10px"><button class="pri" id="grSave">Enregistrer la grille</button><button class="ghost" id="grReset">Revenir à la grille par défaut</button></div>
 </div></div>
-<div class="panel" id="codesBox" hidden><div class="ph"><h3>Codes d'invitation</h3></div><div class="pb">
+<div class="panel" id="codesBox" hidden><div class="ph"><h3 aria-level="2">Codes d'invitation</h3></div><div class="pb">
 <p style="margin:0 0 10px" id="cdHelp"></p>
 <div class="row"><div><label for="cdLab">Pour qui ?</label><input id="cdLab" placeholder="Ex. Karim, U11"></div><button class="pri" id="cdNew" style="flex:0 1 auto">Créer un code</button></div>
 </div><div id="cdList"></div>
-<div class="pb" id="rsBox" hidden style="border-top:1px solid var(--line)"><h3 style="font-size:19px;margin-bottom:8px;color:var(--head)">Code oublié par un éducateur</h3>
+<div class="pb" id="rsBox" hidden style="border-top:1px solid var(--line)"><h3 aria-level="2" style="font-size:19px;margin-bottom:8px;color:var(--head)">Code oublié par un éducateur</h3>
 <div class="row"><div><label for="rsUser">Son nom d'utilisateur</label><input id="rsUser" autocapitalize="none" spellcheck="false"></div><div><label for="rsPin">Nouveau code (4 à 8 chiffres)</label><input id="rsPin" class="pin" inputmode="numeric" maxlength="8" autocomplete="off"></div><button class="pri" id="rsGo" style="flex:0 1 auto">Changer son code</button></div></div></div>
 </div>
-<div class="panel"><div class="ph"><h3>Comment ça marche</h3></div><div class="pb" id="pHow"></div></div>
-<div class="panel" id="dataBox"><div class="ph"><h3>Mes données</h3></div><div class="pb">
+<div class="panel"><div class="ph"><h3 aria-level="2">Comment ça marche</h3></div><div class="pb" id="pHow"></div></div>
+<div class="panel" id="dataBox"><div class="ph"><h3 aria-level="2">Mes données</h3></div><div class="pb">
 <p style="margin:0 0 10px" id="dxHelp">Exporte ton carnet (session, joueurs avec photos, séances, RPE, tests, bibliothèque, schémas, calendrier, matchs) dans un fichier, pour le sauvegarder ou le transférer vers une autre version de l'appli.</p>
 <div class="acts"><button class="pri" id="dxExp">Exporter dans un fichier</button><button id="dxCopy">Copier le texte</button></div>
 <div style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">
@@ -1125,7 +1125,7 @@ body.kiosk-on{overflow:hidden}
 <p id="pSum" aria-live="polite" style="margin:8px 0 0;font-weight:600"></p>
 <div class="acts" style="margin-top:10px"><button class="pri" id="pGo" value="go">Créer les séances</button><button class="ghost" value="cancel" formnovalidate>Annuler</button></div>
 </form></dialog>
-<div class="ob" id="ob" hidden>
+<div class="ob" id="ob" role="region" aria-label="Connexion" hidden>
 <div class="obox">
 <div class="ph"><div class="obbrand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 455 150" class="brand-h brand-g" role="img" aria-label="Contrôle orienté" focusable="false"><g transform="translate(0 0) scale(1.25)"><g transform="skewX(-10) translate(12 0)" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M83.5 30.5 A36 36 0 1 0 58 92 L104 92"/><path d="M95 81 L106 92 L95 103"/><circle cx="58" cy="56" r="12" fill="currentColor" stroke="none"/></g></g><path fill="currentColor" d="M162.66 67.268Q162.66 66.50800000000001 162.812 64.836L165.852 40.212Q166.612 33.44800000000001 171.13400000000001 29.420000000000005Q175.656 25.392000000000003 182.344 25.392000000000003Q188.424 25.392000000000003 191.92000000000002 28.774000000000004Q195.416 32.156000000000006 195.416 37.932Q195.416 38.69200000000001 195.264 40.212L195.112 41.048Q195.036 41.428000000000004 194.76999999999998 41.694Q194.504 41.96 194.124 41.96L185.46 42.34Q184.624 42.34 184.7 41.504000000000005L184.928 39.528000000000006Q185.004 39.224000000000004 185.004 38.61600000000001Q185.004 36.792 183.978 35.69Q182.952 34.588 181.204 34.588Q179.304 34.588 177.93599999999998 35.956Q176.56799999999998 37.324000000000005 176.264 39.528000000000006L173.072 65.748Q172.996 66.052 172.996 66.584Q172.996 68.408 174.022 69.51Q175.048 70.61200000000001 176.72 70.61200000000001Q178.696 70.61200000000001 180.064 69.28200000000001Q181.432 67.952 181.736 65.748L181.964 63.696000000000005Q182.04 63.316 182.30599999999998 63.050000000000004Q182.572 62.784000000000006 182.952 62.784000000000006L191.54 63.164Q191.92 63.164 192.148 63.43000000000001Q192.376 63.696000000000005 192.3 64.07600000000001L192.224 64.836Q191.388 71.676 186.828 75.742Q182.268 79.808 175.656 79.808Q169.652 79.808 166.156 76.426Q162.66 73.044 162.66 67.268Z M198.85999999999999 67.19200000000001Q198.85999999999999 66.432 199.012 64.76L201.976 40.440000000000005Q202.81199999999998 33.6 207.37199999999999 29.496000000000002Q211.932 25.392000000000003 218.696 25.392000000000003Q224.85199999999998 25.392000000000003 228.42399999999998 28.774000000000004Q231.99599999999998 32.156000000000006 231.99599999999998 38.008Q231.99599999999998 38.768 231.844 40.440000000000005L228.88 64.76Q228.04399999999998 71.60000000000001 223.44599999999997 75.70400000000001Q218.84799999999998 79.808 212.084 79.808Q205.928 79.808 202.394 76.426Q198.85999999999999 73.044 198.85999999999999 67.19200000000001ZM218.392 65.21600000000001 221.50799999999998 39.984Q221.584 39.68000000000001 221.584 39.072Q221.584 37.02 220.51999999999998 35.804Q219.456 34.588 217.63199999999998 34.588Q215.57999999999998 34.588 214.17399999999998 36.07000000000001Q212.76799999999997 37.55200000000001 212.464 39.984L209.34799999999998 65.21600000000001Q209.272 65.52000000000001 209.272 66.128Q209.272 68.18 210.33599999999998 69.39600000000002Q211.39999999999998 70.61200000000001 213.148 70.61200000000001Q215.27599999999998 70.61200000000001 216.682 69.13Q218.088 67.648 218.392 65.21600000000001Z M263.256 26.000000000000007H271.844Q272.224 26.000000000000007 272.452 26.266000000000005Q272.67999999999995 26.532000000000004 272.604 26.912000000000006L266.296 78.288Q266.21999999999997 78.668 265.95399999999995 78.934Q265.688 79.2 265.308 79.2H255.57999999999998Q254.896 79.2 254.66799999999998 78.44L249.19599999999997 49.028000000000006Q249.11999999999998 48.800000000000004 248.92999999999998 48.83800000000001Q248.73999999999998 48.876000000000005 248.73999999999998 49.104L245.24399999999997 78.288Q245.16799999999998 78.668 244.86399999999998 78.934Q244.55999999999997 79.2 244.17999999999998 79.2H235.66799999999998Q235.28799999999998 79.2 235.06 78.934Q234.832 78.668 234.908 78.288L241.21599999999998 26.912000000000006Q241.29199999999997 26.532000000000004 241.558 26.266000000000005Q241.82399999999998 26.000000000000007 242.20399999999998 26.000000000000007H251.856Q252.54 26.000000000000007 252.69199999999998 26.760000000000005L258.316 56.172000000000004Q258.392 56.400000000000006 258.582 56.36200000000001Q258.772 56.324000000000005 258.772 56.096000000000004L262.268 26.912000000000006Q262.344 26.532000000000004 262.61 26.266000000000005Q262.876 26.000000000000007 263.256 26.000000000000007Z M310.62799999999993 26.912000000000006 309.71599999999995 34.284000000000006Q309.64 34.664 309.37399999999997 34.93000000000001Q309.10799999999995 35.196000000000005 308.72799999999995 35.196000000000005H299.45599999999996Q299.304 35.196000000000005 299.18999999999994 35.31Q299.07599999999996 35.42400000000001 299.07599999999996 35.576L293.83199999999994 78.288Q293.756 78.668 293.48999999999995 78.934Q293.22399999999993 79.2 292.84399999999994 79.2H284.17999999999995Q283.79999999999995 79.2 283.57199999999995 78.934Q283.34399999999994 78.668 283.41999999999996 78.288L288.664 35.576Q288.816 35.196000000000005 288.35999999999996 35.196000000000005H279.544Q278.70799999999997 35.196000000000005 278.70799999999997 34.284000000000006L279.61999999999995 26.912000000000006Q279.69599999999997 26.532000000000004 279.962 26.266000000000005Q280.22799999999995 26.000000000000007 280.60799999999995 26.000000000000007H309.86799999999994Q310.24799999999993 26.000000000000007 310.47599999999994 26.266000000000005Q310.70399999999995 26.532000000000004 310.62799999999993 26.912000000000006Z M330.64 78.44 327.524 57.464Q327.37199999999996 57.160000000000004 327.144 57.160000000000004H324.712Q324.256 57.160000000000004 324.256 57.540000000000006L321.748 78.288Q321.67199999999997 78.668 321.36799999999994 78.934Q321.06399999999996 79.2 320.68399999999997 79.2H312.096Q311.71599999999995 79.2 311.48799999999994 78.934Q311.26 78.668 311.33599999999996 78.288L317.644 26.912000000000006Q317.71999999999997 26.532000000000004 317.986 26.266000000000005Q318.25199999999995 26.000000000000007 318.632 26.000000000000007H333.52799999999996Q339.0 26.000000000000007 342.26800000000003 29.610000000000007Q345.536 33.220000000000006 345.536 39.224000000000004Q345.536 41.048 345.38399999999996 42.036Q344.852 46.444 342.76199999999994 49.902Q340.67199999999997 53.36 337.47999999999996 55.260000000000005Q337.328 55.336 337.25199999999995 55.45Q337.176 55.56400000000001 337.25199999999995 55.71600000000001L341.28 78.136V78.288Q341.28 78.668 341.014 78.934Q340.748 79.2 340.368 79.2H331.55199999999996Q330.792 79.2 330.64 78.44ZM326.99199999999996 35.576 325.39599999999996 48.572Q325.24399999999997 48.952000000000005 325.7 48.952000000000005H328.96799999999996Q331.55199999999996 48.952000000000005 333.29999999999995 46.672000000000004Q335.048 44.392 335.048 40.668000000000006Q335.048 38.160000000000004 333.87 36.678000000000004Q332.692 35.196000000000005 330.716 35.196000000000005H327.37199999999996Q326.99199999999996 35.196000000000005 326.99199999999996 35.576Z M348.82800000000003 67.19200000000001Q348.82800000000003 66.432 348.98 64.76L351.944 40.440000000000005Q352.78000000000003 33.6 357.34000000000003 29.496000000000002Q361.9 25.392000000000003 368.664 25.392000000000003Q374.82 25.392000000000003 378.392 28.774000000000004Q381.964 32.156000000000006 381.964 38.008Q381.964 38.768 381.812 40.440000000000005L378.848 64.76Q378.012 71.60000000000001 373.414 75.70400000000001Q368.81600000000003 79.808 362.052 79.808Q355.896 79.808 352.362 76.426Q348.82800000000003 73.044 348.82800000000003 67.19200000000001ZM368.36 65.21600000000001 371.476 39.984Q371.552 39.68000000000001 371.552 39.072Q371.552 37.02 370.488 35.804Q369.424 34.588 367.6 34.588Q365.548 34.588 364.142 36.07000000000001Q362.736 37.55200000000001 362.432 39.984L359.31600000000003 65.21600000000001Q359.24 65.52000000000001 359.24 66.128Q359.24 68.18 360.304 69.39600000000002Q361.368 70.61200000000001 363.116 70.61200000000001Q365.244 70.61200000000001 366.65 69.13Q368.056 67.648 368.36 65.21600000000001ZM358.48 21.060000000000002Q358.48 20.756 358.70799999999997 20.451999999999998L364.332 12.548000000000002Q364.712 11.940000000000005 365.472 11.940000000000005H374.972Q375.656 11.940000000000005 375.884 12.548000000000002L379.836 20.451999999999998Q379.912 20.604 379.912 20.832Q379.912 21.516 379.076 21.516H372.616Q371.856 21.516 371.628 20.832L369.956 16.576Q369.728 16.196000000000005 369.5 16.576L366.764 20.832Q366.612 21.136000000000003 366.27 21.326Q365.928 21.516 365.624 21.516H359.164Q358.48 21.516 358.48 21.060000000000002Z M384.876 78.288 391.184 26.912000000000006Q391.26 26.532000000000004 391.52599999999995 26.266000000000005Q391.792 26.000000000000007 392.172 26.000000000000007H400.76Q401.596 26.000000000000007 401.596 26.912000000000006L396.352 69.624Q396.2 70.004 396.656 70.004H412.084Q412.92 70.004 412.92 70.916L412.008 78.288Q411.932 78.668 411.666 78.934Q411.4 79.2 411.02 79.2H385.636Q385.256 79.2 385.028 78.934Q384.8 78.668 384.876 78.288Z M449.72799999999995 35.196000000000005H434.29999999999995Q433.91999999999996 35.196000000000005 433.91999999999996 35.576L432.4 47.584Q432.4 47.964 432.70399999999995 47.964H441.596Q441.976 47.964 442.20399999999995 48.230000000000004Q442.43199999999996 48.496 442.356 48.876000000000005L441.44399999999996 56.248000000000005Q441.368 56.628 441.102 56.894000000000005Q440.83599999999996 57.160000000000004 440.45599999999996 57.160000000000004H431.64Q431.18399999999997 57.160000000000004 431.18399999999997 57.540000000000006L429.73999999999995 69.624Q429.58799999999997 70.004 430.044 70.004H445.39599999999996Q445.77599999999995 70.004 446.042 70.27000000000001Q446.308 70.536 446.23199999999997 70.916L445.32 78.288Q445.24399999999997 78.668 444.97799999999995 78.934Q444.712 79.2 444.332 79.2H419.024Q418.64399999999995 79.2 418.41599999999994 78.934Q418.188 78.668 418.26399999999995 78.288L424.572 26.912000000000006Q424.64799999999997 26.532000000000004 424.914 26.266000000000005Q425.17999999999995 26.000000000000007 425.56 26.000000000000007H450.868Q451.248 26.000000000000007 451.476 26.266000000000005Q451.70399999999995 26.532000000000004 451.628 26.912000000000006L450.71599999999995 34.284000000000006Q450.64 34.664 450.37399999999997 34.93000000000001Q450.10799999999995 35.196000000000005 449.72799999999995 35.196000000000005Z M161.54 117.048Q161.54 116.608 161.628 115.64L163.344 101.56Q163.828 97.6 166.46800000000002 95.22399999999999Q169.108 92.848 173.024 92.848Q176.588 92.848 178.656 94.80600000000001Q180.724 96.76400000000001 180.724 100.152Q180.724 100.592 180.636 101.56L178.92 115.64Q178.436 119.6 175.774 121.976Q173.112 124.352 169.196 124.352Q165.632 124.352 163.586 122.394Q161.54 120.436 161.54 117.048ZM172.848 115.904 174.652 101.296Q174.696 101.12 174.696 100.768Q174.696 99.58 174.07999999999998 98.876Q173.464 98.172 172.408 98.172Q171.22 98.172 170.406 99.03Q169.59199999999998 99.888 169.416 101.296L167.612 115.904Q167.568 116.08 167.568 116.432Q167.568 117.62 168.18400000000003 118.32400000000001Q168.8 119.028 169.812 119.028Q171.044 119.028 171.858 118.17Q172.672 117.312 172.848 115.904Z M207.428 123.56 205.624 111.416Q205.53599999999997 111.24 205.404 111.24H203.99599999999998Q203.732 111.24 203.732 111.46000000000001L202.27999999999997 123.472Q202.236 123.692 202.06 123.846Q201.884 124.0 201.664 124.0H196.69199999999998Q196.47199999999998 124.0 196.33999999999997 123.846Q196.208 123.692 196.25199999999998 123.472L199.904 93.72800000000001Q199.94799999999998 93.50800000000001 200.10199999999998 93.35400000000001Q200.256 93.2 200.476 93.2H209.1Q212.26799999999997 93.2 214.15999999999997 95.28999999999999Q216.052 97.38 216.052 100.856Q216.052 101.912 215.964 102.48400000000001Q215.65599999999998 105.036 214.44599999999997 107.03800000000001Q213.236 109.04 211.38799999999998 110.14Q211.29999999999998 110.184 211.25599999999997 110.25Q211.212 110.316 211.25599999999997 110.404L213.588 123.384V123.472Q213.588 123.692 213.43399999999997 123.846Q213.27999999999997 124.0 213.05999999999997 124.0H207.956Q207.516 124.0 207.428 123.56ZM205.31599999999997 98.744 204.392 106.268Q204.30399999999997 106.488 204.56799999999998 106.488H206.45999999999998Q207.956 106.488 208.968 105.168Q209.98 103.848 209.98 101.69200000000001Q209.98 100.24000000000001 209.298 99.382Q208.61599999999999 98.524 207.47199999999998 98.524H205.53599999999997Q205.31599999999997 98.524 205.31599999999997 98.744Z M231.35999999999999 123.472 235.012 93.72800000000001Q235.05599999999998 93.50800000000001 235.20999999999998 93.35400000000001Q235.364 93.2 235.584 93.2H240.55599999999998Q241.04 93.2 241.04 93.72800000000001L237.38799999999998 123.472Q237.344 123.692 237.168 123.846Q236.992 124.0 236.772 124.0H231.79999999999998Q231.57999999999998 124.0 231.44799999999998 123.846Q231.316 123.692 231.35999999999999 123.472Z M274.388 98.524H265.456Q265.236 98.524 265.236 98.744L264.356 105.696Q264.356 105.916 264.532 105.916H269.68Q269.9 105.916 270.032 106.07Q270.164 106.224 270.12 106.444L269.592 110.712Q269.548 110.932 269.394 111.086Q269.24 111.24 269.02 111.24H263.916Q263.652 111.24 263.652 111.46000000000001L262.81600000000003 118.456Q262.728 118.676 262.992 118.676H271.88Q272.1 118.676 272.254 118.83Q272.408 118.984 272.364 119.20400000000001L271.836 123.472Q271.79200000000003 123.692 271.63800000000003 123.846Q271.484 124.0 271.264 124.0H256.612Q256.392 124.0 256.26 123.846Q256.128 123.692 256.172 123.472L259.824 93.72800000000001Q259.868 93.50800000000001 260.022 93.35400000000001Q260.176 93.2 260.396 93.2H275.048Q275.26800000000003 93.2 275.4 93.35400000000001Q275.532 93.50800000000001 275.488 93.72800000000001L274.96 97.99600000000001Q274.916 98.21600000000001 274.762 98.37Q274.608 98.524 274.388 98.524Z M306.284 93.2H311.256Q311.476 93.2 311.608 93.35400000000001Q311.74 93.50800000000001 311.69599999999997 93.72800000000001L308.044 123.472Q308.0 123.692 307.846 123.846Q307.692 124.0 307.472 124.0H301.84Q301.444 124.0 301.312 123.56L298.144 106.532Q298.09999999999997 106.4 297.99 106.422Q297.88 106.444 297.88 106.576L295.856 123.472Q295.812 123.692 295.63599999999997 123.846Q295.46 124.0 295.24 124.0H290.312Q290.092 124.0 289.96 123.846Q289.828 123.692 289.872 123.472L293.524 93.72800000000001Q293.568 93.50800000000001 293.722 93.35400000000001Q293.876 93.2 294.096 93.2H299.68399999999997Q300.08 93.2 300.168 93.64L303.424 110.668Q303.468 110.8 303.578 110.77799999999999Q303.688 110.756 303.688 110.624L305.712 93.72800000000001Q305.756 93.50800000000001 305.90999999999997 93.35400000000001Q306.06399999999996 93.2 306.284 93.2Z M347.552 93.72800000000001 347.024 97.99600000000001Q346.98 98.21600000000001 346.826 98.37Q346.672 98.524 346.452 98.524H341.084Q340.996 98.524 340.93 98.59Q340.86400000000003 98.656 340.86400000000003 98.744L337.82800000000003 123.472Q337.784 123.692 337.63 123.846Q337.476 124.0 337.25600000000003 124.0H332.24Q332.02 124.0 331.88800000000003 123.846Q331.75600000000003 123.692 331.8 123.472L334.836 98.744Q334.92400000000004 98.524 334.66 98.524H329.556Q329.072 98.524 329.072 97.99600000000001L329.6 93.72800000000001Q329.644 93.50800000000001 329.798 93.35400000000001Q329.952 93.2 330.172 93.2H347.112Q347.332 93.2 347.464 93.35400000000001Q347.596 93.50800000000001 347.552 93.72800000000001Z M380.02 98.524H371.088Q370.868 98.524 370.868 98.744L369.988 105.696Q369.988 105.916 370.164 105.916H375.312Q375.532 105.916 375.664 106.07Q375.796 106.224 375.752 106.444L375.224 110.712Q375.18 110.932 375.026 111.086Q374.872 111.24 374.652 111.24H369.548Q369.284 111.24 369.284 111.46000000000001L368.448 118.456Q368.36 118.676 368.624 118.676H377.512Q377.732 118.676 377.886 118.83Q378.04 118.984 377.996 119.20400000000001L377.468 123.472Q377.424 123.692 377.27 123.846Q377.116 124.0 376.896 124.0H362.244Q362.024 124.0 361.892 123.846Q361.76 123.692 361.80400000000003 123.472L365.456 93.72800000000001Q365.5 93.50800000000001 365.654 93.35400000000001Q365.808 93.2 366.028 93.2H380.68Q380.9 93.2 381.032 93.35400000000001Q381.164 93.50800000000001 381.12 93.72800000000001L380.592 97.99600000000001Q380.548 98.21600000000001 380.394 98.37Q380.24 98.524 380.02 98.524ZM371.0 90.208Q371.0 90.03200000000001 371.132 89.85600000000001L374.168 85.36800000000001Q374.388 85.016 374.872 85.016H378.832Q379.228 85.016 379.228 85.28Q379.228 85.5 379.052 85.676L375.224 90.164Q374.916 90.47200000000001 374.564 90.47200000000001H371.44Q371.0 90.47200000000001 371.0 90.208Z"/></svg></div><span class="mut" id="obT">Connexion</span></div>
 <div class="seg obtabs" id="obTabs" role="tablist"><button type="button" role="tab" id="tLog" aria-selected="true" aria-controls="ob0">Se connecter</button><button type="button" role="tab" id="tNew" aria-selected="false" aria-controls="ob1">Créer ma session</button></div>
@@ -1207,11 +1207,11 @@ const jName=id=>S.joueurs.find(j=>j.id===id)?.nom||'Joueur retiré';
 const okPhoto=s=>typeof s==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s);
 const ini=n=>String(n||'?').trim().charAt(0).toUpperCase();
 /* postes : couleur et abréviation */
-const POS={Gardien:['#f2b705','G','#1b1300'],'Défenseur':['#2f7bea','DÉF'],Milieu:['#17a85a','MIL'],Attaquant:['#e5413b','ATT'],Polyvalent:['#9b6cf0','POL']};
+const POS={Gardien:['#f2b705','G','#1b1300'],'Défenseur':['#2b72d9','DÉF'],Milieu:['#128647','MIL'],Attaquant:['#d43c36','ATT'],Polyvalent:['#865dd0','POL']};
 const POSO=Object.keys(POS);
 const pRank=j=>{const i=POSO.indexOf(j?.poste);return i<0?9:i};
 const pVars=j=>{const p=POS[j?.poste];return p?`--pc:${p[0]};--pt:${p[2]||'#fff'}`:''};
-const ptag=j=>`<span class="pos" style="${pVars(j)||'--pc:#7b8494'}" title="${esc(j?.poste||'Poste à définir')}">${POS[j?.poste]?.[1]||'—'}</span>`;
+const ptag=j=>`<span class="pos" style="${pVars(j)||'--pc:#6d7583'}" title="${esc(j?.poste||'Poste à définir')}">${POS[j?.poste]?.[1]||'—'}</span>`;
 /* étoile des joueurs mutés : jaune = mutation, rouge = mutation hors période */
 const mutStar=j=>j?.lic==='mut'||j?.lic==='muthp'?`<span class="mstar" style="color:${j.lic==='mut'?'#f2c200':'#ff3b3b'}" title="${j.lic==='mut'?'Muté':'Muté hors période'}${j.mutD?' le '+pd(j.mutD).toLocaleDateString('fr-FR'):''}" aria-label="${j.lic==='mut'?'Muté':'Muté hors période'}">★</span>`:'';
 const byPos=(a,b)=>pRank(a)-pRank(b)||a.nom.localeCompare(b.nom,'fr');
@@ -1292,7 +1292,7 @@ function rotPlan(s){
   const g=Math.max(0,Math.min(8,+s.gr||0));if(!g)return null;
   const n=Math.max(g,Z.length||g),at=Array.from({length:n},(_,i)=>Z[i]?.lab||('Atelier '+(i+1)));
   const cols=d?['A','B','C','D','J'].map(k=>d.cols[k]):['#c0221b','#f1f3f6','#2f7bea','#f2b705','#ff6a13'];
-  return{g,n,at,rd:+s.rd||0,cols:cols.concat(['#17a85a','#9b6cf0','#7b8494'])};
+  return{g,n,at,rd:+s.rd||0,cols:cols.concat(['#17a85a','#9b6cf0','#6d7583'])};
 }
 function rotTable(s,print){
   const R=rotPlan(s);if(!R)return'';
@@ -1359,7 +1359,7 @@ const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 function renderPerso(){
   const q=norm($('#mQ').value),L=S.exos.filter(x=>!q||norm(x.nom+' '+x.cons+' '+x.pr).includes(q)).sort((a,b)=>(b.maj||0)-(a.maj||0));
   $('#mCards').innerHTML=L.length?L.map(x=>`<article class="ex ph-${esc(x.ph)}"><div class="tags"><span class="tag"><span class="dot"></span>${esc((PH[x.ph]||'').split(' (')[0])}</span><span class="tag">${esc(x.pr)}</span><span class="tag">${esc(x.po)}</span></div>
-  <h3>${esc(x.nom)}</h3><div class="mut">${esc(x.cat)} · ${esc(x.dur)} min${x.eff?' · '+esc(x.eff):''}${x.esp?' · '+esc(x.esp):''}</div>${x.cons?`<p>${esc(x.cons)}</p>`:''}${x.evo?`<p class="evo">Évolution : ${esc(x.evo)}</p>`:''}${x.sch?miniBoard(x.sch):''}
+  <h3 aria-level="2">${esc(x.nom)}</h3><div class="mut">${esc(x.cat)} · ${esc(x.dur)} min${x.eff?' · '+esc(x.eff):''}${x.esp?' · '+esc(x.esp):''}</div>${x.cons?`<p>${esc(x.cons)}</p>`:''}${x.evo?`<p class="evo">Évolution : ${esc(x.evo)}</p>`:''}${x.sch?miniBoard(x.sch):''}
   <div class="ft"><button class="sm pri" data-addex="${esc(x.id)}">+ Séance</button><button class="sm" data-xedit="${esc(x.id)}">Modifier</button>${x.sch?`<button class="sm" data-xopen="${esc(x.id)}">Ardoise</button>`:''}${shareBtn('exos',x.id)}<button class="sm danger ghost" data-del="exos|${esc(x.id)}">Supprimer</button></div></article>`).join(''):`<div class="empty">${S.exos.length?'Aucun exercice ne correspond.':'Ta bibliothèque est vide. Crée ton premier exercice avec le formulaire.'}</div>`;
 }
 function fillSch(){
@@ -1527,16 +1527,16 @@ function moFiche(jid,d){
   const t=di(d),days=[...Array(28)].map((_,k)=>t-27+k),lab=x=>pd(ymd(new Date(Math.round((x+.5)*864e5)))).toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
   const M=moAll('meteo'),strip=days.map(x=>{const m=M.find(y=>di(y.date)===x&&y.entries?.[jid]?.c),c=m?METc(m.entries[jid].c):null;return`<i style="background:${c?c[3]:'transparent'}" title="${esc(lab(x))}${c?' : '+c[1]:''}"></i>`}).join('');
   const H=hoHist(jid).slice(-14),hmax=20;
-  const hb=H.map(h=>{const ev=hoEval(jid,h.date,h.e);return`<div title="${esc(fmtD(h.date))} · ${h.i}/20"><span style="height:${h.i/hmax*100}%;background:${ev?{r:'#d7322e',o:'#f08a24',g:'#1f9d55',n:'#7b8494'}[ev.al]:'#7b8494'}"></span><b>${h.i}</b></div>`}).join('');
+  const hb=H.map(h=>{const ev=hoEval(jid,h.date,h.e);return`<div title="${esc(fmtD(h.date))} · ${h.i}/20"><span style="height:${h.i/hmax*100}%;background:${ev?{r:'#d7322e',o:'#f08a24',g:'#1f9d55',n:'#6d7583'}[ev.al]:'#6d7583'}"></span><b>${h.i}</b></div>`}).join('');
   const mean=H.length?H.reduce((a,h)=>a+h.i,0)/H.length:null;
   const R=moAll('rpe').filter(r=>r.groupe===j.groupe),load=days.map(x=>R.filter(r=>di(r.date)===x).reduce((a,r)=>a+rpeLoad(r,r.entries?.[jid]),0)),lm=Math.max(1,...load);
   const old=S.rpe.filter(r=>['fat','som','cou','str'].every(k=>r.entries?.[jid]?.[k])).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
   const st=moPlayerState(j,d),prs=prSeason(j);
   $('#moFiche').innerHTML=`<div class="mo-fh">${av(j)}<div><b style="font-size:19px">${esc(j.nom)}</b><div class="mut">${ptag(j)}${esc(j.poste||'Poste à définir')} · ${esc(j.groupe)}</div><div style="margin-top:4px">${st.lvl==='g'?'🟢 RAS':(st.lvl==='r'?'🔴 ':'🟠 ')+esc(st.why.join(', '))}</div>${prs?`<div class="mut" style="margin-top:2px">Présence (saison) : ${esc(prs)}</div>`:''}</div></div>
-  <h4 class="ak-h" style="margin-top:14px">Météo · 28 jours</h4><div class="mo-strip">${strip}</div><div class="bax"><span>${esc(lab(days[0]))}</span><span>${esc(lab(t))}</span></div>
-  <h4 class="ak-h" style="margin-top:14px">Hooper · derniers questionnaires ${mean!=null?`<span class="mut" style="font:400 14px Rubik">moyenne ${fr(mean,1)}/20 (plus c'est bas, mieux c'est)</span>`:''}</h4>${H.length?`<div class="mo-hb">${hb}</div>`:'<p class="mut" style="margin:0">Aucun questionnaire.</p>'}
-  <h4 class="ak-h" style="margin-top:14px">Charge RPE · 28 jours <span class="mut" style="font:400 14px Rubik">7 j : ${fr(st.lr.acute||0,0)} UA${st.lr.acwr!=null?' · ACWR '+fr(st.lr.acwr,2):''}</span></h4><div class="bars mo-lb">${load.map((v,k)=>`<div style="height:${v?Math.max(2,v/lm*100):0}%" title="${esc(lab(days[k]))} · ${fr(v,0)} UA"></div>`).join('')}</div>
-  ${old.length?`<h4 class="ak-h" style="margin-top:14px">Ancien Hooper (sur 7 par question, total sur 28)</h4><p class="mut" style="margin:0">${old.map(r=>{const e=r.entries[jid];return`${esc(fmtD(r.date))} : ${e.fat+e.som+e.cou+e.str}/28`}).join(' · ')}</p>`:''}`;
+  <h4 aria-level="3" class="ak-h" style="margin-top:14px">Météo · 28 jours</h4><div class="mo-strip">${strip}</div><div class="bax"><span>${esc(lab(days[0]))}</span><span>${esc(lab(t))}</span></div>
+  <h4 aria-level="3" class="ak-h" style="margin-top:14px">Hooper · derniers questionnaires ${mean!=null?`<span class="mut" style="font:400 14px Rubik">moyenne ${fr(mean,1)}/20 (plus c'est bas, mieux c'est)</span>`:''}</h4>${H.length?`<div class="mo-hb">${hb}</div>`:'<p class="mut" style="margin:0">Aucun questionnaire.</p>'}
+  <h4 aria-level="3" class="ak-h" style="margin-top:14px">Charge RPE · 28 jours <span class="mut" style="font:400 14px Rubik">7 j : ${fr(st.lr.acute||0,0)} UA${st.lr.acwr!=null?' · ACWR '+fr(st.lr.acwr,2):''}</span></h4><div class="bars mo-lb">${load.map((v,k)=>`<div style="height:${v?Math.max(2,v/lm*100):0}%" title="${esc(lab(days[k]))} · ${fr(v,0)} UA"></div>`).join('')}</div>
+  ${old.length?`<h4 aria-level="3" class="ak-h" style="margin-top:14px">Ancien Hooper (sur 7 par question, total sur 28)</h4><p class="mut" style="margin:0">${old.map(r=>{const e=r.entries[jid];return`${esc(fmtD(r.date))} : ${e.fat+e.som+e.cou+e.str}/28`}).join(' · ')}</p>`:''}`;
 }
 $('#moJ').onchange=()=>moFiche($('#moJ').value,$('#moD').value||today());
 $('#moBTab').addEventListener('click',e=>{const r=e.target.closest('[data-moj]');if(!r)return;$('#moJ').value=r.dataset.moj;moFiche(r.dataset.moj,$('#moD').value||today());$('#moFiche').scrollIntoView({behavior:'smooth',block:'start'})});
@@ -1613,9 +1613,9 @@ function kRender(){
     const set=q==='rpe'?`<div class="row"><div><label for="kaT">Séance</label><select id="kaT">${opts(['Entraînement','Match'],w.type||'Entraînement')}</select></div><div><label for="kaD">Durée (min)</label><input id="kaD" type="number" min="1" max="300" inputmode="numeric" value="${esc(w.duree||'')}"></div></div>`
       :q==='hooper'?`<div class="row"><div><label for="kaC">Questionnaire</label><select id="kaC">${opts([['Match','Avant le match'],['Entraînement','Avant l’entraînement']],w.ctx||'Match')}</select></div></div>`:'';
     k.innerHTML=head.replace('<div class="k-head">','<div class="k-head k-adm-h"><span class="k-chip k-chip-a">🔓 Mode admin</span>')+
-      `<div class="k-adm"><section><h3>Réglages</h3><div class="row"><div><label for="kaDate">Date</label><input id="kaDate" type="date" value="${esc(KS.d)}"></div></div>${set}</section>
-      <section><h3>Alertes ${AL.length?`(${AL.length})`:''}</h3>${AL.length?AL.map(([p,t])=>`<p><b>${esc(p.nom)}</b> · ${esc(t)}</p>`).join(''):'<p class="mut">Aucune alerte pour ce questionnaire.</p>'}</section>
-      <section><h3>Réponses</h3>${P.map(p=>{const e=w.entries[p.id];return`<div class="k-row"><b>${esc(p.nom)}</b><span>${ans(e)}</span><div class="acts"><button class="sm" data-k="fix:${esc(p.id)}">${kDone(q,e)?'Modifier':'Répondre'}</button>${e?`<button class="sm danger ghost" data-k="del:${esc(p.id)}">Effacer</button>`:''}</div></div>`}).join('')}</section></div>
+      `<div class="k-adm"><section><h3 aria-level="2">Réglages</h3><div class="row"><div><label for="kaDate">Date</label><input id="kaDate" type="date" value="${esc(KS.d)}"></div></div>${set}</section>
+      <section><h3 aria-level="2">Alertes ${AL.length?`(${AL.length})`:''}</h3>${AL.length?AL.map(([p,t])=>`<p><b>${esc(p.nom)}</b> · ${esc(t)}</p>`).join(''):'<p class="mut">Aucune alerte pour ce questionnaire.</p>'}</section>
+      <section><h3 aria-level="2">Réponses</h3>${P.map(p=>{const e=w.entries[p.id];return`<div class="k-row"><b>${esc(p.nom)}</b><span>${ans(e)}</span><div class="acts"><button class="sm" data-k="fix:${esc(p.id)}">${kDone(q,e)?'Modifier':'Répondre'}</button>${e?`<button class="sm danger ghost" data-k="del:${esc(p.id)}">Effacer</button>`:''}</div></div>`}).join('')}</section></div>
       <div class="k-foot"><button class="pri" data-k="play">↩ Revenir au mode joueur</button><button class="ghost" data-k="quit">Quitter le mode joueur</button></div>`;
   }
 }
@@ -1660,9 +1660,9 @@ function jrRender(){
     $('#jrBody').innerHTML=`<div class="panel"><div class="pb"><div class="empty">Aucune séance enregistrée le ${esc(fmtD(d))}.${nx?`<br><br><button class="pri" data-jrgo="${esc(nx.id)}">Voir la prochaine : ${esc(fmtD(nx.date))} · ${esc(nx.groupe)} · ${esc(nx.titre)}</button>`:''}<br><br><a href="#seances">Préparer une séance</a></div></div></div>`;return}
   const B=s.blocs||[],tot=B.reduce((a,b)=>a+(+b.duree||0),0),h=jrHeure(s),pl=S.tactiques.find(t=>t.id===s.plan);let t0=0;
   $('#jrBody').innerHTML=`<article class="panel jr-head"><div class="pb"><span class="k-chip jr-chip">${esc(s.groupe)} · ${esc(pd(s.date).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}))}${h?' · '+esc(h.replace(':','h')):''}</span><h2>${esc(s.titre)}</h2>${s.obj?`<p class="jr-obj">🎯 ${esc(s.obj)}</p>`:''}<p class="mut" style="margin:6px 0 0">⏱ ${tot} min · ${B.length} exercice${B.length>1?'s':''}</p></div></article>`+
-    (pl||rotPlan(s)?`<article class="panel"><div class="ph"><h3>Plan d’ensemble</h3></div><div class="pb">${pl?akMini(pl,'jr-sch'):''}${rotTable(s)?`<div class="scroll" style="margin-top:10px">${rotTable(s)}</div>`:''}</div></article>`:'')+
+    (pl||rotPlan(s)?`<article class="panel"><div class="ph"><h3 aria-level="2">Plan d’ensemble</h3></div><div class="pb">${pl?akMini(pl,'jr-sch'):''}${rotTable(s)?`<div class="scroll" style="margin-top:10px">${rotTable(s)}</div>`:''}</div></article>`:'')+
     (B.length?B.map((b,i)=>{const x=S.exos.find(e=>e.id===b.exId),sch=x?.sch?(S.tactiques.find(t=>t.id===x.schId)||x.sch):null,a=t0;t0+=+b.duree||0;
-      return`<article class="panel jr-ex"><div class="ph"><h3><span class="jr-n">${i+1}</span>${esc(b.nom)}</h3><span class="jr-t">${a}′ → ${t0}′ · <b>${esc(b.duree)} min</b></span></div><div class="pb">
+      return`<article class="panel jr-ex"><div class="ph"><h3 aria-level="2"><span class="jr-n">${i+1}</span>${esc(b.nom)}</h3><span class="jr-t">${a}′ → ${t0}′ · <b>${esc(b.duree)} min</b></span></div><div class="pb">
       ${x?`<div class="tags" style="margin-bottom:8px">${PH[x.ph]?`<span class="tag">${esc(PH[x.ph].split(' (')[0])}</span> `:''}${x.pr?`<span class="tag">${esc(x.pr)}</span> `:''}${x.po?`<span class="tag">${esc(x.po)}</span>`:''}</div>`:b.po?`<div class="tags" style="margin-bottom:8px"><span class="tag">${esc(b.po)}</span></div>`:''}
       ${sch?akMini(sch,'jr-sch'):''}
       ${x&&(x.eff||x.esp)?`<p class="jr-l">👥 ${esc([x.eff,x.esp].filter(Boolean).join(' · '))}</p>`:''}
@@ -1898,7 +1898,7 @@ function renderTests(){
   <div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Joueur</th><th class="r">${esc(T.u)}</th><th>Niveau dans le groupe</th><th class="r">Évolution</th><th>Interprétation</th></tr></thead><tbody>${rows.map((r,i)=>{const w=mx===mn?100:T.hi?20+80*(r.c.m-mn)/(mx-mn):20+80*(mx-r.c.m)/(mx-mn);const dv=r.pc?r.c.m-r.pc.m:null;const good=dv!=null&&(T.hi?dv>0:dv<0);
   return`<tr><td class="num">${i+1}</td><td>${ptag(mJp(r.id))}<b>${esc(jName(r.id))}</b></td><td class="r num" style="font-size:18px">${fr(r.c.m,2)}</td><td style="min-width:90px"><span class="hbar" style="width:${w}%"></span><span class="mut">${mean?fr((r.c.m-mean)/mean*100,0)+' % / moy.':''}</span></td><td class="r">${dv==null||dv===0?'—':`<span class="${good?'up':'dn'}">${dv>0?'+':''}${fr(dv,2)}</span>`}</td><td style="font-size:14px">${esc(r.c.t)}</td></tr>`}).join('')}</tbody></table></div>`;
   if(['vma','leger'].includes(T.id)){const pcts=[80,90,100,105,110,120],durs=[10,15,20,30];
-    $('#tZones').innerHTML=`<h3 style="margin:20px 0 6px">Distances d'intermittent par joueur (m)</h3><p class="mut">Pour un 15-15, chaque joueur court la distance de sa ligne pendant 15 s. Base : VMA du dernier test.</p><div class="row" style="margin-bottom:8px"><div><label for="zPct">Intensité</label><select id="zPct">${opts(pcts.map(p=>[String(p),p+' % VMA']),'100')}</select></div></div><div class="scroll"><table class="zt" id="zTab"></table></div>`;
+    $('#tZones').innerHTML=`<h3 aria-level="2" style="margin:20px 0 6px">Distances d'intermittent par joueur (m)</h3><p class="mut">Pour un 15-15, chaque joueur court la distance de sa ligne pendant 15 s. Base : VMA du dernier test.</p><div class="row" style="margin-bottom:8px"><div><label for="zPct">Intensité</label><select id="zPct">${opts(pcts.map(p=>[String(p),p+' % VMA']),'100')}</select></div></div><div class="scroll"><table class="zt" id="zTab"></table></div>`;
     const fill=()=>{const p=+$('#zPct').value;$('#zTab').innerHTML=`<thead><tr><th>Joueur</th><th>VMA</th>${durs.map(d=>`<th>${d} s</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(jName(r.id))}</td><td class="num">${fr(r.c.m)}</td>${durs.map(d=>`<td class="num">${d15(r.c.m,p,d)}</td>`).join('')}</tr>`).join('')}</tbody>`};
     fill();$('#zPct').onchange=fill;
   }else $('#tZones').innerHTML='';}
@@ -1936,7 +1936,7 @@ $('#catSave').onclick=async()=>{if(!catDraft.length){toast('Garde au moins une c
 function renderJ(){
   $('#jLeg').innerHTML=POSO.map(p=>`<span>${ptag({poste:p})}${p}</span>`).join('')+`<span>${ptag({})}À définir</span>`;
   const tot=GROUPES.reduce((a,g)=>a+players(g).length,0);$('#jCount').textContent=tot+' joueur'+(tot>1?'s':'');
-  $('#jList').innerHTML=GROUPES.length?GROUPES.map(g=>{const P=players(g);return`<h3 style="margin:4px 0 8px">${esc(g)} <span class="mut" style="font-family:Rubik;font-size:15px">${P.length} joueur${P.length>1?'s':''}</span></h3>${P.length?`<div class="pcs">${P.slice().sort(byPos).map(j=>`<div class="pc"${pSt(j)}>${av(j)}<div><b style="font-size:17px">${esc(j.nom)}</b>${mutStar(j)}<div class="mut">${ptag(j)}${esc(j.poste||'Poste à définir')}${j.annee?' · '+esc(j.annee):''}</div>${(()=>{const x=prStatus(today(),j.groupe,j.id);return x?.s==='blesse'&&x.until&&x.until>=today()?`<div class="pr-inj">🤕 Indisponible jusqu’au ${esc(fmtShort(x.until))}</div>`:''})()}</div><div class="acts"><button class="sm" data-jedit="${esc(j.id)}">Modifier</button><button class="sm danger ghost" data-del="joueurs|${esc(j.id)}">Retirer</button></div></div>`).join('')}</div>`:'<p class="mut">Aucun joueur.</p>'}`}).join('<div style="height:18px"></div>'):'<div class="empty">Choisis tes catégories pour commencer.</div>';
+  $('#jList').innerHTML=GROUPES.length?GROUPES.map(g=>{const P=players(g);return`<h3 aria-level="2" style="margin:4px 0 8px">${esc(g)} <span class="mut" style="font-family:Rubik;font-size:15px">${P.length} joueur${P.length>1?'s':''}</span></h3>${P.length?`<div class="pcs">${P.slice().sort(byPos).map(j=>`<div class="pc"${pSt(j)}>${av(j)}<div><b style="font-size:17px">${esc(j.nom)}</b>${mutStar(j)}<div class="mut">${ptag(j)}${esc(j.poste||'Poste à définir')}${j.annee?' · '+esc(j.annee):''}</div>${(()=>{const x=prStatus(today(),j.groupe,j.id);return x?.s==='blesse'&&x.until&&x.until>=today()?`<div class="pr-inj">🤕 Indisponible jusqu’au ${esc(fmtShort(x.until))}</div>`:''})()}</div><div class="acts"><button class="sm" data-jedit="${esc(j.id)}">Modifier</button><button class="sm danger ghost" data-del="joueurs|${esc(j.id)}">Retirer</button></div></div>`).join('')}</div>`:'<p class="mut">Aucun joueur.</p>'}`}).join('<div style="height:18px"></div>'):'<div class="empty">Choisis tes catégories pour commencer.</div>';
   $('#exNote').style.display=COLS.some(c=>S[c].some(x=>x.ex))?'block':'none';
 }
 $('#jList').addEventListener('click',e=>{const id=e.target.dataset.jedit;if(!id)return;const j=S.joueurs.find(x=>x.id===id);if(!j)return;jEdit=id;jPhoto=okPhoto(j.photo)?j.photo:null;
@@ -2190,7 +2190,7 @@ function renderHome(){
   $('#hProg').innerHTML=I.length?I.slice(0,8).map(i=>`<a class="prg" href="${i.k==='se'?'#seances':'#calendrier'}"><span class="dte">${esc(dShort(i.date))}</span><span class="tag"><span class="dot t-${esc(i.type)}"></span>${esc(i.type)}</span><span class="tt">${esc(i.titre)}${i.groupe?` <span class="mut">· ${esc(i.groupe)}</span>`:''}</span><span class="num">${esc(i.heure?i.heure.replace(':','h'):'—')}</span></a>`).join(''):'<div class="empty" style="margin:0 14px 14px">Aucun rendez-vous à venir.</div>';
   // classement de charge
   const g=$('#hG').value,T=(g?rows.filter(r=>r.g===g):rows).slice().sort((a,b)=>b.acute-a.acute||a.j.nom.localeCompare(b.j.nom,'fr'));
-  $('#hTab').innerHTML=T.length?`<div class="lgt"><table><thead><tr><th></th><th>#</th><th>Joueur</th><th>Cat.</th><th class="r">7 j (UA)</th><th class="r">ACWR</th><th class="r">Mono.</th></tr></thead><tbody>${T.map((r,i)=>`<tr><td class="zb" style="--zc:${ZC[zOf(r.acwr)]||'transparent'}"></td><td class="num">${i+1}</td><td>${av(r.j,'s')}${ptag(r.j)}${esc(r.j.nom)}</td><td>${esc(r.g)}</td><td class="r num">${fr(r.acute,0)}</td><td class="r">${r.acwr==null?'—':`<span class="pill ${zOf(r.acwr)}">${fr(r.acwr,2)}</span>`}</td><td class="r">${r.mono==null?'—':fr(r.mono,1)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty" style="margin:0 14px 6px">Ajoute des joueurs et saisis le RPE pour voir le classement.</div>';
+  $('#hTab').innerHTML=T.length?`<div class="lgt"><table><thead><tr><th><span class="sr">Zone de charge</span></th><th>#</th><th>Joueur</th><th>Cat.</th><th class="r">7 j (UA)</th><th class="r">ACWR</th><th class="r">Mono.</th></tr></thead><tbody>${T.map((r,i)=>`<tr><td class="zb" style="--zc:${ZC[zOf(r.acwr)]||'transparent'}"></td><td class="num">${i+1}</td><td>${av(r.j,'s')}${ptag(r.j)}${esc(r.j.nom)}</td><td>${esc(r.g)}</td><td class="r num">${fr(r.acute,0)}</td><td class="r">${r.acwr==null?'—':`<span class="pill ${zOf(r.acwr)}">${fr(r.acwr,2)}</span>`}</td><td class="r">${r.mono==null?'—':fr(r.mono,1)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty" style="margin:0 14px 6px">Ajoute des joueurs et saisis le RPE pour voir le classement.</div>';
 }
 $('#mF').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mFilt=b.dataset.f;renderHome()});
 $('#hDots').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showUne(+b.dataset.i)});
@@ -2343,7 +2343,7 @@ function evRender(){
   const j=S.joueurs.find(x=>x.id===evJ);
   if(j){const n=evDoc(j.id,sa,evPer)?.n||{},i=P.findIndex(x=>x.id===j.id);
     $('#evT').textContent=j.nom+' · '+EVPER.find(x=>x[0]===evPer)[1];
-    $('#evForm').innerHTML=evDomsFor(j).map(d=>{const a=evAvg(n,d);return`<div class="ev-dom"><h4>${esc(d.nom)}<span class="mut" style="font:500 14px Rubik">${a!=null?'moyenne '+fr(a,1):''}</span></h4>${d.crit.map(c=>`<div class="ev-row"><span>${esc(c.nom)}</span><div class="ev-b" role="group" aria-label="${esc(c.nom)}">${EVS.map(([v,l,col])=>`<button data-evn="${esc(c.id)}|${v}" aria-pressed="${n[c.id]===v}" title="${l}" style="--c:${col}">${v}</button>`).join('')}</div></div>`).join('')}</div>`}).join('')
+    $('#evForm').innerHTML=evDomsFor(j).map(d=>{const a=evAvg(n,d);return`<div class="ev-dom"><h4 aria-level="3">${esc(d.nom)}<span class="mut" style="font:500 14px Rubik">${a!=null?'moyenne '+fr(a,1):''}</span></h4>${d.crit.map(c=>`<div class="ev-row"><span>${esc(c.nom)}</span><div class="ev-b" role="group" aria-label="${esc(c.nom)}">${EVS.map(([v,l,col])=>`<button data-evn="${esc(c.id)}|${v}" aria-pressed="${n[c.id]===v}" title="${l}" style="--c:${col}">${v}</button>`).join('')}</div></div>`).join('')}</div>`}).join('')
       +`<div class="ev-nav"><button class="ghost" data-evgo="${i-1}"${i<=0?' disabled':''}>← ${esc(P[i-1]?kFirst(P[i-1],P):'')}</button><a class="btn ghost" href="#bilan?j=${esc(j.id)}">Voir le bilan</a><button class="ghost" data-evgo="${i+1}"${i>=P.length-1?' disabled':''}>${esc(P[i+1]?kFirst(P[i+1],P):'')} →</button></div>`;
   }else{$('#evT').textContent='Noter un joueur';$('#evForm').innerHTML=''}
   // classement
@@ -2500,7 +2500,7 @@ function renderCz(){$('#czPitch').innerHTML=pitchHTML();$('#czSysL').textContent
 const CZF=[['obj','Objectifs du match'],['att','Avec le ballon'],['def','Sans le ballon'],['adv','Sur l’adversaire'],['mot','Mot de la fin']];
 $('#czShow').onclick=()=>{if(!MD)return;const p=$('#pres');
   p.innerHTML=`<div class="acts" style="justify-content:space-between;align-items:center"><h2 id="presT">${esc(MD.groupe)} – ${esc(MD.adv)}</h2><button id="presX">Fermer</button></div><p class="mut" style="color:#c9d3e3;font-size:18px">${esc(fmtD(MD.date))}${MD.heure?' · '+esc(MD.heure.replace(':','h')):''} · ${esc(MD.lieu||'')}${MD.cz.sys?' · Système '+esc(MD.cz.sys):''}</p>
-  <div class="pg"><div>${pitchHTML()}</div><div>${CZF.filter(([k])=>MD.cz[k]).map(([k,l])=>`<h3>${l}</h3><p>${esc(MD.cz[k])}</p>`).join('')||'<p>Écris ta causerie dans le formulaire.</p>'}</div></div>`;
+  <div class="pg"><div>${pitchHTML()}</div><div>${CZF.filter(([k])=>MD.cz[k]).map(([k,l])=>`<h3 aria-level="2">${l}</h3><p>${esc(MD.cz[k])}</p>`).join('')||'<p>Écris ta causerie dans le formulaire.</p>'}</div></div>`;
   p.hidden=false;$('#presX').focus();$('#presX').onclick=closePres};
 const closePres=()=>{$('#pres').hidden=true;$('#czShow').focus()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#pres').hidden)closePres()});
@@ -2643,7 +2643,7 @@ $('#phNew').addEventListener('keydown',e=>{if(e.key==='Enter'){phAddV(e.target.v
 // --- Projet de jeu (club ou une catégorie)
 let pjKey=localStorage.getItem('co-pj')||'club';
 const pjNew=()=>({cle:pjKey,sys:'',style:[],p:{},s:{}});
-$('#pjPhases').innerHTML=IDP.map(([k,l])=>`<article class="panel"><div class="ph"><h3>${l}</h3></div><div class="pb"><label for="pj_${k}">Principes (un par ligne)</label><textarea id="pj_${k}" data-pj="p.${k}" style="min-height:110px"></textarea><label for="pjs_${k}" style="margin-top:10px">Schéma de l'ardoise tactique</label><select id="pjs_${k}" data-pj="s.${k}"></select><div class="pjmini" id="pjm_${k}"></div></div></article>`).join('');
+$('#pjPhases').innerHTML=IDP.map(([k,l])=>`<article class="panel"><div class="ph"><h3 aria-level="2">${l}</h3></div><div class="pb"><label for="pj_${k}">Principes (un par ligne)</label><textarea id="pj_${k}" data-pj="p.${k}" style="min-height:110px"></textarea><label for="pjs_${k}" style="margin-top:10px">Schéma de l'ardoise tactique</label><select id="pjs_${k}" data-pj="s.${k}"></select><div class="pjmini" id="pjm_${k}"></div></div></article>`).join('');
 function renderProjet(){
   const keys=[['club','Le club (toutes catégories)'],...GROUPES.map(g=>[g,g])];if(!keys.some(k=>k[0]===pjKey))pjKey='club';
   $('#pjFor').innerHTML=opts(keys,pjKey);
