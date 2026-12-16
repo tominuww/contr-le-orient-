@@ -250,6 +250,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cal .td .d{background:var(--acc);color:#fff;border-radius:50%}
 .cal .sel{outline:3px solid var(--acc);outline-offset:-3px}
 .cal .d{display:inline-grid;place-items:center;width:26px;height:26px;font-weight:700}
+.chip[data-evo],.chip[data-seo]{cursor:pointer}.chip[data-evo]:hover,.chip[data-seo]:hover{filter:brightness(1.15);outline:1px solid #fff}
 .chip{display:block;border-radius:3px;padding:1px 5px;margin-top:2px;color:#fff;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background:var(--c)}
 .t-Entraînement{--c:#0e6b3a}.t-Match{--c:#d23f38}.t-Plateau{--c:#1f5fd6}.t-Tournoi{--c:#c2510c}.t-Réunion{--c:#5a6372}.t-Tests{--c:#8a4bd1}.t-Séance{--c:#0a5530}
 @media(max-width:600px){.cal>div{min-height:58px}.chip{display:inline-block;width:9px;height:9px;padding:0;margin:1px;border-radius:50%;text-indent:-99px}}
@@ -667,7 +668,7 @@ body.kiosk-on{overflow:hidden}
 <div id="sRotT"></div>
 <h3 aria-level="2" style="margin:18px 0 10px">Déroulé</h3>
 <div id="sBlocs"></div>
-<div class="total"><span class="mut">Durée totale</span><span><span class="num" id="sTot">0</span> min</span></div>
+<div class="total"><span class="mut">Durée totale</span><span><span class="num" id="sTot">0</span> min<span class="mut" id="sPrevu"></span></span></div>
 <div class="row" style="margin-top:14px">
 <button class="pri" id="sSave">Enregistrer la séance</button>
 <button id="sNew" class="ghost">Nouvelle séance</button>
@@ -1118,6 +1119,11 @@ body.kiosk-on{overflow:hidden}
 </form></dialog>
 <div class="pres" id="pres" hidden role="dialog" aria-modal="true" aria-labelledby="presT"></div>
 <div class="kiosk" id="kiosk" hidden role="dialog" aria-modal="true" aria-label="Mode joueur"></div>
+<dialog id="seDlg" aria-labelledby="seDlgH"><form method="dialog" class="pb">
+<h2 id="seDlgH" style="margin-bottom:8px">Remplacer la séance en cours ?</h2>
+<p style="margin:0 0 14px">Le concepteur contient <b id="seDlgT"></b>, pas encore enregistrée. La remplacer par la séance de cet entraînement ?</p>
+<div class="acts"><button class="pri" value="ok">Remplacer</button><button class="ghost" value="cancel">Annuler</button></div>
+</form></dialog>
 <dialog id="pDlg" aria-labelledby="pDlgT"><form method="dialog" class="pb">
 <h2 id="pDlgT" style="margin-bottom:6px">Planifier des séances</h2>
 <p class="mut" style="margin:0 0 10px">Crée d'un coup les entraînements réguliers de la saison dans le calendrier.</p>
@@ -1317,7 +1323,7 @@ function renderBlocs(){
   <div class="ctl"><button class="sm" data-mv="${i}|-1" aria-label="Monter">↑</button><button class="sm" data-mv="${i}|1" aria-label="Descendre">↓</button><button class="sm danger" data-rm="${i}" aria-label="Retirer">✕</button></div></div>`).join(''):'<div class="empty">Aucun exercice. Ouvre la bibliothèque et clique sur « + Séance ».</div>';
   sumBlocs();
 }
-const sumBlocs=()=>{$('#sTot').textContent=draft.blocs.reduce((a,b)=>a+(+b.duree||0),0)};
+const sumBlocs=()=>{$('#sTot').textContent=draft.blocs.reduce((a,b)=>a+(+b.duree||0),0);const ev=S.events.find(e=>e.id===draft.ev)||S.events.find(e=>e.date===draft.date&&e.groupe===draft.groupe&&e.type==='Entraînement');const pv=$('#sPrevu');if(pv)pv.textContent=ev?.duree?` / ${ev.duree} min prévues${ev.heure?' · début '+ev.heure.replace(':','h'):''}`:ev?.heure?` · début ${ev.heure.replace(':','h')}`:''};
 $('#sBlocs').addEventListener('input',e=>{const i=e.target.dataset.bi;if(i==null)return;draft.blocs[i][e.target.dataset.f]=e.target.dataset.f==='duree'?+e.target.value:e.target.value;sumBlocs();keepDraft()});
 $('#sBlocs').addEventListener('click',e=>{
   const mv=e.target.dataset.mv,rm=e.target.dataset.rm;
@@ -1332,7 +1338,9 @@ $('#sSave').onclick=async()=>{
   if(!draft.titre.trim()){toast('Donne un thème à la séance');$('#sTitre').focus();return}
   const{id,...o}=draft;o.duree=o.blocs.reduce((a,b)=>a+(+b.duree||0),0);
   const prev=S.seances.find(s=>s.id===id);if(prev?.ex)o.ex=true;
-  if(await save('seances',id,o)){toast('Séance enregistrée');draft=newDraft();keepDraft();loadDraftForm()}
+  if(!o.ev){const ev=S.events.find(e=>e.date===o.date&&e.groupe===o.groupe&&e.type==='Entraînement'&&!S.seances.some(x=>x.ev===e.id&&x.id!==id));if(ev)o.ev=ev.id}
+  else{const ev=S.events.find(e=>e.id===o.ev);if(!ev||ev.date!==o.date||ev.groupe!==o.groupe)delete o.ev}
+  if(await save('seances',id,o)){toast('Séance enregistrée');draft=newDraft();keepDraft();loadDraftForm();jrId=id;$('#jrD').value=o.date;location.hash='#jour?id='+id}
 };
 $('#sNew').onclick=()=>{draft=newDraft();keepDraft();loadDraftForm()};
 $('#sFilt').onchange=renderSeances;
@@ -1669,14 +1677,15 @@ $('#kiosk').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='kE
 
 /* ---------- SÉANCE DU JOUR (lecture simple sur téléphone) ---------- */
 let jrId=null;
-const jrHeure=s=>S.events.find(e=>e.date===s.date&&e.groupe===s.groupe&&e.type==='Entraînement')?.heure||'';
+const jrHeure=s=>(S.events.find(e=>e.id===s.ev)||S.events.find(e=>e.date===s.date&&e.groupe===s.groupe&&e.type==='Entraînement'))?.heure||'';
 function jrRender(){
   const d=$('#jrD').value||today(),L=S.seances.filter(s=>s.date===d).sort((a,b)=>String(a.groupe).localeCompare(String(b.groupe))||String(jrHeure(a)).localeCompare(String(jrHeure(b))));
   if(!L.some(s=>s.id===jrId))jrId=L[0]?.id||null;
   $('#jrS').innerHTML=L.length?opts(L.map(s=>[s.id,`${s.groupe} · ${s.titre}`]),jrId):'<option value="">Aucune séance ce jour-là</option>';
   const s=S.seances.find(x=>x.id===jrId)||(jrId?null:null);
   if(!s){const nx=S.seances.filter(x=>x.date>d).sort((a,b)=>a.date.localeCompare(b.date))[0];
-    $('#jrBody').innerHTML=`<div class="panel"><div class="pb"><div class="empty">Aucune séance enregistrée le ${esc(fmtD(d))}.${nx?`<br><br><button class="pri" data-jrgo="${esc(nx.id)}">Voir la prochaine : ${esc(fmtD(nx.date))} · ${esc(nx.groupe)} · ${esc(nx.titre)}</button>`:''}<br><br><a href="#seances">Préparer une séance</a></div></div></div>`;return}
+    const EV=S.events.filter(e=>e.date===d&&e.type==='Entraînement'&&e.groupe&&!seFor(e)).sort((a,b)=>String(a.heure).localeCompare(String(b.heure)));
+    $('#jrBody').innerHTML=EV.map(e=>`<article class="panel jr-plan"><div class="pb"><span class="k-chip jr-chip">${esc(e.groupe)} · ${esc(pd(e.date).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}))}${e.heure?' · '+esc(e.heure.replace(':','h')):''}</span><h2>Entraînement prévu</h2><p class="mut" style="margin:4px 0 12px">${[e.duree?durTxt(e.duree):'',e.lieu||''].filter(Boolean).map(esc).join(' · ')||'Pas encore de séance préparée.'}</p><button class="pri" data-evo="${esc(e.id)}">＋ Créer la séance</button></div></article>`).join('')+`<div class="panel"><div class="pb"><div class="empty">Aucune séance enregistrée le ${esc(fmtD(d))}.${nx?`<br><br><button class="pri" data-jrgo="${esc(nx.id)}">Voir la prochaine : ${esc(fmtD(nx.date))} · ${esc(nx.groupe)} · ${esc(nx.titre)}</button>`:''}<br><br><a href="#seances">Préparer une séance</a></div></div></div>`;return}
   const B=s.blocs||[],tot=B.reduce((a,b)=>a+(+b.duree||0),0),h=jrHeure(s),pl=S.tactiques.find(t=>t.id===s.plan);let t0=0;
   $('#jrBody').innerHTML=`<article class="panel jr-head"><div class="pb"><span class="k-chip jr-chip">${esc(s.groupe)} · ${esc(pd(s.date).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}))}${h?' · '+esc(h.replace(':','h')):''}</span><h2>${esc(s.titre)}</h2>${s.obj?`<p class="jr-obj">🎯 ${esc(s.obj)}</p>`:''}<p class="mut" style="margin:6px 0 0">⏱ ${tot} min · ${B.length} exercice${B.length>1?'s':''}</p></div></article>`+
     (pl||rotPlan(s)?`<article class="panel"><div class="ph"><h3 aria-level="2">Plan d’ensemble</h3></div><div class="pb">${pl?akMini(pl,'jr-sch'):''}${rotTable(s)?`<div class="scroll" style="margin-top:10px">${rotTable(s)}</div>`:''}</div></article>`:'')+
@@ -1806,6 +1815,16 @@ const durTxt=m=>{m=+m;if(!m)return'';const h=Math.floor(m/60),r=m%60;return h?`$
 let calM=new Date();calM.setDate(1);let calSel=null,eEdit=null;
 $('#eDate').value=today();
 const evItems=()=>[...S.events.map(e=>({...e,k:'ev'})),...S.seances.map(s=>({id:s.id,k:'se',type:'Séance',titre:s.titre,groupe:s.groupe,date:s.date,heure:'',lieu:(s.duree||0)+' min'}))];
+/* créer la séance d'un entraînement prévu au calendrier */
+const seFor=ev=>S.seances.find(x=>x.ev===ev.id)||S.seances.find(x=>x.date===ev.date&&x.groupe===ev.groupe&&!x.ev);
+function seOpenEv(id,force){const ev=S.events.find(x=>x.id===id);if(!ev)return;const ex=seFor(ev);if(ex){location.hash='#jour?id='+ex.id;return}
+  const busy=(draft.titre||'').trim()||(draft.obj||'').trim()||(draft.blocs||[]).length;
+  if(busy&&!force&&draft.ev!==ev.id&&!S.seances.some(x=>x.id===draft.id)){$('#seDlgT').textContent=draft.titre?`« ${draft.titre} »`:'une séance sans titre';$('#seDlg').dataset.ev=id;$('#seDlg').showModal();return}
+  if(draft.ev!==ev.id){draft=newDraft();draft.date=ev.date;draft.groupe=GROUPES.includes(ev.groupe)?ev.groupe:draft.groupe;draft.ev=ev.id;keepDraft()}
+  location.hash='#seances';loadDraftForm();renderBlocs();toast(`Séance du ${fmtD(ev.date)} · ${ev.groupe}${ev.duree?' · '+durTxt(ev.duree)+' prévues':''}`);setTimeout(()=>{$('#sTitre').focus();$('#sTitre').scrollIntoView({block:'center'})},60)}
+document.addEventListener('click',e=>{const b=e.target.closest('#cList [data-evo],#jrBody [data-evo]');if(b){e.preventDefault();seOpenEv(b.dataset.evo)}});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('#cGrid [data-evo],#cGrid [data-seo]')){e.preventDefault();e.target.click()}});
+$('#seDlg').addEventListener('close',()=>{if($('#seDlg').returnValue==='ok')seOpenEv($('#seDlg').dataset.ev,true);$('#seDlg').returnValue=''});
 function renderCal(){
   $('#cMonth').textContent=calM.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
   const off=(calM.getDay()+6)%7,start=new Date(calM.getFullYear(),calM.getMonth(),1-off),I=evItems(),td=today();
@@ -1814,15 +1833,15 @@ function renderCal(){
     if(k>=35&&d.getMonth()!==calM.getMonth())break;
     const its=I.filter(i=>i.date===s).sort((a,b)=>String(a.heure).localeCompare(String(b.heure)));
     const vc=vacOf(s),vs=vc&&(k%7===0||!vacOf(ymd(new Date(d.getFullYear(),d.getMonth(),d.getDate()-1))));
-    h+=`<div data-day="${s}" class="${d.getMonth()!==calM.getMonth()?'out':''} ${s===td?'td':''} ${s===calSel?'sel':''} ${vc?'vac':''}"${vc?` title="${esc(vc)}"`:''}><span class="d">${d.getDate()}</span>${vs?`<span class="vacl">${esc(vc)}</span>`:''}${its.slice(0,3).map(i=>`<span class="chip t-${esc(i.type)}${i.type==='Entraînement'&&i.groupe&&prCancelled(i.date,i.groupe)?' cx':''}">${esc(i.heure?i.heure.replace(':','h')+' ':'')}${esc(i.titre)}</span>`).join('')}${its.length>3?`<span class="mut">+${its.length-3}</span>`:''}</div>`}
+    h+=`<div data-day="${s}" class="${d.getMonth()!==calM.getMonth()?'out':''} ${s===td?'td':''} ${s===calSel?'sel':''} ${vc?'vac':''}"${vc?` title="${esc(vc)}"`:''}><span class="d">${d.getDate()}</span>${vs?`<span class="vacl">${esc(vc)}</span>`:''}${its.slice(0,3).map(i=>`<span ${i.k==='ev'&&i.type==='Entraînement'&&i.groupe?`data-evo="${esc(i.id)}" role="button" tabindex="0" title="${seFor(i)?'Voir la séance':'Créer la séance'}" `:i.k==='se'?`data-seo="${esc(i.id)}" role="button" tabindex="0" title="Voir la séance" `:''}class="chip t-${esc(i.type)}${i.type==='Entraînement'&&i.groupe&&prCancelled(i.date,i.groupe)?' cx':''}">${esc(i.heure?i.heure.replace(':','h')+' ':'')}${esc(i.titre)}</span>`).join('')}${its.length>3?`<span class="mut">+${its.length-3}</span>`:''}</div>`}
   $('#cGrid').innerHTML=h;
   const L=calSel?I.filter(i=>i.date===calSel):I.filter(i=>di(i.date)>=di(td)).sort((a,b)=>(a.date+a.heure).localeCompare(b.date+b.heure)).slice(0,10);
   $('#cDayT').textContent=calSel?pd(calSel).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}):'À venir';
   const vsel=calSel&&vacOf(calSel);
   $('#cList').innerHTML=(vsel?`<p class="vacl" style="margin:12px 14px 0;font-size:14px">🏖️ ${esc(vsel)} (zone A)</p>`:'')+(L.length?L.map(i=>evRow(i,calSel,true)).join(''):`<div class="empty" style="margin:14px">${calSel?'Rien ce jour-là.':'Aucun événement à venir.'}</div>`);
 }
-const evRow=(i,dayMode,ctl)=>`<div class="ev${i.type==='Entraînement'&&i.groupe&&prCancelled(i.date,i.groupe)?' cx':''}"><div class="h">${dayMode?esc(i.heure?.replace(':','h')||''):esc(pd(i.date).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}))}<div class="mut" style="font-family:Rubik;font-size:13px">${dayMode?'':esc(i.heure?.replace(':','h')||'')}</div></div><div><b><span class="dot t-${esc(i.type)}"></span>${esc(i.titre)}</b><span class="mut">${esc(i.type)}${i.groupe?' · '+esc(i.groupe):''}${i.duree?' · '+esc(durTxt(i.duree)):''}${i.lieu?' · '+esc(i.lieu):''}${i.serie?' · série':''}</span></div><div class="acts">${!ctl?'':i.k==='ev'?`<button class="sm" data-eedit="${esc(i.id)}">Modifier</button>${shareBtn('events',i.id)}<button class="sm danger ghost" data-del="events|${esc(i.id)}">✕</button>${i.serie?`<button class="sm danger ghost" data-eser="${esc(i.serie)}|${esc(i.date)}" title="Supprimer la série à partir de cette date" aria-label="Supprimer la série à partir de cette date">✕ Série</button>`:''}`:'<a href="#seances" class="mut">séance</a>'}</div></div>`;
-$('#cGrid').addEventListener('click',e=>{const c=e.target.closest('[data-day]');if(!c)return;calSel=calSel===c.dataset.day?null:c.dataset.day;if(calSel&&!eEdit)$('#eDate').value=calSel;renderCal()});
+const evRow=(i,dayMode,ctl)=>`<div class="ev${i.type==='Entraînement'&&i.groupe&&prCancelled(i.date,i.groupe)?' cx':''}"><div class="h">${dayMode?esc(i.heure?.replace(':','h')||''):esc(pd(i.date).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}))}<div class="mut" style="font-family:Rubik;font-size:13px">${dayMode?'':esc(i.heure?.replace(':','h')||'')}</div></div><div><b><span class="dot t-${esc(i.type)}"></span>${esc(i.titre)}</b><span class="mut">${esc(i.type)}${i.groupe?' · '+esc(i.groupe):''}${i.duree?' · '+esc(durTxt(i.duree)):''}${i.lieu?' · '+esc(i.lieu):''}${i.serie?' · série':''}</span></div><div class="acts">${i.k==='ev'&&i.type==='Entraînement'&&i.groupe?(seFor(i)?`<a class="btn sm" href="#jour?id=${esc(seFor(i).id)}">📋 Voir la séance</a>`:`<button class="sm pri" data-evo="${esc(i.id)}">＋ Créer la séance</button>`):''}${!ctl?'':i.k==='ev'?`<button class="sm" data-eedit="${esc(i.id)}">Modifier</button>${shareBtn('events',i.id)}<button class="sm danger ghost" data-del="events|${esc(i.id)}">✕</button>${i.serie?`<button class="sm danger ghost" data-eser="${esc(i.serie)}|${esc(i.date)}" title="Supprimer la série à partir de cette date" aria-label="Supprimer la série à partir de cette date">✕ Série</button>`:''}`:'<a href="#seances" class="mut">séance</a>'}</div></div>`;
+$('#cGrid').addEventListener('click',e=>{const o=e.target.closest('[data-evo],[data-seo]');if(o){e.stopPropagation();o.dataset.seo?(location.hash='#jour?id='+o.dataset.seo):seOpenEv(o.dataset.evo);return}const c=e.target.closest('[data-day]');if(!c)return;calSel=calSel===c.dataset.day?null:c.dataset.day;if(calSel&&!eEdit)$('#eDate').value=calSel;renderCal()});
 $('#cPrev').onclick=()=>{calM.setMonth(calM.getMonth()-1);renderCal()};
 $('#cNext').onclick=()=>{calM.setMonth(calM.getMonth()+1);renderCal()};
 $('#cToday').onclick=()=>{calM=new Date();calM.setDate(1);calSel=null;renderCal()};
