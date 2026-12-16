@@ -130,6 +130,29 @@
       const s = await sb();
       const { error } = await s.rpc('admin_set_pin', { p_username: u, p_password: pass(u, pin) });
       if (error) throw fail(error);
-    }
+    },
+    /* questionnaires sur le téléphone des joueurs (guichet.sql) */
+    async guichetOuvrir({ q, date, groupe, ctx, joueurs }) {
+      try { const s = await sb(); const { data, error } = await s.rpc('guichet_ouvrir', { p_q: q, p_date: date, p_groupe: groupe, p_ctx: ctx || null, p_joueurs: joueurs }); if (error) throw error; return data || null }
+      catch (e) { console.error('guichet_ouvrir', e); return null }
+    },
+    async guichetFermer(cle) { try { const s = await sb(); await s.rpc('guichet_fermer', { p_cle: cle }) } catch (e) { console.error('guichet_fermer', e) } },
+    async guichetInfos(cle) {        // sans connexion ; null = fermé ou inconnu ; undefined = réseau
+      try { const s = await sb(); const { data, error } = await s.rpc('guichet_infos', { p_cle: cle }); if (error) throw error; return data || null }
+      catch (e) { console.error('guichet_infos', e); return undefined }
+    },
+    async guichetRepondre(cle, joueur, rep) {   // 'ok' | 'ferme' | 'deja' | 'invalide' | 'reseau'
+      try { const s = await sb(); const { data, error } = await s.rpc('guichet_repondre', { p_cle: cle, p_joueur: joueur, p_rep: rep }); if (error) throw error; return data || 'reseau' }
+      catch (e) { console.error('guichet_repondre', e); return 'reseau' }
+    },
+    async entreeEcrire(col, id, joueur, val) {  // une seule entrée d'un questionnaire de son carnet
+      try { const s = await sb(); const { error } = await s.rpc('entree_ecrire', { p_col: col, p_id: id, p_joueur: joueur, p_val: val ?? null }); if (error) throw error; refresh([col]); return true }
+      catch (e) { if (e?.code === 'PGRST202' || /could not find the function|does not exist/i.test(e?.message || '')) window.CO_EXT.noGuichet = true; console.error('entree_ecrire', e); return false }
+    },
+    async reglagesEcrire(col, id, patch) {      // réglages d'un questionnaire, sans toucher aux entrées
+      try { const s = await sb(); const { error } = await s.rpc('reglages_ecrire', { p_col: col, p_id: id, p_patch: patch }); if (error) throw error; refresh([col]); return true }
+      catch (e) { if (e?.code === 'PGRST202' || /could not find the function|does not exist/i.test(e?.message || '')) window.CO_EXT.noGuichet = true; console.error('reglages_ecrire', e); return false }
+    },
+    uid: () => uid
   };
 })();

@@ -442,6 +442,11 @@ body.kiosk-on{overflow:hidden}
 .k-bar-t b{display:block;font:700 1.4375rem "Bebas Neue",sans-serif;color:#fff;line-height:1.1}.k-bar-t span{font-size:0.875rem;color:#9aa4b4}
 .k-bar strong{font:700 1.5rem Rubik,sans-serif;color:#fff}
 .k-bar i{grid-column:1/-1;height:6px;border-radius:3px;background:#1b3558;overflow:hidden}.k-bar i b{display:block;height:100%;background:#1f9d55}
+.k-qr{max-width:640px;margin:0 auto;text-align:center}.k-qr h2{margin:6px 0 4px}
+.k-qr-img{background:#fff;border-radius:14px;padding:10px;width:min(78vw,420px);margin:14px auto 8px}.k-qr-img svg{display:block;width:100%;height:auto}
+.k-qr-url{font-size:0.875rem;color:#9aa4b4;word-break:break-all;margin:4px 0}.k-qr-n{font-size:1.25rem;margin:8px 0 0}
+.k-tel-on{align-self:center;color:#7ee2a8;font-weight:700}
+.k-msg{max-width:900px;margin:10px auto;padding:10px 14px;border-radius:8px;background:#5a1d22;border:1px solid #b8202a;color:#fff;font-weight:600;text-align:center}
 .k-tip{max-width:900px;margin:2px auto 10px;color:#c9d3e3;font-size:1rem;font-weight:600}
 .k-atop{display:flex;align-items:center;gap:10px;margin-bottom:6px}.k-atop span{margin-left:auto;color:#c9d3e3;font:700 1.25rem "Bebas Neue",sans-serif}
 .k-back2{background:none;border:1px solid #264670;color:#c9d3e3;min-height:40px;padding:4px 12px;font-size:0.9375rem}
@@ -1196,6 +1201,7 @@ body.kiosk-on{overflow:hidden}
 <script src="config.js"></script>
 <script src="supabase.js"></script>
 <script src="supabase-adapter.js"></script>
+<script src="qr.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1436,9 +1442,27 @@ const moDef=c=>()=>({date:$('#moD').value,groupe:$('#moG').value,entries:{},...(
 const MOW={},MOT={};let moEditAt=0;
 function moWork(c,id,def){const src=S[c].find(x=>x.id===id),busy=MOT[c+id]||Date.now()-moEditAt<3000;if(!MOW[c+id]||(!busy&&src))MOW[c+id]=src?JSON.parse(JSON.stringify(src)):def();MOW[c+id].entries=MOW[c+id].entries||{};return MOW[c+id]}
 const MOST={meteo:'#moMSt',hooper:'#moHSt',rpe:'#moRSt',presences:'#prSt'};
+/* questionnaires (version GitHub) : n'envoyer que ce qui a changé, entrée par entrée,
+   pour ne jamais effacer une réponse arrivée entre-temps d'un téléphone (guichet.sql) */
+const MOQ=['meteo','rpe','hooper'];
+const MOD={};   // par document : joueurs modifiés (j) et réglages modifiés (k) sur cet appareil
+const moTouch=(c,id,jid)=>{const m=MOD[c+id]||(MOD[c+id]={j:new Set(),k:new Set()});m.j.add(jid)};
+const moTouchK=(c,id,k)=>{const m=MOD[c+id]||(MOD[c+id]={j:new Set(),k:new Set()});m.k.add(k)};
+async function moSaveEntries(c,id){
+  const w=MOW[c+id];if(!w)return true;
+  if(EXT.noGuichet){delete MOD[c+id];return save(c,id,(({id:_,maj,...o})=>o)(w))}   // base sans guichet.sql : enregistrement comme avant
+  const m=MOD[c+id]||{j:new Set(),k:new Set()};delete MOD[c+id];
+  const path='data/users/'+me+'/lists/'+c,base=S[c].find(x=>x.id===id);let ok=true;
+  const keys=[...m.k];if(!base)keys.push('date','groupe');
+  if(keys.length)ok=await EXT.reglagesEcrire(path,id,JSON.parse(JSON.stringify(Object.fromEntries(keys.map(k=>[k,w[k]??null])))));
+  for(const j of m.j)ok=(await EXT.entreeEcrire(path,id,j,w.entries?.[j]??null))&&ok;
+  if(!ok&&EXT.noGuichet){delete MOD[c+id];return save(c,id,(({id:_,maj,...o})=>o)(w))}
+  if(!ok){const r=MOD[c+id]||(MOD[c+id]={j:new Set(),k:new Set()});m.j.forEach(x=>r.j.add(x));m.k.forEach(x=>r.k.add(x))}   // réessai au prochain enregistrement
+  return ok;
+}
 function moSave(c,id,now){
   moEditAt=Date.now();$(MOST[c]).textContent='Modifications…';clearTimeout(MOT[c+id]);
-  const go=async()=>{MOT[c+id]=null;const{id:_,maj,...o}=MOW[c+id];const ok=await save(c,id,o);$(MOST[c]).textContent=ok?'Enregistré':'Non enregistré';return ok};
+  const go=async()=>{MOT[c+id]=null;const ok=EXT&&db&&MOQ.includes(c)?await moSaveEntries(c,id):await save(c,id,(({id:_,maj,...o})=>o)(MOW[c+id]));$(MOST[c]).textContent=ok?'Enregistré':'Non enregistré';return ok};
   if(now)return go();MOT[c+id]=setTimeout(go,600);
 }
 const moAll=c=>{const L=S[c].slice();Object.keys(MOW).filter(k=>k.startsWith(c)).forEach(k=>{const w=MOW[k],id=k.slice(c.length),i=L.findIndex(x=>x.id===id);if(i>=0)L[i]={...w,id};else if(Object.keys(w.entries||{}).length)L.push({...w,id})});return L};
@@ -1514,7 +1538,7 @@ function rpeMissBox(){
   $('#moRMiss').innerHTML=h;
 }
 $('#moRMiss').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.rpl){const g=$('#moG').value,id=moId($('#moD').value,g),w=moWork('rpe',id,moDef('rpe'));w.duree=+b.dataset.rpl;moSave('rpe',id);moRender(true)}
+  if(b.dataset.rpl){const g=$('#moG').value,id=moId($('#moD').value,g),w=moWork('rpe',id,moDef('rpe'));moTouchK('rpe',id,'duree');w.duree=+b.dataset.rpl;moSave('rpe',id);moRender(true)}
   if(b.dataset.rgo){const[d,g]=b.dataset.rgo.split('|');$('#moD').value=d;$('#moG').value=g;moRender(true)}});
 function rpeBars(g){
   const t=di(today()),R=moAll('rpe').filter(r=>r.groupe===g),days=[...Array(28)].map((_,k)=>t-27+k);
@@ -1563,17 +1587,17 @@ $('#moBTab').addEventListener('click',e=>{const r=e.target.closest('[data-moj]')
 $('#moBTab').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.closest('[data-moj]')?.click()});
 // saisies du coach
 $('#v-rpe').addEventListener('click',e=>{const b=e.target.closest('[data-mc]');if(!b)return;const[jid,c]=b.dataset.mc.split('|'),g=$('#moG').value,id=moId($('#moD').value,g),w=moWork('meteo',id,moDef('meteo'));
-  const cur=w.entries[jid]||{};if(cur.c===c)delete w.entries[jid];else w.entries[jid]={...cur,c};if(!['orange','rouge','noir'].includes(c)&&w.entries[jid])delete w.entries[jid].why;moSave('meteo',id);moRender(true)});
+  moTouch('meteo',id,jid);const cur=w.entries[jid]||{};if(cur.c===c)delete w.entries[jid];else w.entries[jid]={...cur,c};if(!['orange','rouge','noir'].includes(c)&&w.entries[jid])delete w.entries[jid].why;moSave('meteo',id);moRender(true)});
 $('#v-rpe').addEventListener('input',e=>{const t=e.target,g=$('#moG').value,d=$('#moD').value;
-  if(t.dataset.mn){const id=moId(d,g),w=moWork('meteo',id,moDef('meteo'));const x=w.entries[t.dataset.mn];if(!x){if(t.value)toast('Choisis d’abord la couleur');return}x.note=t.value.slice(0,200);moSave('meteo',id);return}
-  if(t.dataset.rd){const id=moId(d,g),w=moWork('rpe',id,moDef('rpe'));const x=w.entries[t.dataset.rd]=w.entries[t.dataset.rd]||{};if(t.value==='')delete x.dur;else x.dur=Math.max(0,+t.value||0);moSave('rpe',id);rpeCells();return}
-  if(t.id==='moRDur'){const id=moId(d,g),w=moWork('rpe',id,moDef('rpe'));w.duree=+t.value||null;moSave('rpe',id);rpeCells();return}
+  if(t.dataset.mn){const id=moId(d,g),w=moWork('meteo',id,moDef('meteo'));moTouch('meteo',id,t.dataset.mn);const x=w.entries[t.dataset.mn];if(!x){if(t.value)toast('Choisis d’abord la couleur');return}x.note=t.value.slice(0,200);moSave('meteo',id);return}
+  if(t.dataset.rd){const id=moId(d,g),w=moWork('rpe',id,moDef('rpe'));moTouch('rpe',id,t.dataset.rd);const x=w.entries[t.dataset.rd]=w.entries[t.dataset.rd]||{};if(t.value==='')delete x.dur;else x.dur=Math.max(0,+t.value||0);moSave('rpe',id);rpeCells();return}
+  if(t.id==='moRDur'){const id=moId(d,g),w=moWork('rpe',id,moDef('rpe'));moTouchK('rpe',id,'duree');w.duree=+t.value||null;moSave('rpe',id);rpeCells();return}
 });
 $('#v-rpe').addEventListener('change',e=>{const t=e.target,g=$('#moG').value,d=$('#moD').value;
-  if(t.dataset.hq){const[jid,k]=t.dataset.hq.split('|'),id=moId(d,g),w=moWork('hooper',id,moDef('hooper'));const x=w.entries[jid]=w.entries[jid]||{};if(t.value==='')delete x[k];else x[k]=+t.value;if(!Object.keys(x).length)delete w.entries[jid];moSave('hooper',id);moRender(true);return}
-  if(t.id==='moHCtx'){const id=moId(d,g),w=moWork('hooper',id,moDef('hooper'));w.ctx=t.value;moSave('hooper',id);return}
-  if(t.dataset.rq){const id=moId(d,g),w=moWork('rpe',id,moDef('rpe'));const x=w.entries[t.dataset.rq]=w.entries[t.dataset.rq]||{};if(t.value==='')delete x.rpe;else x.rpe=+t.value;if(!Object.keys(x).length)delete w.entries[t.dataset.rq];moSave('rpe',id);moRender(true);return}
-  if(t.id==='moRType'){const id=moId(d,g),w=moWork('rpe',id,moDef('rpe'));w.type=t.value;moSave('rpe',id);return}
+  if(t.dataset.hq){const[jid,k]=t.dataset.hq.split('|'),id=moId(d,g),w=moWork('hooper',id,moDef('hooper'));moTouch('hooper',id,jid);const x=w.entries[jid]=w.entries[jid]||{};if(t.value==='')delete x[k];else x[k]=+t.value;if(!Object.keys(x).length)delete w.entries[jid];moSave('hooper',id);moRender(true);return}
+  if(t.id==='moHCtx'){const id=moId(d,g),w=moWork('hooper',id,moDef('hooper'));moTouchK('hooper',id,'ctx');w.ctx=t.value;moSave('hooper',id);return}
+  if(t.dataset.rq){const id=moId(d,g),w=moWork('rpe',id,moDef('rpe'));moTouch('rpe',id,t.dataset.rq);const x=w.entries[t.dataset.rq]=w.entries[t.dataset.rq]||{};if(t.value==='')delete x.rpe;else x.rpe=+t.value;if(!Object.keys(x).length)delete w.entries[t.dataset.rq];moSave('rpe',id);moRender(true);return}
+  if(t.id==='moRType'){const id=moId(d,g),w=moWork('rpe',id,moDef('rpe'));moTouchK('rpe',id,'type');w.type=t.value;moSave('rpe',id);return}
 });
 
 /* ---------- MODE JOUEUR (et mode admin protégé par le code de session) ---------- */
@@ -1594,11 +1618,58 @@ function kOpen(){
   document.body.classList.add('kiosk-on');$('#kiosk').hidden=false;try{document.documentElement.requestFullscreen?.().catch(()=>{})}catch(e){}kRender();
 }
 $('#moKiosk').onclick=kOpen;
-function kClose(){KS=null;$('#kiosk').hidden=true;document.body.classList.remove('kiosk-on');try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}moRender(true);renderHome()}
+function kClose(){clearInterval(tPoll);tPoll=null;if(KS?.guichet)EXT.guichetFermer(KS.guichet.cle);KS=null;$('#kiosk').hidden=true;document.body.classList.remove('kiosk-on');try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}moRender(true);renderHome()}
 const kW=q=>moWork(q,moId(KS.d,KS.g),moDef(q));
-function kRender(){kRender0();if(KS)$('#kiosk').insertAdjacentHTML('afterbegin','<button class="k-x" data-k="quit" aria-label="Quitter le mode joueur et revenir au site" title="Revenir au site">✕</button>')}
+function kRender(){kRender0();if(KS&&KS.step==='qr'&&KS.guichet)$('#kiosk').innerHTML=tQR();if(KS&&KS.step==='closed')$('#kiosk').innerHTML=`<div class="k-merci"><div>🔒</div><h2>Ce questionnaire est fermé.</h2><p class="k-sub">Demande à ton coach.</p></div>`;if(KS&&!KS.remote)$('#kiosk').insertAdjacentHTML('afterbegin','<button class="k-x" data-k="quit" aria-label="Quitter le mode joueur et revenir au site" title="Revenir au site">✕</button>')}
+/* ---------- ACCÈS TÉLÉPHONE (tablette du coach) : QR code vers #q=<clé> ---------- */
+let tPoll=null;
+const tOpenFor=()=>KS?.guichet&&KS.guichet.q===KS.q&&KS.guichet.d===KS.d&&KS.guichet.g===KS.g;
+function tBtn(){if(!EXT||!db||KS.remote||KS.fix||typeof qrcode!=='function')return'';
+  if(KS.guichet&&!tOpenFor())return`<span class="k-tel-on">📱 Accès téléphone ouvert pour ${esc((KQ.find(x=>x[0]===KS.guichet.q)||[,,''])[2])} · ${esc(KS.guichet.g)}</span><button class="k-admin" data-k="qrclose">Fermer l’accès téléphone</button>`;
+  if(KS.d!==today())return'';
+  return tOpenFor()?`<span class="k-tel-on">📱 Accès téléphone ouvert</span><button class="k-admin" data-k="qrshow">Afficher le QR code</button><button class="k-admin" data-k="qrclose">Fermer l’accès téléphone</button>`
+    :`<button class="k-admin" data-k="tel">📱 Téléphones</button>`}
+function tPollStart(){clearInterval(tPoll);tPoll=setInterval(async()=>{
+  if(!KS||KS.remote||!KS.guichet){clearInterval(tPoll);tPoll=null;return}
+  if(KS.step!=='grid'&&KS.step!=='qr'||document.hidden)return;
+  const q=KS.q,id=moId(KS.d,KS.g);try{const f=await col(q).doc(id).get();if(f.exists&&!MOT[q+id]){const d={id,...f.data()},i=S[q].findIndex(x=>x.id===id);i<0?S[q].push(d):S[q][i]=d;delete MOW[q+id];if(KS&&(KS.step==='grid'||KS.step==='qr'))kRender()}}catch(e){}},5000)}
+async function tOpen(){
+  const P0=kPl(),P=P0.map(p=>({id:p.id,label:kFirst(p,P0)}));
+  if(KS.guichet)EXT.guichetFermer(KS.guichet.cle);
+  const cle=await EXT.guichetOuvrir({q:KS.q,date:KS.d,groupe:KS.g,ctx:KS.q==='hooper'?(kW('hooper').ctx||'Match'):null,joueurs:P});
+  if(!cle){toast('Accès téléphone impossible : la base n’a pas encore le module (voir le guide LISEZMOI)');kRender();return}
+  KS.guichet={cle,q:KS.q,d:KS.d,g:KS.g,url:location.origin+location.pathname+'#q='+cle};KS.step='qr';kRender();tPollStart()}
+function tQR(){const g=KS.guichet,qr=qrcode(0,'M');qr.addData(g.url);qr.make();
+  const w=kW(KS.q),P=kPl(),n=P.filter(p=>kDone(KS.q,w.entries[p.id])).length,qi=KQ.find(x=>x[0]===KS.q);
+  return`<div class="k-qr"><h2>${qi[1]} ${esc(qi[2])} · ${esc(KS.g)}</h2><p class="k-sub">Scanne avec l’appareil photo du téléphone, puis touche ton prénom.</p>
+  <div class="k-qr-img">${qr.createSvgTag({cellSize:8,margin:4,alt:'QR code du questionnaire',scalable:true})}</div>
+  <p class="k-qr-url">${esc(g.url)}</p><p class="k-qr-n"><b>${n}/${P.length}</b> ont répondu · accès ouvert jusqu’à minuit</p>
+  <div class="k-foot"><button class="pri" data-k="qrback">← Grille des prénoms (tablette)</button><button class="k-admin" data-k="qrclose">Fermer l’accès téléphone</button></div></div>`}
+/* ---------- QUESTIONNAIRE SUR LE TÉLÉPHONE DU JOUEUR (#q=<clé>, sans connexion, guichet.sql) ---------- */
+const qDone=q=>q==='meteo'?{c:'_'}:q==='rpe'?{rpe:0}:{som:1,fat:1,jam:1,str:1,pret:1};
+let qPoll=null;
+function qApply(i){const same=KS.q===i.q;KS.q=i.q;KS.g=i.groupe;KS.d=i.date;KS.list=Array.isArray(i.joueurs)?i.joueurs:[];const loc=KS.rw?.entries||{};KS.rw={ctx:i.ctx,entries:{...Object.fromEntries((i.faits||[]).map(id=>[id,qDone(i.q)])),...(same?loc:{})}}}
+async function qOpen(cle){
+  clearTimeout(timer);document.title='Questionnaire · Contrôle orienté';
+  KS={remote:true,cle,q:'meteo',g:'',d:today(),step:'grid',admin:false,list:[],rw:{entries:{}},msg:''};
+  document.body.classList.add('kiosk-on');$('#kiosk').hidden=false;$('#kiosk').innerHTML='<div class="k-merci"><div>⏳</div><h2>Chargement…</h2></div>';
+  const i=await EXT.guichetInfos(cle);
+  if(i===undefined){$('#kiosk').innerHTML='<div class="k-merci"><div>📶</div><h2>Pas de réseau.</h2><p class="k-sub">Vérifie ta connexion puis réessaie.</p><button class="pri" onclick="location.reload()">Réessayer</button></div>';return}
+  if(!i){KS.step='closed';kRender();return}
+  qApply(i);kRender();
+  clearInterval(qPoll);qPoll=setInterval(async()=>{if(!KS?.remote||KS.step!=='grid'||document.hidden)return;const x=await EXT.guichetInfos(cle);if(x===null){KS.step='closed';kRender()}else if(x){qApply(x);kRender()}},10000);
+}
+async function qAnswer(entry){
+  if(KS.busy)return;KS.busy=true;KS.msg='';const r=await EXT.guichetRepondre(KS.cle,KS.jid,entry);KS.busy=false;
+  if(r==='reseau'){KS.msg='Pas de réseau, réessaie.';kRender();return}
+  if(r==='ferme'){KS.step='closed';kRender();return}
+  if(r==='ok'){KS.rw.entries[KS.jid]=qDone(KS.q);KS.step='merci';kRender();clearTimeout(KS.t);KS.t=setTimeout(()=>{if(KS?.step==='merci'){KS.step='grid';KS.jid=null;kRender()}},1600);return}
+  if(r==='deja')KS.rw.entries[KS.jid]=qDone(KS.q);
+  KS.msg=r==='deja'?'Tu as déjà répondu à ce questionnaire.':'Réponse refusée : demande à ton coach.';KS.step='grid';KS.jid=null;kRender();
+}
+const kPl=()=>KS.remote?KS.list.map(x=>({id:x.id,nom:x.label,groupe:KS.g})):players(KS.g);
 function kRender0(){
-  const k=$('#kiosk'),q=KS.q,w=kW(q),P=players(KS.g).sort((a,b)=>kFirst(a,players(KS.g)).localeCompare(kFirst(b,players(KS.g)),'fr')),j=S.joueurs.find(x=>x.id===KS.jid);
+  const k=$('#kiosk'),q=KS.q,w=KS.remote?KS.rw:kW(q),P0=kPl(),P=P0.slice().sort((a,b)=>kFirst(a,P0).localeCompare(kFirst(b,P0),'fr')),j=P.find(x=>x.id===KS.jid)||S.joueurs.find(x=>x.id===KS.jid);
   const nm=j?kFirst(j,P):'';
   const sk=KS.step+KS.q+(KS.admin?1:0)+(KS.fix?1:0);if(KS.sk!==sk){KS.sk=sk;k.scrollTop=0}
   const tabs=`<div class="k-tabs" role="tablist">${KQ.map(([key,ic,l])=>`<button role="tab" data-k="tab:${key}" aria-selected="${key===q}">${ic} ${l}</button>`).join('')}</div>`;
@@ -1616,9 +1687,9 @@ function kRender0(){
       <div class="k-names">${P.map(p=>{const e=w.entries[p.id],dn=kDone(q,e);
         if(fx)return`<button data-k="fix:${esc(p.id)}" class="${dn?'done fx':'fx'}" style="${col(e)?'--mc:'+col(e):''}">${esc(kFirst(p,P))}<small>${dn?esc(sum(e)):'Pas répondu'}</small></button>`;
         return`<button data-k="who:${esc(p.id)}" class="${dn?'done':''}"${dn?' disabled aria-disabled="true"':''}>${esc(kFirst(p,P))}${dn?'<small>✓ Répondu</small>':''}</button>`}).join('')}</div>
-      <div class="k-foot">${fx?`<button class="pri k-play" data-k="play">↩ Revenir au mode joueur</button><button class="ghost" data-k="set">⚙️ Réglages et alertes</button>`:`<button class="k-admin" data-k="admin">✏️ Corriger une réponse</button>`}</div>`;return}
+      ${KS.msg?`<p class="k-msg" role="alert">${esc(KS.msg)}</p>`:''}<div class="k-foot">${KS.remote?'':fx?`<button class="pri k-play" data-k="play">↩ Revenir au mode joueur</button><button class="ghost" data-k="set">⚙️ Réglages et alertes</button>`:`<button class="k-admin" data-k="admin">✏️ Corriger une réponse</button>`}${tBtn()}</div>`;return}
   const prevQ=KS.step==='hq'&&KS.i>0;
-  const atop=`<div class="k-atop"><button class="k-back2" data-k="${prevQ?'prev':'back'}">← ${prevQ?'Question précédente':KS.admin?'Retour':'Ce n’est pas moi'}</button>${KS.admin&&w.entries[KS.jid]&&!prevQ?`<button class="k-back2 k-del" data-k="del:${esc(KS.jid)}">🗑 Effacer sa réponse</button>`:''}<span>${esc(nm)}</span></div>`;
+  const atop=`<div class="k-atop"><button class="k-back2" data-k="${prevQ?'prev':'back'}">← ${prevQ?'Question précédente':KS.admin?'Retour':'Ce n’est pas moi'}</button>${KS.admin&&w.entries[KS.jid]&&!prevQ?`<button class="k-back2 k-del" data-k="del:${esc(KS.jid)}">🗑 Effacer sa réponse</button>`:''}<span>${esc(nm)}</span></div>${KS.msg?`<p class="k-msg" role="alert">${esc(KS.msg)}</p>`:''}`;
   if(KS.step==='meteo')k.innerHTML=atop+`<h2 class="k-q">Comment te sens-tu aujourd’hui ?</h2><div class="k-met k-opts">${MET.map(m=>`<button data-k="mc:${m[0]}" style="--c:${m[3]}"><b>${m[2]} ${m[1]}</b><span>${m[4]}</span></button>`).join('')}</div>`;
   if(KS.step==='why')k.innerHTML=atop+`<h2 class="k-q">Pourquoi ? <span class="k-sub">(facultatif)</span></h2><div class="k-why k-opts">${METR.map(r=>`<button data-k="why:${r[0]}" aria-pressed="${(KS.ans.why||[]).includes(r[0])}"><span>${r[1]}</span>${r[2]}</button>`).join('')}</div><div class="k-act"><button class="pri" data-k="ok">Valider</button></div>`;
   if(KS.step==='hq'){const[key,ic,qq,L]=HOQ[KS.i];k.innerHTML=atop+`<div class="k-dots" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="${KS.i+1}" aria-label="Question ${KS.i+1} sur 5">${HOQ.map((_,x)=>`<i class="${x<KS.i?'ok':x===KS.i?'on':''}"></i>`).join('')}</div><p class="k-sub k-hint">Question ${KS.i+1} sur 5 · il n’y a pas de bonne ou de mauvaise réponse</p><h2 class="k-q">${ic} ${esc(qq)}</h2><div class="k-ho k-opts">${L.map((l,x)=>`<button data-k="ho:${x+1}" style="--c:${HOC[x]}" aria-pressed="${KS.ans[key]===x+1}"><span>${HOE[x]}</span><b>${l}</b></button>`).join('')}</div>`}
@@ -1644,21 +1715,25 @@ function kRender0(){
       <div class="k-foot"><button class="pri" data-k="fixg">← Retour à la correction</button><button class="ghost" data-k="play">↩ Revenir au mode joueur</button></div>`;
   }
 }
-async function kAnswer(entry){const w=kW(KS.q);w.entries[KS.jid]={...(KS.q==='rpe'?w.entries[KS.jid]:{}),...entry};await moSave(KS.q,moId(KS.d,KS.g),true);KS.step='merci';kRender();clearTimeout(KS.t);KS.t=setTimeout(()=>{if(KS&&KS.step==='merci'){KS.step=KS.from||'grid';KS.jid=null;kRender()}},KS.admin?900:1600)}
+async function kAnswer(entry){if(KS.remote)return qAnswer(entry);const w=kW(KS.q);moTouch(KS.q,moId(KS.d,KS.g),KS.jid);w.entries[KS.jid]={...(KS.q==='rpe'?w.entries[KS.jid]:{}),...entry};await moSave(KS.q,moId(KS.d,KS.g),true);KS.step='merci';kRender();clearTimeout(KS.t);KS.t=setTimeout(()=>{if(KS&&KS.step==='merci'){KS.step=KS.from||'grid';KS.jid=null;kRender()}},KS.admin?900:1600)}
 $('#kiosk').addEventListener('click',async e=>{const b=e.target.closest('[data-k]');if(!b||!KS||b.disabled)return;const[a,v]=b.dataset.k.split(':');
   if(a==='tab'){KS.q=v;KS.step=KS.step==='adm'?'adm':'grid';kRender();return}
   if(a==='admin'){if(KS.admin){KS.fix=true;KS.step='grid'}else KS.step='pin';kRender();return}
   if(a==='set'){KS.step='adm';kRender();return}
+  if(a==='tel'){b.disabled=true;await tOpen();return}
+  if(a==='qrshow'){KS.step='qr';kRender();return}
+  if(a==='qrback'){KS.step='grid';kRender();return}
+  if(a==='qrclose'){if(KS.guichet)EXT.guichetFermer(KS.guichet.cle);KS.guichet=null;clearInterval(tPoll);tPoll=null;KS.step='grid';kRender();toast('Accès téléphone fermé');return}
   if(a==='fixg'){KS.fix=true;KS.step='grid';kRender();return}
   if(a==='pinno'){KS.step='grid';kRender();return}
   if(a==='pinok'){if(Date.now()<kLockUntil)return;const pin=$('#kExit').value.trim();b.disabled=true;const ok=await verifySessCode(pin);
     if(ok){kFails=0;KS.admin=true;KS.fix=true;KS.step='grid';kRender()}else{kFails++;if(kFails>=5){kFails=0;kLockUntil=Date.now()+30000;setTimeout(()=>{if(KS?.step==='pin')kRender()},30100)}kRender();const m=$('#kExitE');if(m&&!m.textContent)m.textContent='Code incorrect'}return}
   if(a==='play'){KS.admin=false;KS.fix=false;KS.step='grid';kRender();return}
   if(a==='quit'){kClose();return}
-  if(a==='back'){KS.step=KS.from||'grid';KS.jid=null;kRender();return}
-  if(a==='who'||a==='fix'){if(a==='fix'&&!KS.admin)return;KS.from=KS.step==='adm'?'adm':'grid';KS.jid=v;KS.ans=a==='fix'&&KS.q==='hooper'?{...(kW('hooper').entries[v]||{})}:{};KS.i=0;KS.step=KS.q==='meteo'?'meteo':KS.q==='hooper'?'hq':'rpe';kRender();return}
+  if(a==='back'){KS.msg='';KS.step=KS.from||'grid';KS.jid=null;kRender();return}
+  if(a==='who'||a==='fix'){if(a==='fix'&&!KS.admin)return;KS.msg='';KS.from=KS.step==='adm'?'adm':'grid';KS.jid=v;KS.ans=a==='fix'&&KS.q==='hooper'?{...(kW('hooper').entries[v]||{})}:{};KS.i=0;KS.step=KS.q==='meteo'?'meteo':KS.q==='hooper'?'hq':'rpe';kRender();return}
   if(a==='del'){if(!b.dataset.armed){b.dataset.armed=1;b.textContent='Confirmer ?';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='Effacer'}},3000);return}
-    const w=kW(KS.q);if(KS.q==='rpe'){const x=w.entries[v];if(x){delete x.rpe;if(!Object.keys(x).length)delete w.entries[v]}}else delete w.entries[v];await moSave(KS.q,moId(KS.d,KS.g),true);if(KS.step!=='adm'){KS.step=KS.from||'grid';KS.jid=null}kRender();return}
+    const w=kW(KS.q);moTouch(KS.q,moId(KS.d,KS.g),v);if(KS.q==='rpe'){const x=w.entries[v];if(x){delete x.rpe;if(!Object.keys(x).length)delete w.entries[v]}}else delete w.entries[v];await moSave(KS.q,moId(KS.d,KS.g),true);if(KS.step!=='adm'){KS.step=KS.from||'grid';KS.jid=null}kRender();return}
   if(a==='mc'){if(['orange','rouge','noir'].includes(v)){KS.ans={c:v,why:[]};KS.step='why';kRender()}else kAnswer({c:v});return}
   if(a==='why'){const W=KS.ans.why;W.includes(v)?W.splice(W.indexOf(v),1):W.push(v);kRender();return}
   if(a==='ok'){kAnswer(KS.ans.why.length?KS.ans:{c:KS.ans.c});return}
@@ -1669,9 +1744,9 @@ $('#kiosk').addEventListener('click',async e=>{const b=e.target.closest('[data-k
 $('#kiosk').addEventListener('change',e=>{if(!KS?.admin)return;const t=e.target;
   if(t.id==='kaDate'&&t.value){KS.d=t.value;$('#moD').value=t.value;kRender();return}
   const id=moId(KS.d,KS.g);
-  if(t.id==='kaT'){kW('rpe').type=t.value;moSave('rpe',id,true);return}
-  if(t.id==='kaD'){kW('rpe').duree=+t.value||null;moSave('rpe',id,true);kRender();return}
-  if(t.id==='kaC'){kW('hooper').ctx=t.value;moSave('hooper',id,true);kRender();return}
+  if(t.id==='kaT'){moTouchK('rpe',id,'type');kW('rpe').type=t.value;moSave('rpe',id,true);return}
+  if(t.id==='kaD'){moTouchK('rpe',id,'duree');kW('rpe').duree=+t.value||null;moSave('rpe',id,true);kRender();return}
+  if(t.id==='kaC'){moTouchK('hooper',id,'ctx');kW('hooper').ctx=t.value;moSave('hooper',id,true);kRender();return}
 });
 $('#kiosk').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='kExit')$('#kiosk [data-k="pinok"]').click()});
 
@@ -2806,6 +2881,7 @@ async function initDb(){
   db=d;$('#role').textContent=OWN?(EXT?'Responsable':'Propriétaire'):(EXT?'Éducateur':'Éducateur invité');return true;
 }
 async function boot(){
+  if(EXT&&/^#q=[0-9a-f]{32}$/.test(location.hash)){qOpen(location.hash.slice(3));return}
   if(EXT){
     if(!EXT.configured){clearTimeout(timer);setSync('off','Base non configurée');openGate('login');$('#lgErr').textContent='Le fichier config.js n’est pas encore rempli : suis le guide LISEZMOI.';return}
     try{if(localStorage.getItem('co-nokeep')&&!sessionStorage.getItem('co-alive'))await EXT.logout()}catch(e){}
