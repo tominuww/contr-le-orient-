@@ -12,8 +12,8 @@ let CO={S:{joueurs:[],matchs:[],tactiques:[],exos:[]},save:async()=>false,toast:
 const AK_FMT={
   '11':{lab:'Foot à 11',L:105,W:68,pa:[40.32,16.5],ga:[18.32,5.5],spot:11,cc:9.15,goal:7.32,gk:true,forms:['1-4-3-3','1-4-2-3-1','1-4-4-2','1-3-5-2','1-3-4-3','1-4-5-1','1-5-3-2']},
   '8':{lab:'Foot à 8',L:65,W:45,pa:[26,13],ga:null,spot:9,cc:0,goal:6,gk:true,lines:'8',forms:['1-3-3-1','1-2-3-2','1-3-2-2','1-2-4-1']},
-  '5':{lab:'Foot à 5',L:35,W:25,pa:null,ga:null,spot:0,cc:0,goal:4,gk:true,prot:8,lines:'mini',forms:['1-2-1-1','1-1-2-1','1-2-2']},
-  '4':{lab:'Foot à 4',L:25,W:20,pa:null,ga:null,spot:0,cc:0,goal:3,gk:false,prot:7,lines:'mini',forms:['2-2','1-2-1','3-1']},
+  '5':{lab:'Foot à 5',L:36,W:28,pa:null,ga:null,spot:0,cc:0,goal:4,gk:true,prot:8,lines:'mini',forms:['1-2-1-1','1-1-2-1','1-2-2']},
+  '4':{lab:'Foot à 4',L:28,W:20,pa:null,ga:null,spot:0,cc:0,goal:3,gk:false,prot:7,lines:'mini',forms:['2-2','1-2-1','3-1']},
   'libre':{lab:'Surface libre',L:30,W:20,free:true,forms:[]}
 };
 const AK_VUES={full:'Entier',half:'Demi',quart:'Quart'};
