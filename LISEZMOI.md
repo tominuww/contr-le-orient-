@@ -91,6 +91,17 @@ Ce module permet aux joueurs de répondre à la météo, au RPE ou à l'avant-ma
 - Avec ce lien, un téléphone ne voit que la liste des prénoms et ne peut déposer que sa propre réponse.
 - Un joueur qui a déjà répondu ne peut plus changer sa réponse : c'est toi qui corriges avec **✏️ Corriger une réponse**.
 
+## 8. Diaporama de causerie (PowerPoint)
+
+Dans **Jour de match → Causerie**, le bouton **Télécharger en PowerPoint** fabrique le diaporama du match. Il contient le titre, la compo, tes textes et les schémas de l'ardoise que tu coches dans *Schémas du diaporama*.
+
+À faire **une fois** sur l'ordinateur qui projette :
+1. Installe les deux polices gratuites **Big Shoulders Display** (titres) et **Barlow** (texte). Le nom de l'adversaire est en **GRAMES**, ta police déjà installée (écrit sans accents, car GRAMES n'en a pas). Sur fonts.google.com, cherche chaque nom, clique sur *Get font*, puis *Download all*. Ouvre les fichiers `.ttf` et clique sur *Installer*. Sans elles, PowerPoint met une autre police.
+   - Sur la diapo de titre, la zone de droite est réservée au logo : clic droit sur le bouclier « Logo de l'adversaire », puis *Changer l'image*.
+2. Ouvre le fichier avec **PowerPoint 365 ou 2019 et plus**. Ces versions savent faire la transition **Morphose**, qui fait glisser les joueurs d'une étape à l'autre.
+
+Pendant la causerie, avance avec la flèche → ou un clic. Tu peux modifier tous les textes dans PowerPoint, mais le prochain téléchargement repartira de l'appli.
+
 ## À savoir
 
 - **Projet Supabase gratuit** : il se met en pause après 7 jours sans aucune connexion. Un clic sur *Restore* dans le tableau de bord Supabase le relance, et les données sont conservées.

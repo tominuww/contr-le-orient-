@@ -251,6 +251,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cal .sel{outline:3px solid var(--acc);outline-offset:-3px}
 .cal .d{display:inline-grid;place-items:center;width:26px;height:26px;font-weight:700}
 .chip[data-evo],.chip[data-seo]{cursor:pointer}.chip[data-evo]:hover,.chip[data-seo]:hover{filter:brightness(1.15);outline:1px solid #fff}
+.dia-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}.dia-row .chk{flex:1 1 220px}.dia-row select{width:auto;flex:0 1 230px}
 .chip{display:block;border-radius:3px;padding:1px 5px;margin-top:2px;color:#fff;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background:var(--c)}
 .t-Entraînement{--c:#0e6b3a}.t-Match{--c:#d23f38}.t-Plateau{--c:#1f5fd6}.t-Tournoi{--c:#c2510c}.t-Réunion{--c:#5a6372}.t-Tests{--c:#8a4bd1}.t-Séance{--c:#0a5530}
 @media(max-width:600px){.cal>div{min-height:58px}.chip{display:inline-block;width:9px;height:9px;padding:0;margin:1px;border-radius:50%;text-indent:-99px}}
@@ -978,8 +979,11 @@ body.kiosk-on{overflow:hidden}
 <label for="czDef" style="margin-top:10px">Sans le ballon</label><textarea id="czDef" data-cz="def"></textarea>
 <label for="czAdv" style="margin-top:10px">Sur l'adversaire</label><textarea id="czAdv" data-cz="adv"></textarea>
 <label for="czMot" style="margin-top:10px">Mot de la fin</label><textarea id="czMot" data-cz="mot" placeholder="Le message qu'ils gardent en entrant sur le terrain"></textarea>
-<div class="acts" style="margin-top:12px"><button class="pri" id="czShow">Mode présentation</button><button id="czCopy">Copier le texte</button></div>
+<div class="acts" style="margin-top:12px"><button class="pri" id="czShow">Mode présentation</button><button id="czPpt" hidden>Télécharger en PowerPoint</button><button id="czCopy">Copier le texte</button></div>
 </div></div>
+<div class="panel" id="diaBox" hidden><div class="ph"><h3 aria-level="2">Schémas du diaporama</h3><span class="mut" id="diaN"></span></div><div class="pb">
+<p class="mut" style="margin:0 0 10px">Coche les schémas de l’ardoise à montrer. Chaque séquence devient une diapo ; dans PowerPoint, les joueurs glissent d’une étape à l’autre (transition Morphose).</p>
+<div id="diaList"></div></div></div>
 </div>
 </section>
 
@@ -1198,6 +1202,7 @@ body.kiosk-on{overflow:hidden}
 </div>
 
 <script src="ardoise.js"></script>
+<script src="diapo.js"></script>
 <script src="config.js"></script>
 <script src="supabase.js"></script>
 <script src="supabase-adapter.js"></script>
@@ -2320,7 +2325,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if($
 let MID=localStorage.getItem('co-mid')||'',MD=null,mEditAt=0,mT=null;
 const mList=()=>S.matchs.slice().sort((a,b)=>(b.date+(b.heure||'')).localeCompare(a.date+(a.heure||'')));
 const fmtDef=g=>{const n=parseInt(String(g).replace(/\D/g,''))||99;return n<=7?{nj:4,np:4,dp:10}:n<=9?{nj:5,np:4,dp:10}:n<=13?{nj:8,np:4,dp:15}:n<=15?{nj:11,np:4,dp:18}:{nj:11,np:4,dp:22}};
-const mNorm=m=>{const d=fmtDef(m.groupe);return{...m,conv:Array.isArray(m.conv)?m.conv:[],rot:Array.isArray(m.rot)?m.rot.map(r=>Array.isArray(r)?r:[]):[],cz:m.cz&&typeof m.cz==='object'?m.cz:{},st:m.st&&typeof m.st==='object'?m.st:{},sc:m.sc&&typeof m.sc==='object'?m.sc:{},nj:+m.nj||d.nj,np:+m.np||d.np,dp:+m.dp||d.dp}};
+const mNorm=m=>{const d=fmtDef(m.groupe);return{...m,conv:Array.isArray(m.conv)?m.conv:[],rot:Array.isArray(m.rot)?m.rot.map(r=>Array.isArray(r)?r:[]):[],cz:m.cz&&typeof m.cz==='object'?m.cz:{},dia:Array.isArray(m.dia)?m.dia.filter(x=>x&&x.id):[],st:m.st&&typeof m.st==='object'?m.st:{},sc:m.sc&&typeof m.sc==='object'?m.sc:{},nj:+m.nj||d.nj,np:+m.np||d.np,dp:+m.dp||d.dp}};
 function mPick(){
   if(S.matchs.some(m=>m.id===MID)||(MID&&MD?.id===MID&&Date.now()-mEditAt<15000))return MID;
   const td=today(),up=S.matchs.filter(m=>m.date>=td).sort((a,b)=>a.date.localeCompare(b.date))[0];
@@ -2613,7 +2618,40 @@ function pitchHTML(){
   return`<div class="terrain">${['Attaquant','Milieu','Défenseur','Gardien'].filter(k=>R[k].length).map(k=>`<div class="tl">${R[k].sort(byPos).map(j=>`<div class="tj">${av(j)}<span>${esc(j.nom)}</span></div>`).join('')}</div>`).join('')}</div>`+
     (B.length?`<p class="mut" style="margin:12px 0 0;font-weight:600">Remplaçants</p><div class="bench">${B.map(j=>`<span>${ptag(j)}${esc(j.nom)}${mutStar(j)}</span>`).join('')}</div>`:'');
 }
-function renderCz(){$('#czPitch').innerHTML=pitchHTML();$('#czSysL').textContent=MD.cz.sys?'Système '+MD.cz.sys:''}
+/* ---------- DIAPORAMA POWERPOINT (diapo.js) ---------- */
+const DIAP=[['att','Après « Avec le ballon »'],['def','Après « Sans le ballon »'],['fin','À la fin']];
+function renderDia(){
+  const ok=!!EXT&&!!window.CO_DIAPO?.fabriquer;$('#czPpt').hidden=!ok;$('#diaBox').hidden=!ok;if(!ok||!MD)return;
+  const T=S.tactiques.slice().sort((a,b)=>String(a.nom||'').localeCompare(String(b.nom||''),'fr'));
+  const sel=MD.dia.filter(x=>T.some(t=>t.id===x.id)),rest=T.filter(t=>!sel.some(x=>x.id===t.id));
+  $('#diaN').textContent=sel.length?sel.length+' choisi'+(sel.length>1?'s':''):'';
+  $('#diaList').innerHTML=T.length?[...sel.map((x,i)=>({t:T.find(t=>t.id===x.id),x,i})),...rest.map(t=>({t}))].map(({t,x,i})=>`<div class="dia-row">
+    <label class="chk" style="margin:0"><input type="checkbox" data-dia="${esc(t.id)}"${x?' checked':''}> ${esc(t.nom||'Schéma sans nom')}</label>
+    ${x?`<select data-diap="${esc(t.id)}" aria-label="Place de ${esc(t.nom||'ce schéma')}">${DIAP.map(([v,l])=>`<option value="${v}"${x.place===v?' selected':''}>${l}</option>`).join('')}</select>
+    <button class="sm" data-diamv="${i}|-1" aria-label="Monter"${i===0?' disabled':''}>↑</button><button class="sm" data-diamv="${i}|1" aria-label="Descendre"${i===sel.length-1?' disabled':''}>↓</button>`:''}</div>`).join('')
+    :'<div class="empty">Aucun schéma : dessine-en sur l’ardoise tactique (Tactique → Ardoise).</div>';
+}
+$('#diaList').addEventListener('change',e=>{const t=e.target;if(!MD)return;
+  if(t.dataset.dia){MD.dia=t.checked?[...MD.dia.filter(x=>x.id!==t.dataset.dia),{id:t.dataset.dia,place:'att'}]:MD.dia.filter(x=>x.id!==t.dataset.dia);touch();renderDia();return}
+  if(t.dataset.diap){const x=MD.dia.find(x=>x.id===t.dataset.diap);if(x){x.place=t.value;touch()}}});
+$('#diaList').addEventListener('click',e=>{const b=e.target.closest('[data-diamv]');if(!b||!MD)return;const[i,d]=b.dataset.diamv.split('|').map(Number),L=MD.dia.filter(x=>S.tactiques.some(t=>t.id===x.id)),j=i+d;if(j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]];MD.dia=L;touch();renderDia()});
+let diaFond=null;
+$('#czPpt').onclick=async()=>{if(!MD)return;const b=$('#czPpt');b.disabled=true;const t0=b.textContent;b.textContent='Fabrication…';
+  try{
+    if(typeof PptxGenJS!=='function')await new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='pptxgen.bundle.js';sc.onload=ok;sc.onerror=()=>ko(new Error('bibliothèque PowerPoint introuvable'));document.head.appendChild(sc)});
+    diaFond=diaFond||await CO_DIAPO.fond('bg.webp');
+    const all=convP(),tit=(MD.rot[0]||[]).map(id=>all.find(j=>j.id===id)).filter(Boolean),ev=S.events.find(e=>e.id===MD.ev);
+    const fmt=String(MD.nj===4||MD.nj===5||MD.nj===8||MD.nj===11?MD.nj:8);
+    const d={cat:MD.groupe,comp:MD.comp||'',date:MD.date?pd(MD.date).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase()):'',heure:MD.heure?MD.heure.replace(':','h'):'',lieu:[...new Set([MD.lieu,ev?.lieu].filter(Boolean))].join(', '),adv:MD.adv,fmt,sys:MD.cz.sys||'',
+      compo:tit.map(j=>({nom:j.nom,poste:j.poste})),remp:all.filter(j=>!tit.includes(j)).map(j=>j.nom),textes:MD.cz,
+      schemas:MD.dia.map(x=>({doc:S.tactiques.find(t=>t.id===x.id),place:x.place})).filter(x=>x.doc),fond:diaFond};
+    const blob=await CO_DIAPO.fabriquer(d);
+    const nom=('Causerie-'+[MD.groupe,MD.adv,MD.date].join('-')).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9-]+/g,'-').replace(/-+/g,'-')+'.pptx';
+    if(await akSaveFile(nom,blob))toast('Diaporama prêt : ouvre-le avec PowerPoint');
+  }catch(e){console.error(e);toast('Fabrication impossible ('+(e.message||'erreur')+')')}
+  b.disabled=false;b.textContent=t0};
+
+function renderCz(){renderDia();$('#czPitch').innerHTML=pitchHTML();$('#czSysL').textContent=MD.cz.sys?'Système '+MD.cz.sys:''}
 const CZF=[['obj','Objectifs du match'],['att','Avec le ballon'],['def','Sans le ballon'],['adv','Sur l’adversaire'],['mot','Mot de la fin']];
 $('#czShow').onclick=()=>{if(!MD)return;const p=$('#pres');
   p.innerHTML=`<div class="acts" style="justify-content:space-between;align-items:center"><h2 id="presT">${esc(MD.groupe)} – ${esc(MD.adv)}</h2><button id="presX">Fermer</button></div><p class="mut" style="color:#c9d3e3;font-size:18px">${esc(fmtD(MD.date))}${MD.heure?' · '+esc(MD.heure.replace(':','h')):''} · ${esc(MD.lieu||'')}${MD.cz.sys?' · Système '+esc(MD.cz.sys):''}</p>
