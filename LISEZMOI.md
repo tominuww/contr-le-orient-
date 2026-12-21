@@ -57,7 +57,7 @@ Compte environ 20 minutes la première fois.
 
 1. Dans la version claude.ai : **Club → Partage & codes → Mes données → Exporter dans un fichier**.
    Si le téléchargement est bloqué, utilise **Copier le texte**.
-2. Sur le nouveau site : **Club → Partage & codes → Mes données**. Choisis le fichier, ou colle le texte, puis clique sur **Importer** et confirme.
+2. Sur le nouveau site : **Paramètres → Mes données** (la roue dentée en haut à droite sur téléphone). Choisis le fichier, ou colle le texte, puis clique sur **Importer** et confirme.
    Tes joueurs (avec photos), séances, RPE, tests, ta bibliothèque, tes schémas et ton calendrier sont recopiés.
 
 ## 5. Sur ton téléphone
@@ -69,9 +69,9 @@ L'appli s'ouvre alors en plein écran avec le logo du club. Tes données sont le
 
 ## 6. Inviter les éducateurs
 
-- Dans **Club → Partage & codes**, crée un code par éducateur.
+- Dans **Paramètres → Codes d'invitation**, crée un code par éducateur.
 - Envoie-lui l'adresse du site et son code. Il crée son compte dans l'onglet **Créer ma session**.
-- **Code oublié** : dans **Club → Partage & codes**, rubrique *Code oublié par un éducateur*, tu lui choisis un nouveau code.
+- **Code oublié** : dans **Paramètres**, rubrique *Code oublié par un éducateur*, tu lui choisis un nouveau code.
 - **Supprimer un code** bloque la session de l'éducateur qui l'utilisait.
 
 ## 7. Questionnaires sur le téléphone des joueurs (à faire une fois)
@@ -93,7 +93,7 @@ Ce module permet aux joueurs de répondre à la météo, au RPE ou à l'avant-ma
 
 ## 8. Diaporama de causerie (PowerPoint)
 
-Dans **Jour de match → Causerie**, le bouton **Télécharger en PowerPoint** fabrique le diaporama du match. Il contient le titre, la compo, tes textes et les schémas de l'ardoise que tu coches dans *Schémas du diaporama*.
+Dans **Match → Causerie**, le bouton **Télécharger en PowerPoint** fabrique le diaporama du match. Il contient le titre, la compo, tes textes et les schémas de l'ardoise que tu coches dans *Schémas du diaporama*.
 
 À faire **une fois** sur l'ordinateur qui projette :
 1. Installe les deux polices gratuites **Big Shoulders Display** (titres) et **Barlow** (texte). Le nom de l'adversaire est en **GRAMES**, ta police déjà installée (écrit sans accents, car GRAMES n'en a pas). Sur fonts.google.com, cherche chaque nom, clique sur *Get font*, puis *Download all*. Ouvre les fichiers `.ttf` et clique sur *Installer*. Sans elles, PowerPoint met une autre police.
