@@ -85,11 +85,11 @@ Ce module permet aux joueurs de répondre à la météo, au RPE ou à l'avant-ma
    - Tu peux le relancer sans risque : il ne touche pas à tes données.
    - Si tu installes une base neuve, inutile : `supabase.sql` le contient déjà.
 
-**Utilisation** : dans **Effectif → Monitoring → Mode joueur**, touche **📱 Téléphones**. Un QR code s'affiche. Les joueurs le scannent avec l'appareil photo, touchent leur prénom et répondent. Ceux qui n'ont pas de téléphone répondent sur ta tablette en même temps.
+**Utilisation** : dans **Effectif → Monitoring → Mode joueur**, touche **Téléphones**. Un QR code s'affiche. Les joueurs le scannent avec l'appareil photo, touchent leur prénom et répondent. Ceux qui n'ont pas de téléphone répondent sur ta tablette en même temps.
 
-- L'accès s'arrête tout seul à minuit, ou quand tu touches **Fermer l'accès téléphone**.
+- L'accès s'arrête tout seul à minuit, ou quand tu touches **Fermer l'accès**.
 - Avec ce lien, un téléphone ne voit que la liste des prénoms et ne peut déposer que sa propre réponse.
-- Un joueur qui a déjà répondu ne peut plus changer sa réponse : c'est toi qui corriges avec **✏️ Corriger une réponse**.
+- Un joueur qui a déjà répondu ne peut plus changer sa réponse : c'est toi qui corriges avec **Corriger une réponse**.
 
 ## 8. Diaporama de causerie (PowerPoint)
 
