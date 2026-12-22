@@ -155,7 +155,9 @@ body[data-v=accueil] #nav a{color:#d3deec}body[data-v=accueil] #nav a.on{color:#
 }
 
 /* accueil sur téléphone : feuille du jour */
-.hm{display:none}
+.hm,#hKq{display:none}
+@media(max-width:899px){#hKq{display:inline-flex;align-items:center;min-height:48px;margin-top:16px;padding:8px 18px;background:rgba(8,22,41,.55);border:1px solid rgba(255,255,255,.55);color:#fff}#hKq[hidden]{display:none}}
+#kqDlg .chips{margin-top:14px}#kqDlg .hsl{margin:10px -14px 0}#kqDlg .lig{padding:8px 14px;min-height:64px;border-top:1px solid var(--line)}#kqDlg .lig:hover{background:var(--pan)}#kqDlg .lig .lic{background:var(--pan);font-size:1.25rem}
 @media(max-width:899px){.hm{display:block;margin:0 calc(var(--px)*-1)}.desk{display:none!important}}
 .fdj{list-style:none;margin:0;padding:22px var(--px) 6px}
 .fdj li{display:grid;grid-template-columns:50px 20px minmax(0,1fr);column-gap:10px;position:relative;padding-bottom:18px;align-items:start}
@@ -806,7 +808,7 @@ dialog .acts{margin-top:14px}
 
 <!-- ============ BUREAU ============ -->
 <section class="view" id="v-accueil">
-<div class="hero"><div><h2 id="hDate"></h2><p id="hSub"></p></div><a class="btn pri" href="#seances?n" id="quick" data-snew>Nouvelle séance</a></div>
+<div class="hero"><div><h2 id="hDate"></h2><p id="hSub"></p><button type="button" id="hKq" aria-haspopup="dialog">Mode joueur</button></div><a class="btn pri" href="#seances?n" id="quick" data-snew>Nouvelle séance</a></div>
 <div class="hm" id="hm"></div>
 <div class="desk">
 <div class="panel cmsg"><div class="ph"><h3 aria-level="2">Messages</h3></div>
@@ -1314,6 +1316,9 @@ dialog .acts{margin-top:14px}
 <div class="acts"><button class="pri" id="eSave">Enregistrer</button><button type="button" class="ghost" data-dx>Annuler</button></div>
 </form></dialog>
 <dialog id="pkDlg" aria-labelledby="pkT"></dialog>
+<dialog id="kqDlg" aria-labelledby="kqT"><div class="pb"><h2 id="kqT">Mode joueur</h2><p style="margin:4px 0 0">Choisis le questionnaire, puis passe le téléphone à tes joueurs.</p>
+<div class="chips" id="kqG" role="group" aria-label="Catégorie"></div><div class="hsl" id="kqL"></div>
+<div class="acts"><button type="button" class="ghost" data-dx>Annuler</button></div></div></dialog>
 <dialog id="seDlg" aria-labelledby="seDlgH"><form method="dialog" class="pb">
 <h2 id="seDlgH" style="margin-bottom:8px">Une séance n’est pas enregistrée</h2>
 <p style="margin:0"><b id="seDlgT"></b> est encore ouverte dans le concepteur. Si tu continues, elle sera perdue.</p>
@@ -2290,7 +2295,7 @@ $('#bkSave').onclick=async()=>{const er=$('#bkErr'),g=$('#bkG').value,L=$('#bkL'
 let catDraft=[];
 function renderCatEdit(){$('#catEdit').innerHTML=CATS.map(c=>`<button type="button" data-cat="${esc(c)}" aria-pressed="${catDraft.includes(c)}">${esc(c)}</button>`).join('')}
 $('#catEdit').addEventListener('click',e=>{const c=e.target.dataset.cat;if(!c)return;catDraft=catDraft.includes(c)?catDraft.filter(x=>x!==c):[...catDraft,c];renderCatEdit()});
-$('#catSave').onclick=async()=>{if(!catDraft.length){toast('Garde au moins une catégorie');return}await saveSession({cats:CATS.filter(c=>catDraft.includes(c))});toast('Catégories enregistrées')};
+$('#catSave').onclick=async()=>{if(!catDraft.length){toast('Garde au moins une catégorie');return}if(!await saveSession({cats:CATS.filter(c=>catDraft.includes(c))}))return;applySession();toast('Catégories enregistrées')};
 const setHdr=()=>{const t=$('.top'),n=$('#nav'),r=document.documentElement.style,h=$('.phd');if(!t)return;r.setProperty('--hdr',(matchMedia('(max-width:899px)').matches?0:t.offsetHeight)+n.offsetHeight+'px');
   r.setProperty('--v0',$('.main').offsetTop+(getComputedStyle(h).position==='absolute'?0:h.offsetHeight)+'px')};addEventListener('resize',setHdr);setTimeout(setHdr,0);document.fonts?.ready.then(setHdr);
 /* liste et fiche d'un joueur : #effectif?j=<id> ; sur ordinateur, le premier joueur de la liste est affiché par défaut */
@@ -2608,6 +2613,7 @@ function renderDay(){
   const td=today(),N=new Date(),now=N.getHours()*60+N.getMinutes(),IT=dayItems(td);
   $('#hDate').textContent=capF(N.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}));
   $('#hSub').textContent=IT.length?IT.slice(0,3).map(daySay).map((s,i)=>i?s.replace(/^Les /,'les '):s).join(', '):'Rien de prévu aujourd’hui';
+  $('#hKq').hidden=!GROUPES.some(g=>players(g).length);
   const G=IT.map(it=>({it,L:daySteps(it,now)})),all=G.flatMap(x=>x.L).slice().sort((a,b)=>(a.t??0)-(b.t??0));
   const cur=all.find(s=>!s.ok&&s.end>now&&(s.t==null||s.t-now<=45))||all.find(s=>s.prep&&!s.ok&&s.end>now)||all.find(s=>s.pre&&!s.ok&&s.end>now);
   const step=s=>{const on=s===cur,A=s.at||`href="${s.href}"`,tg=/href=/.test(A)?'a':'button',tx=`<span><b>${s.ok?'<span class="sr">Fait : </span>':''}${esc(s.ti)}</b>${s.su?`<small>${esc(s.su)}</small>`:''}</span>`;
@@ -2631,9 +2637,17 @@ function renderDay(){
 }
 setInterval(()=>{if($('#v-accueil.on')&&!document.hidden)renderDay()},60000);
 /* ouvrir un questionnaire en mode joueur depuis l'accueil */
-function kStart(q,d,g){$('#moD').value=d;if(GROUPES.includes(g))$('#moG').value=g;moTabSet(q);
+function kStart(q,d,g){if($('#kqDlg').open)$('#kqDlg').close();$('#moD').value=d;if(GROUPES.includes(g))$('#moG').value=g;moTabSet(q);
   if(q==='rpe'&&!S.rpe.some(x=>x.id===moId(d,g))){const I=dayItems(d).filter(x=>x.g===g);if(I.length&&I.every(x=>x.k==='ma')){const id=moId(d,g);moWork('rpe',id,moDef('rpe')).type='Match';moTouchK('rpe',id,'type')}}
   kOpen()}
+/* téléphone : bouton « Mode joueur » de l'accueil, toujours disponible (choix de la catégorie et du questionnaire du jour) */
+let kqg='';const kqGs=()=>GROUPES.filter(g=>players(g).length);
+function kqRender(){const d=today(),L=kqGs(),P=players(kqg);
+  $('#kqG').hidden=L.length<2;$('#kqG').innerHTML=L.map(g=>`<button type="button" data-kqg="${esc(g)}" aria-pressed="${g===kqg}">${esc(g)}</button>`).join('');
+  $('#kqL').innerHTML=KQ.map(([q,ic,l])=>{const e=moAll(q).find(x=>x.id===moId(d,kqg))?.entries||{},n=P.filter(j=>kDone(q,e[j.id])).length;
+    return`<button type="button" class="lig" data-kq="${q}|${esc(d)}|${esc(kqg)}"><span class="lic" aria-hidden="true">${ic}</span><span><b>${esc(l)}</b><small>${n?`${n} sur ${P.length} ${n>1?'ont':'a'} répondu`:'Aucune réponse aujourd’hui'}</small></span>${CHV}</button>`}).join('')}
+$('#hKq').onclick=()=>{const L=kqGs();if(!L.length)return;kqg=[...dayItems(today()).map(i=>i.g),$('#moG').value,L[0]].find(g=>L.includes(g));kqRender();$('#kqDlg').showModal()};
+$('#kqG').addEventListener('click',e=>{const b=e.target.closest('[data-kqg]');if(!b)return;kqg=b.dataset.kqg;kqRender();$('#kqG [aria-pressed=true]').focus()});
 const mGo=id=>{if(!S.matchs.some(m=>m.id===id))return;if(mT)flushM();MID=id;localStorage.setItem('co-mid',id);loadMD(true);renderMatch();plMid=id;localStorage.setItem('co-pl',id);renderPlan()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-kq],[data-mgo],[data-mfrom]');if(!b)return;
   if(b.dataset.kq){const[q,d,...g]=b.dataset.kq.split('|');kStart(q,d,g.join('|'))}
